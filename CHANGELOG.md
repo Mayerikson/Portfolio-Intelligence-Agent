@@ -25,3 +25,10 @@
 - Estabeleceu escopo `portfolio`, autonomia `assisted` e identidade `independent`.
 - Definiu a visão de memória organizacional, arquitetura conceitual em camadas, proveniência, recuperação autorizada, governança, segurança, observabilidade, avaliação, operação, riscos e roadmap inicial.
 - ADR-004 sobre compartilhamento controlado foi proposta na v0.1.0; a decisão evoluiu na v0.1.1 para ADR-006 — Sanitized Learning.
+
+## Institutional Architecture v1.0 — PIA v0.1.3 (proposta documental)
+- Registra identidade Venture, modelo econômico Hybrid, mercado B2B/B2C e arquitetura de marcas Independent.
+- Define relação entre Powerhouse, PIA, capacidades compartilhadas e ventures independentes.
+- Adiciona Institutional Charter, Organizational Architecture, Brand Architecture, Portfolio Register e Governance Policy.
+- Preserva autonomia assistida do PIA, proveniência, isolamento de dados e gates humanos.
+- Não constitui pessoa jurídica, holding, transferência de IP ou implementação técnica.

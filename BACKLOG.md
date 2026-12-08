@@ -83,3 +83,14 @@ Permissões verificadas; proveniência; justificativa; logs sem segredos; testes
 - PIA-055 Definir aprovação do owner e registro de aplicação/resultados.
 - PIA-056 Definir revisão, expiração e descontinuação de métodos.
 **Aceite:** nenhum compartilhamento bruto; proveniência preservada; fronteiras de acesso verificáveis; incertezas explícitas; aprovação humana. Itens não implementados.
+
+## P7 — Institutional Architecture: AI Venture Powerhouse (proposta documental)
+- PIA-060 Formalizar Institutional Charter e decisões institucionais.
+- PIA-061 Definir arquitetura organizacional e limites de autoridade.
+- PIA-062 Definir arquitetura de marcas independentes e política de endosso.
+- PIA-063 Criar registro de portfólio com classificação e estágio confirmados pelo owner.
+- PIA-064 Definir governança institucional, decisões reservadas e escalonamento.
+- PIA-065 Definir modelo de lifecycle e gates de venture.
+- PIA-066 Definir contratos de serviços compartilhados, titularidade, licenças e custos.
+- PIA-067 Definir indicadores por estágio e visão de portfólio.
+**Aceite:** nenhuma venture classificada por inferência; isolamento de dados; decisões humanas; titularidade e responsabilidades documentadas. Itens não implementados.

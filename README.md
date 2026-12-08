@@ -41,3 +41,10 @@ Os documentos originais da v0.1.1 estão preservados em `archive/v0.1.1/` e no Z
 A proposta v0.1.3 especifica reutilização de conhecimento entre portfólios por três níveis: biblioteca transversal, bibliotecas especializadas e memória privada. A reutilização é contextual, mantém proveniência e direitos, exige revisão de segurança e aprovação do owner do destino. Consulte [Cross-Portfolio Intelligence & Knowledge Reuse](docs/CROSS-PORTFOLIO-INTELLIGENCE.md) e os [ADRs](docs/decisions/README.md).
 
 **Estado:** somente documentação; a v0.1.2 permanece como baseline integrada anterior. Nenhuma funcionalidade foi implementada.
+
+## AI Venture Powerhouse — Institutional Evolution v1.0
+A AI Venture Powerhouse é a organização central de criação e desenvolvimento de ventures independentes. Decisões institucionais: identidade `venture`; modelo econômico `hybrid`; mercado `both` (B2B e B2C); arquitetura de marcas `independent`. O PIA é especificado como inteligência institucional e assessor estratégico, mantendo autonomia assistida, proveniência, isolamento entre ventures e decisão humana.
+
+Documentos: [Institutional Charter](docs/institutional/INSTITUTIONAL-CHARTER.md), [Organizational Architecture](docs/institutional/ORGANIZATIONAL-ARCHITECTURE.md), [Brand Architecture](docs/institutional/BRAND-ARCHITECTURE.md), [Portfolio Register](docs/institutional/PORTFOLIO-REGISTER.md) e [Governance Policy](docs/institutional/GOVERNANCE-POLICY.md).
+
+**Limite:** evolução documental; não constitui pessoa jurídica, holding, contrato societário, transferência de IP ou autorização de implementação.
