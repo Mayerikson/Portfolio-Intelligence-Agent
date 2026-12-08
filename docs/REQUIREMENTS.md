@@ -40,3 +40,20 @@
 
 ## Fora do escopo desta versão
 Implementação; conectores ativos; ingestão/sincronização executável; sincronização bidirecional; escrita em backlogs; execução de código; compartilhamento de arquivos, código ou dados brutos; promoção automática; aprovação automática; execução autônoma.
+
+
+## Extensão v0.1.3 — Cross-Portfolio Intelligence
+- FR-23 Manter níveis distintos de biblioteca transversal, bibliotecas especializadas e memória privada.
+- FR-24 Registrar fontes metodológicas com autoria, licença/direitos, versão e localização verificável.
+- FR-25 Extrair e classificar métodos, frameworks, técnicas, checklists e princípios sem apagar a proveniência.
+- FR-26 Distinguir conteúdo da fonte, interpretação, hipótese, método proposto, aplicação e resultado observado.
+- FR-27 Avaliar adequação de um método ao domínio, objetivo, maturidade, restrições e riscos do projeto de destino.
+- FR-28 Exigir aprovação do owner do destino antes de adoção ou aplicação.
+- FR-29 Registrar versões, aplicações, resultados, limitações, feedback, revisão e expiração.
+- FR-30 Bloquear compartilhamento quando autorização, licença, sanitização ou risco de reidentificação forem incertos.
+
+## Requisitos não funcionais adicionais
+- NFR-11 Isolamento de memória privada por portfólio/projeto, sem propagação implícita de permissões.
+- NFR-12 Proveniência e direitos devem acompanhar cada método compartilhado.
+- NFR-13 Recomendações de reutilização devem expor contexto, pressupostos, evidências e limites.
+- NFR-14 Conteúdo não validado não pode ser apresentado como eficácia comprovada.

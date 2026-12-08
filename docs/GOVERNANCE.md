@@ -23,3 +23,14 @@ Registrar decisão, responsável, data, racional, evidências, alternativas, cus
 
 ## Mudanças
 Requisitos e políticas versionados; revisão de segurança e privacidade; testes de regressão/evals; aprovação e plano de reversão antes de qualquer implementação futura.
+
+
+## Governança do conhecimento transversal (v0.1.3)
+- Publicação em biblioteca transversal exige proveniência, classificação, revisão de direitos/licença e avaliação de sensibilidade.
+- Bibliotecas especializadas podem conter métodos específicos de domínio; a presença em uma biblioteca não implica aplicabilidade universal.
+- Memórias privadas permanecem isoladas por padrão.
+- A recomendação de reutilização deve informar motivo, evidência, pressupostos, limites, custos e riscos.
+- O owner do projeto de destino decide se aceita a aplicação.
+- Nenhum método será aplicado, executado ou convertido em política operacional automaticamente.
+- Revisar métodos obsoletos, contestados ou dependentes de plataformas/condições que mudaram.
+- Registrar quem aprovou, em qual contexto, versão do método, finalidade e resultado.

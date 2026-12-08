@@ -9,3 +9,8 @@
 - [ADR-006 — Sanitized Learning](ADR-006-SANITIZED-LEARNING.md) — Aceito.
 
 ADRs documentam decisões; não implicam implementação. O ADR-004 da v0.1.0 (compartilhamento controlado, então proposto) é preservado no snapshot histórico da v0.1.0 e foi sucedido pela decisão mais específica ADR-006 da v0.1.1.
+
+
+## Evolução v0.1.3
+- [ADR-007 — Cross-Portfolio Knowledge Reuse](ADR-007-CROSS-PORTFOLIO-KNOWLEDGE-REUSE.md) — Aceito como princípio documental; não implementado.
+- [ADR-008 — Method Knowledge Lifecycle](ADR-008-METHOD-KNOWLEDGE-LIFECYCLE.md) — Aceito como princípio documental; não implementado.

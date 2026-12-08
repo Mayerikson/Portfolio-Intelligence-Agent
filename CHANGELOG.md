@@ -1,5 +1,12 @@
 # Histórico de Consolidação
 
+## v0.1.3 — Cross-Portfolio Intelligence & Knowledge Reuse (proposta documental)
+- Formaliza três níveis: biblioteca transversal, bibliotecas especializadas e memória privada por portfólio/projeto.
+- Define ciclo de vida de fontes e métodos, avaliação epistemológica, revisão de direitos, adequação contextual e aprovação do owner de destino.
+- Acrescenta entidades e requisitos para métodos, fontes, aplicações e resultados.
+- Registra ADR-007 e ADR-008.
+- Não implementa funcionalidades, conectores, catálogos executáveis ou automações.
+
 ## v0.1.2 — Consolidação documental integrada
 - Consolida os conteúdos válidos da baseline v0.1.0 e da evolução documental v0.1.1.
 - Incorpora a arquitetura integrada aprovada: agente único com Portfolio Intelligence Core e Opportunity & Learning Intelligence.

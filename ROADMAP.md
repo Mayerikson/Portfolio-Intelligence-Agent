@@ -36,3 +36,11 @@ Reavaliar cobertura, qualidade, custo, latência, capacidade, adoção e benefí
 
 ## Fora do horizonte aprovado
 Autonomia irrestrita; promoção automática; compartilhamento bruto; sincronização irrestrita; execução autônoma de código; gestão automática de produção; ações financeiras; escrita generalizada.
+
+
+## Extensão proposta v0.1.3 — inteligência transversal
+A capacidade transversal deve ser incorporada ao desenho das fases 1, 4 e 5, sem antecipar implementação:
+- Na descoberta, inventariar fontes, direitos, domínios e classificação.
+- Na avaliação, distinguir método documentado de método validado por aplicação.
+- No aprendizado transversal, incluir biblioteca transversal, bibliotecas especializadas, memória privada e avaliação de aplicabilidade no destino.
+**Gate adicional:** isolamento, proveniência, revisão de direitos, avaliação contextual e aprovação do owner demonstrados em desenho e testes antes de qualquer implementação futura.

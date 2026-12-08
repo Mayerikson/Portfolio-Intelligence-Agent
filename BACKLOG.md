@@ -72,3 +72,14 @@
 
 ## Aceite comum
 Permissões verificadas; proveniência; justificativa; logs sem segredos; testes e evals; documentação; rollback para escrita; aprovação humana quando aplicável. Nenhum item deste backlog foi implementado ou iniciado por esta consolidação.
+
+
+## P6 — Cross-Portfolio Intelligence & Knowledge Reuse (proposta documental v0.1.3)
+- PIA-050 Definir taxonomia de métodos, frameworks, técnicas, checklists e princípios.
+- PIA-051 Definir contrato de KnowledgeSource e Method com autoria, licença, versão e proveniência.
+- PIA-052 Especificar bibliotecas transversal, especializada e privada.
+- PIA-053 Definir avaliação de direitos, sensibilidade e risco de reidentificação.
+- PIA-054 Definir avaliação de aplicabilidade por portfólio de destino.
+- PIA-055 Definir aprovação do owner e registro de aplicação/resultados.
+- PIA-056 Definir revisão, expiração e descontinuação de métodos.
+**Aceite:** nenhum compartilhamento bruto; proveniência preservada; fronteiras de acesso verificáveis; incertezas explícitas; aprovação humana. Itens não implementados.
