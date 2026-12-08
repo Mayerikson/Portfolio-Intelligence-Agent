@@ -36,3 +36,8 @@ Não há implementação autorizada nesta versão. Não construir conectores, si
 
 ## Preservação documental
 Os documentos originais da v0.1.1 estão preservados em `archive/v0.1.1/` e no ZIP original arquivado. A baseline v0.1.0 está representada no histórico de decisões e na consolidação dos seus conteúdos válidos. Nenhum conteúdo válido foi intencionalmente removido; divergências foram reconciliadas no texto vigente e registradas no changelog/ADRs.
+
+## Evolução documental v0.1.3 — Cross-Portfolio Intelligence
+A proposta v0.1.3 especifica reutilização de conhecimento entre portfólios por três níveis: biblioteca transversal, bibliotecas especializadas e memória privada. A reutilização é contextual, mantém proveniência e direitos, exige revisão de segurança e aprovação do owner do destino. Consulte [Cross-Portfolio Intelligence & Knowledge Reuse](docs/CROSS-PORTFOLIO-INTELLIGENCE.md) e os [ADRs](docs/decisions/README.md).
+
+**Estado:** somente documentação; a v0.1.2 permanece como baseline integrada anterior. Nenhuma funcionalidade foi implementada.

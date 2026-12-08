@@ -71,3 +71,21 @@ A arquitetura é conceitual e não afirma que as camadas já existam como módul
 
 ## 6. Restrições da v0.1.2
 Nenhum componente será codificado, nenhum conector será ativado, nenhum banco/interface/serviço será criado e nenhum backlog real será modificado nesta entrega.
+
+
+## 7. Capacidade transversal — Cross-Portfolio Intelligence
+A arquitetura passa a especificar três níveis de conhecimento:
+1. Biblioteca transversal: métodos e padrões abstratos potencialmente reutilizáveis.
+2. Bibliotecas especializadas: conhecimento organizado por domínio.
+3. Memória privada: dados, fontes e decisões particulares de cada portfólio/projeto.
+
+A biblioteca transversal não substitui as memórias privadas nem concede acesso a elas. Um método pode ser compartilhado como abstração com proveniência, sem transferir o artefato de origem. A descoberta no projeto de destino deve aplicar filtros de autorização, domínio, finalidade, evidência, validade, direitos e restrições.
+
+### 7.1 Fluxo de reutilização
+Fonte autorizada → extração → classificação → avaliação epistemológica → abstração → revisão de direitos/sensibilidade → publicação no nível adequado → descoberta no destino → avaliação contextual → aprovação do owner → aplicação futura autorizada → resultado e feedback.
+
+### 7.2 Separação entre conhecimento e aplicação
+O PIA pode recomendar que um método seja considerado; não pode presumir que ele é adequado, executar a técnica ou alterar o processo do projeto sem aprovação. Aplicações e resultados permanecem vinculados ao contexto de origem.
+
+### 7.3 Componentes conceituais
+Method/Framework Registry, Domain Knowledge Library e Cross-Portfolio Applicability Review são conceitos documentais, não módulos implementados.

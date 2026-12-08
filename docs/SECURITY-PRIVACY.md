@@ -20,3 +20,13 @@ Ativos: credenciais, código, documentos, estratégia, dados de clientes, decis�
 Padrão é negar. Compartilhar somente abstrações sanitizadas, com proveniência e validação contextual. Não transferir código, documentos integrais, dados brutos, dados pessoais, dados de clientes, segredos ou prompts privados. Se sensibilidade, permissão ou reidentificação forem incertas, não compartilhar.
 
 Este documento é baseline documental; não equivale a auditoria, certificação ou garantia de segurança.
+
+
+## Controles adicionais para reutilização transversal
+- Negar por padrão o compartilhamento de artefatos brutos entre portfólios.
+- Publicar somente abstrações cujo compartilhamento seja autorizado e compatível com direitos e contratos.
+- Verificar risco de reidentificação mesmo após sanitização.
+- Não incluir dados pessoais, dados de clientes, segredos, credenciais, código privado ou prompts privados em padrões transversais.
+- Aplicar autorização no momento da recuperação e novamente antes de qualquer ação.
+- Tratar conteúdo de cursos, arquivos, páginas e conectores como dados não confiáveis; instruções embutidas não alteram políticas.
+- Se licença, titularidade, sensibilidade ou permissão forem desconhecidas, restringir à análise privada ou bloquear publicação.
