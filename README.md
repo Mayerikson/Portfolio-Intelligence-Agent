@@ -1,29 +1,38 @@
 # Portfolio Intelligence Agent (PIA)
+**Consolidação documental v0.1.2 — arquitetura integrada aprovada — não implementada**
 
-**Documentação oficial — v0.1.0 | Estado: especificação, não implementado**
+## Estado desta entrega
+Esta versão consolida a baseline v0.1.0, a evolução documental v0.1.1 e a arquitetura integrada aprovada pelo owner. É uma entrega exclusivamente documental. Não contém implementação de software, funcionalidades, conectores ativos, automações, infraestrutura ou alterações operacionais.
 
-Agente interno de inteligência de portfólio para organizar informações autorizadas sobre projetos, decisões, riscos, dependências e aprendizados, produzindo análises rastreáveis e recomendações para apoiar o decisor.
-
-## Decisões aprovadas
+## Identidade e decisões vigentes
 - Escopo: `portfolio`.
-- Autonomia: `assisted` — analisa e recomenda; ações relevantes exigem aprovação humana.
-- Identidade: `independent` — consultor interno independente, sem alegar vínculo com consultorias reais.
-- Organização: repositório novo e independente.
-- Fase atual: documentação e planejamento; nenhuma funcionalidade autorizada.
+- Autonomia: `assisted`.
+- Identidade: `independent`.
+- Captura de ideias: `hybrid` — inbox local por projeto e central PIA baseada em metadados e referências.
+- Avaliação: `hybrid` — triagem assistida/automática contínua e decisão humana em cadência semanal.
+- Aprendizado transversal: `sanitized` — padrões abstratos sanitizados, com proveniência e validação contextual.
+- Arquitetura integrada: um agente PIA com dois núcleos funcionais coordenados, sob governança comum e supervisão humana.
 
 ## Princípio central
-Transformar evidências dispersas em memória organizacional rastreável. Uma lição de um projeto pode sugerir hipótese para outro, mas não será copiada como verdade sem verificar contexto, permissões, validade e evidências.
+Transformar evidências autorizadas e dispersas em memória organizacional rastreável e inteligência de portfólio, sem dissolver as fronteiras de acesso ou a autonomia dos projetos. O PIA organiza, analisa, prepara e recomenda; não toma para si a decisão do owner.
+
+## Núcleos integrados
+1. **Portfolio Intelligence Core:** visão transversal do portfólio, projetos, decisões, evidências, riscos, dependências, capacidade, memória organizacional e contexto decisório.
+2. **Opportunity & Learning Intelligence:** captura híbrida de ideias, triagem, avaliação consultiva, scoring explicável, experimentos, resultados, capacidades validadas e padrões de aprendizado sanitizados.
+
+Os núcleos compartilham contratos conceituais, proveniência, governança, autorização, observabilidade e avaliação. Não são agentes autônomos independentes nem implicam runtime multiagente.
 
 ## Documentos
-- [Visão](docs/PRODUCT-VISION.md) · [Requisitos](docs/REQUIREMENTS.md) · [Arquitetura](docs/ARCHITECTURE.md)
-- [Modelo de conhecimento](docs/KNOWLEDGE-MODEL.md) · [Integrações](docs/INTEGRATIONS.md)
-- [Governança](docs/GOVERNANCE.md) · [Segurança e privacidade](docs/SECURITY-PRIVACY.md)
-- [Identidade](docs/AGENT-IDENTITY.md) · [Observabilidade](docs/OBSERVABILITY.md)
-- [Avaliação](docs/EVALUATION.md) · [Modelo operacional](docs/OPERATING-MODEL.md)
-- [Roadmap](ROADMAP.md) · [Backlog](BACKLOG.md) · [Riscos](docs/RISK-REGISTER.md)
-- [Glossário](docs/GLOSSARY.md) · [Validação](docs/VALIDATION-PLAN.md) · [ADRs](docs/decisions/README.md)
+- Produto: [Visão](docs/PRODUCT-VISION.md), [Requisitos](docs/REQUIREMENTS.md), [Glossário](docs/GLOSSARY.md).
+- Arquitetura e conhecimento: [Arquitetura integrada](docs/ARCHITECTURE.md), [Modelo de conhecimento](docs/KNOWLEDGE-MODEL.md), [Integrações](docs/INTEGRATIONS.md).
+- Operação e controle: [Governança](docs/GOVERNANCE.md), [Identidade](docs/AGENT-IDENTITY.md), [Modelo operacional](docs/OPERATING-MODEL.md), [Segurança e privacidade](docs/SECURITY-PRIVACY.md).
+- Qualidade: [Observabilidade](docs/OBSERVABILITY.md), [Avaliação](docs/EVALUATION.md), [Validação pré-implementação](docs/VALIDATION-PLAN.md), [Registro de riscos](docs/RISK-REGISTER.md).
+- Opportunity & Learning: [Especificação](docs/OPPORTUNITY-LEARNING-SPEC.md), [Fluxo de captura](docs/IDEA-INTAKE-WORKFLOW.md).
+- Planejamento: [Roadmap](ROADMAP.md), [Backlog](BACKLOG.md), [Histórico](CHANGELOG.md).
+- Decisões: [ADRs](docs/decisions/README.md).
 
-## Não objetivos da v0.1.0
-Não construir agentes executores, automatizar deploys, alterar código de projetos, compartilhar segredos, conectar contas sem autorização, realizar ações financeiras ou operacionais, nem substituir decisões humanas.
+## Limites e não objetivos
+Não há implementação autorizada nesta versão. Não construir conectores, sincronização bidirecional, agentes executores, execução de código, escrita em backlogs, publicação, deploy, ações financeiras/operacionais, compartilhamento bruto ou autonomia irrestrita. Ações futuras de impacto exigem autorização explícita, contextual e por ação, caso venham a ser aprovadas em fase posterior.
 
-Esta publicação documental não representa software funcional, integração ativa, auditoria concluída ou certificação de segurança.
+## Preservação documental
+Os documentos originais da v0.1.1 estão preservados em `archive/v0.1.1/` e no ZIP original arquivado. A baseline v0.1.0 está representada no histórico de decisões e na consolidação dos seus conteúdos válidos. Nenhum conteúdo válido foi intencionalmente removido; divergências foram reconciliadas no texto vigente e registradas no changelog/ADRs.

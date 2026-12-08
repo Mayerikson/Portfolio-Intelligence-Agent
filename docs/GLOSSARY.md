@@ -1,15 +1,22 @@
 # Glossário
 
-- Portfolio: conjunto de projetos sob prioridades comuns.
-- PIA: Portfolio Intelligence Agent.
-- Evidence: registro verificável que sustenta afirmação.
-- Claim: afirmação extraída, derivada ou inferida.
-- Provenance: origem e histórico de informação.
-- Lesson learned: aprendizado observado, limitado ao contexto validado.
-- Cross-project learning: reutilização controlada entre projetos.
-- Assisted autonomy: o agente analisa/prepara; humano autoriza ações relevantes.
-- Prompt injection: manipulação por conteúdo interpretado como instrução.
-- Eval: teste reproduzível de comportamento ou qualidade.
-- Explainability: exposição de evidências, premissas e caminho da recomendação.
-- Observability: compreensão do estado e comportamento por telemetria.
-- Abstenção: declarar insuficiência de evidência em vez de inventar resposta.
+- **Portfolio:** conjunto de projetos sob prioridades e governança comuns.
+- **PIA:** Portfolio Intelligence Agent.
+- **Portfolio Intelligence Core:** núcleo de inteligência transversal do portfólio.
+- **Opportunity & Learning Intelligence:** núcleo de captura, avaliação, experimentação e aprendizado.
+- **Evidence:** registro verificável que sustenta uma afirmação.
+- **Claim:** afirmação extraída, derivada ou inferida.
+- **Provenance:** origem e histórico de uma informação.
+- **Idea:** hipótese ainda não avaliada.
+- **Opportunity:** ideia triada com problema e hipótese de valor.
+- **Experiment:** teste delimitado para reduzir incerteza.
+- **Validated Capability:** capacidade testada com evidências, escopo e limitações.
+- **Learning Pattern:** princípio abstrato derivado de evidências, sem conteúdo bruto.
+- **Assisted autonomy:** o agente analisa/prepara; humano autoriza ações relevantes.
+- **Hybrid idea intake:** inbox local por projeto e central PIA de metadados/referências.
+- **Sanitized learning:** compartilhamento apenas de padrões abstraídos e sanitizados.
+- **Prompt injection:** manipulação por conteúdo interpretado indevidamente como instrução.
+- **Eval:** teste reproduzível de comportamento ou qualidade.
+- **Explainability:** exposição de evidências, premissas e justificativa verificável.
+- **Observability:** compreensão do estado e comportamento por telemetria.
+- **Abstenção:** declarar insuficiência de evidência em vez de inventar resposta.

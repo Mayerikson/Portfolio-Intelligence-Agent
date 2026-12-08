@@ -1,6 +1,4 @@
-# ADR-002: Autonomia assistida
+# ADR-002 — Assisted Autonomy
+**Estado:** Aceito. **Decisão:** autonomia `assisted`.
 
-- Estado: Aceito.
-- Decisão: autonomia `assisted`.
-
-O agente pode pesquisar, sintetizar, comparar, preparar e recomendar. Escrita ou ação de impacto exige aprovação explícita por ação, com alvo, escopo e consequência visíveis. Não existe aprovação implícita ou permanente. Políticas futuras devem ser aplicadas fora do modelo de linguagem.
+O PIA pode pesquisar fontes autorizadas, organizar evidências, sintetizar, comparar, preparar e recomendar. Promoção a backlog, compartilhamento, escrita ou ação de impacto exige aprovação humana específica, com alvo, escopo e consequência visíveis. Não existe aprovação implícita ou permanente. O modelo de linguagem não aplica nem concede permissões.

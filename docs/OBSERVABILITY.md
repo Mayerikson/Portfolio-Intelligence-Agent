@@ -1,16 +1,16 @@
 # Observabilidade e Explainability
 
 ## Objetivo
-Reconstruir por que o agente respondeu, recomendou ou tentou executar uma ação, com custo e desempenho mensuráveis.
+Reconstruir por que o PIA respondeu, avaliou ou recomendou, com origem das evidências, custo e desempenho mensuráveis. Não expor cadeia de pensamento privada; fornecer justificativas verificáveis.
 
-## Eventos
-Consulta; escopo; fontes recuperadas; filtros de autorização; evidências selecionadas; modelo/versão; ferramentas; aprovação solicitada/recebida/negada; resposta; feedback; erro; custo.
+## Eventos conceituais
+Consulta; escopo; fontes recuperadas; filtros de autorização; evidências selecionadas; IdeaCaptured; IdeaLinked; TriageSuggested; AssessmentProduced; HumanDecision; ExperimentApproved/Completed; PatternProposed; SanitizationReviewed; ApplicabilityAssessed; LearningAdopted/Rejected; aprovação solicitada/recebida/negada; resposta; feedback; erro; custo.
 
 ## Métricas
-Latência; taxa de erro; custo por tarefa; cobertura de citações; precisão de recuperação; afirmações sem suporte; abstenção apropriada; recomendações aceitas/rejeitadas; violações de política; tentativas de acesso cruzado; frescor das fontes.
+Latência; taxa de erro; custo por tarefa; cobertura de citações; precisão de recuperação; afirmações sem suporte; abstenção apropriada; tempo até triagem; itens sem destino; duplicatas relacionadas; promoções; experimentos concluídos; hipóteses confirmadas/refutadas; padrões reutilizados; rejeições por contexto; frescor das fontes; violações de política; tentativas de acesso cruzado; vazamentos (meta zero).
 
 ## Explainability
-Para cada recomendação: fontes, trechos de suporte, premissas, inferências, lacunas, confiança e fatores que poderiam alterar a conclusão.
+Para cada recomendação/avaliação: fontes, trechos de suporte, dimensões e pesos, premissas, inferências, lacunas, confiança, trade-offs e fatores que poderiam alterar a conclusão.
 
 ## Privacidade
 Não registrar segredos ou conteúdo integral desnecessário. Usar IDs correlacionáveis, redação e retenção limitada.

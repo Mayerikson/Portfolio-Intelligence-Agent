@@ -1,13 +1,19 @@
 # Modelo Operacional
 
 ## Cadência proposta
-Revisão semanal de mudanças, bloqueios, riscos e prioridades; revisão mensal de desempenho, capacidade e custos; revisão por evento após incidente, release ou mudança de escopo. Automatização depende de aprovação.
+- Contínuo: captura local e triagem assistida, sem alterar prioridades ou interromper execução.
+- Semanal: revisão humana de ideias, oportunidades, decisões pendentes e propostas.
+- Mensal: revisão de portfólio, capacidade, experimentos, padrões, custos e desempenho.
+- Por evento: revisão após incidente, release, resultado relevante ou mudança de escopo.
 
-## Entregáveis
-Resumo executivo; ficha de projeto; registro de decisão; mapa de dependências; registro de riscos; lições; relatório de experimento; recomendação de priorização.
+## Entregáveis conceituais
+Resumo executivo; ficha de projeto; registro de decisão; mapa de dependências; registro de riscos; inbox e relatório de triagem; avaliação de oportunidade; relatório de experimento; padrão de aprendizado; recomendação de priorização.
 
 ## Responsabilidades
-Owner do portfólio define estratégia e aprova acesso; owner do projeto valida contexto; PIA coleta dentro das permissões, analisa e recomenda; administrador técnico futuro mantém conectores, segurança e auditoria.
+Owner do portfólio define estratégia e aprova acesso; owner do projeto valida contexto, destino e aplicabilidade; PIA organiza evidências, analisa e recomenda; administrador técnico futuro mantém conectores, segurança e auditoria.
+
+## Limites
+Limite sugerido de um experimento estratégico ativo por projeto, salvo exceção documentada. Cada projeto mantém autonomia sobre seu backlog.
 
 ## Divergências
 Sinalizar conflito entre fontes e relatos, preservar ambos e solicitar validação. Não resolver silenciosamente.

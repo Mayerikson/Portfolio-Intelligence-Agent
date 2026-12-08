@@ -1,0 +1,20 @@
+# Histórico de Consolidação
+
+## v0.1.2 — Consolidação documental integrada
+- Consolida os conteúdos válidos da baseline v0.1.0 e da evolução documental v0.1.1.
+- Incorpora a arquitetura integrada aprovada: agente único com Portfolio Intelligence Core e Opportunity & Learning Intelligence.
+- Mantém decisões `portfolio`, `assisted`, `independent`, `hybrid` para captura e avaliação e `sanitized` para aprendizado transversal.
+- Integra requisitos, modelo de conhecimento, governança, segurança, observabilidade, avaliação, riscos, roadmap e backlog.
+- Organiza o roadmap em fases 0–7, mantendo gates e dependências.
+- Preserva o ZIP original e os documentos-fonte da v0.1.1 em `archive/`.
+- Nenhuma funcionalidade foi implementada.
+
+## v0.1.1 — Evolução documental
+- Introduziu inbox híbrida, revisão híbrida e aprendizado sanitizado.
+- Acrescentou Opportunity & Learning Intelligence, estados de oportunidade, scoring consultivo, fluxo de captura, cadência semanal, limites anti-procrastinação e validação contextual.
+- A documentação original integral está preservada em `archive/v0.1.1/`.
+
+## v0.1.0 — Baseline documental
+- Estabeleceu escopo `portfolio`, autonomia `assisted` e identidade `independent`.
+- Definiu a visão de memória organizacional, arquitetura conceitual em camadas, proveniência, recuperação autorizada, governança, segurança, observabilidade, avaliação, operação, riscos e roadmap inicial.
+- ADR-004 sobre compartilhamento controlado foi proposta na v0.1.0; a decisão evoluiu na v0.1.1 para ADR-006 — Sanitized Learning.

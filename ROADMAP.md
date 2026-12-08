@@ -1,32 +1,38 @@
-# Roadmap
+# Roadmap Integrado
 
-**Planejamento; nenhuma fase implementada.**
+**Planejamento documental. Nenhuma fase desta versão foi implementada. A sequência e os gates são propostas sujeitas à validação e aprovação antes de qualquer desenvolvimento.**
 
-## Fase 0 — Fundação documental (atual)
-- [x] Registrar escopo, autonomia e identidade.
-- [x] Documentar visão, requisitos, arquitetura e governança.
-- [x] Especificar segurança, observabilidade e avaliação.
-- [ ] Revisão humana e aprovação da linha de base.
+## Fase 0 — Fundação documental
+Consolidar visão, decisões, requisitos, arquitetura integrada, segurança, governança, observabilidade, avaliação, roadmap e backlog.
+**Gate:** baseline documental revisada e aprovada. Estado documental: consolidado na v0.1.2.
 
 ## Fase 1 — Descoberta e desenho
-Validar casos reais; mapear fontes, owners e permissões; classificar dados; escolher armazenamento/busca; threat model; métricas e evals.
-**Gate:** aprovação explícita do desenho e MVP.
+Validar casos reais; selecionar 3–5 projetos-piloto; mapear fontes, owners, permissões e sensibilidade; validar inboxes e cadência; aprovar taxonomia, scoring, threat model, retenção, métricas e evals.
+**Gate:** desenho do MVP, autorização, owners e critérios de aceitação aprovados.
 
-## Fase 2 — MVP somente leitura
-Catálogo; um conector read-only; ingestão com proveniência; recuperação autorizada; respostas citadas; relatórios simples; telemetria.
-**Gate:** isolamento, recuperação, citações e segurança aprovados.
+## Fase 2 — Portfolio Intelligence Core, somente leitura
+Validar catálogo de projetos, ingestão autorizada, proveniência, recuperação com filtros de autorização, memória de decisões, evidências, riscos, dependências e relatórios citados.
+**Gate:** isolamento, recuperação, citações, abstenção e segurança aprovados em piloto.
 
-## Fase 3 — Memória organizacional
-Decisões, riscos, experimentos, lições, busca temporal e feedback.
-**Gate:** rastreabilidade demonstrada em piloto.
+## Fase 3 — Opportunity & Learning: captura e triagem
+Validar inbox local, central de metadados/referências, relações de duplicatas, triagem explicável e revisão humana semanal.
+**Gate:** captura não interrompe; nenhuma tarefa/prioridade/backlog é alterado sem aprovação; rastreabilidade validada.
 
-## Fase 4 — Inteligência transversal
-Dependências, duplicações, abstração sanitizada e recomendação de reutilização com aprovação.
-**Gate:** não vazamento e aplicabilidade validados.
+## Fase 4 — Avaliação, experimentos e capacidades
+Validar scoring consultivo, custo de oportunidade, hipóteses, orçamento/limites, critérios, resultados e registro de capacidades validadas.
+**Gate:** avaliação reproduzível; pontuação não substitui decisão; resultados e incertezas rastreáveis.
 
-## Fase 5 — Assistência operacional
-Preparar tickets/planos, previews, aprovações por ação e execução limitada/reversível se autorizada.
-**Gate:** threat model atualizado, rollback testado e evals sem regressões críticas.
+## Fase 5 — Aprendizado transversal sanitizado
+Validar Learning Pattern, abstração, sanitização, revisão de sensibilidade/reidentificação, proveniência e aplicabilidade no destino.
+**Gate:** testes adversariais sem vazamento; owner do destino aprova; feedback e validade registrados.
 
-## Fora do horizonte
-Autonomia irrestrita, escrita generalizada, ações financeiras, gestão automática de produção e compartilhamento irrestrito.
+## Fase 6 — Integrações controladas e assistência aprovada
+Avaliar conectores read-only e, separadamente, propostas de backlog com preview, autorização por ação, auditoria e rollback.
+**Gate:** permissões, revogação, rollback, auditoria e evals aprovados. Escrita não é habilitada automaticamente por esta fase.
+
+## Fase 7 — Evolução, escala e otimização governada
+Reavaliar cobertura, qualidade, custo, latência, capacidade, adoção e benefícios; otimizar contratos e processos; considerar novas capacidades somente com evidência, threat model atualizado e aprovação explícita.
+**Gate:** benefício demonstrado sem regressões críticas; governança e segurança revalidadas.
+
+## Fora do horizonte aprovado
+Autonomia irrestrita; promoção automática; compartilhamento bruto; sincronização irrestrita; execução autônoma de código; gestão automática de produção; ações financeiras; escrita generalizada.

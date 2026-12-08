@@ -1,8 +1,11 @@
-# ADRs
+# Architecture Decision Records (ADRs)
 
-- [ADR-001 — Escopo de portfólio](ADR-001-PORTFOLIO-SCOPE.md)
-- [ADR-002 — Autonomia assistida](ADR-002-ASSISTED-AUTONOMY.md)
-- [ADR-003 — Identidade independente](ADR-003-INDEPENDENT-IDENTITY.md)
-- [ADR-004 — Compartilhamento controlado](ADR-004-CONTROLLED-KNOWLEDGE-SHARING.md)
+## Decisões vigentes
+- [ADR-001 — Portfolio Scope](ADR-001-PORTFOLIO-SCOPE.md) — Aceito.
+- [ADR-002 — Assisted Autonomy](ADR-002-ASSISTED-AUTONOMY.md) — Aceito.
+- [ADR-003 — Independent Identity](ADR-003-INDEPENDENT-IDENTITY.md) — Aceito.
+- [ADR-004 — Hybrid Idea Intake](ADR-004-HYBRID-IDEA-INTAKE.md) — Aceito.
+- [ADR-005 — Hybrid Review](ADR-005-HYBRID-REVIEW.md) — Aceito.
+- [ADR-006 — Sanitized Learning](ADR-006-SANITIZED-LEARNING.md) — Aceito.
 
-ADRs documentam decisões; não implicam implementação.
+ADRs documentam decisões; não implicam implementação. O ADR-004 da v0.1.0 (compartilhamento controlado, então proposto) é preservado no snapshot histórico da v0.1.0 e foi sucedido pela decisão mais específica ADR-006 da v0.1.1.
