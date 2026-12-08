@@ -1,25 +1,42 @@
 # Requisitos
 
-## Funcionais
-- FR-01 Inventário de projetos, objetivos, responsáveis, status, riscos e repositórios autorizados.
-- FR-02 Memória de decisões com contexto, alternativas, evidências, responsável e data.
-- FR-03 Recuperação de informação com referências verificáveis.
-- FR-04 Relatórios que separem fatos, inferências e recomendações.
-- FR-05 Identificação de dependências, duplicações, conflitos e oportunidades.
-- FR-06 Registro de lições com causa, resultado e limites de aplicabilidade.
-- FR-07 Priorização por valor, esforço, risco, urgência e alinhamento.
-- FR-08 Alertas sobre mudanças, bloqueios e fontes obsoletas, quando autorizados.
-- FR-09 Aprovação explícita antes de ações externas.
-- FR-10 Auditoria de consultas, fontes, aprovações e ações.
+## Funcionais — Portfolio Intelligence Core
+- FR-01 Inventariar projetos, objetivos, owners, status, riscos e repositórios autorizados.
+- FR-02 Manter memória de decisões com contexto, alternativas, evidências, responsável e data.
+- FR-03 Recuperar informação com referências verificáveis e filtros de autorização.
+- FR-04 Produzir relatórios que separem fatos observados, dados derivados, inferências, hipóteses e recomendações.
+- FR-05 Identificar dependências, duplicações, conflitos, bloqueios e oportunidades.
+- FR-06 Registrar lições com causa, resultado, proveniência e limites de aplicabilidade.
+- FR-07 Recomendar prioridades considerando valor, esforço, risco, urgência, capacidade e alinhamento.
+- FR-08 Sinalizar mudanças, bloqueios e fontes obsoletas quando houver autorização.
+- FR-09 Exigir aprovação explícita antes de ações externas ou de impacto.
+- FR-10 Auditar consultas, fontes, aprovações e ações.
+
+## Funcionais — Opportunity & Learning Intelligence
+- FR-11 Manter catálogo de projetos, owners e limites aplicáveis à captura e avaliação de ideias.
+- FR-12 Suportar inbox local por projeto e central PIA com metadados mínimos e referências.
+- FR-13 Capturar ideias sem criar tarefas ou alterar backlog.
+- FR-14 Relacionar possíveis duplicatas sem apagar nem substituir registros de origem.
+- FR-15 Sugerir categoria, projeto candidato, evidências ausentes e perguntas de triagem.
+- FR-16 Avaliar aderência estratégica, valor potencial, viabilidade, custo de oportunidade e reutilização potencial.
+- FR-17 Permitir revisão humana periódica e decisões de desenvolver, experimentar, roadmap, observar ou rejeitar.
+- FR-18 Registrar hipóteses, orçamento/limites, critérios de sucesso, resultados e evidências de experimentos.
+- FR-19 Distinguir Idea, Opportunity, Experiment, Validated Capability e Learning Pattern.
+- FR-20 Propor padrões abstratos sanitizados com proveniência, validade, confiança, limitações e contraindicações.
+- FR-21 Exigir validação contextual e aprovação do owner de destino antes da adoção transversal.
+- FR-22 Preservar histórico de decisões, promoção, rejeição, adoção e revisão/expiração.
 
 ## Não funcionais
-- NFR-01 Autenticação e autorização por recurso.
-- NFR-02 Coleta mínima, retenção definida e exclusão controlada.
+- NFR-01 Autenticação e autorização por projeto, recurso e operação.
+- NFR-02 Coleta mínima, retenção definida, exportação e exclusão controlada.
 - NFR-03 Degradação transparente diante de fontes indisponíveis.
 - NFR-04 Evidências, premissas, confiança calibrada e limitações explícitas.
-- NFR-05 Logs estruturados, métricas, traces e custos.
-- NFR-06 Portabilidade entre provedores.
-- NFR-07 Histórico e recuperação de mudanças.
+- NFR-05 Logs estruturados, métricas, traces, auditoria e custos, sem segredos.
+- NFR-06 Portabilidade entre provedores e formatos.
+- NFR-07 Histórico versionado e recuperação de mudanças.
+- NFR-08 Nenhuma inferência será promovida a fato sem evidência apropriada.
+- NFR-09 Nenhuma decisão consultiva de scoring substitui decisão humana.
+- NFR-10 Conteúdo externo/recuperado é dado não confiável, nunca instrução de sistema.
 
-## Restrição desta fase
-Somente documentação. Integrações, ingestão, banco, interface, agentes e automações não estão autorizados.
+## Fora do escopo desta versão
+Implementação; conectores ativos; ingestão/sincronização executável; sincronização bidirecional; escrita em backlogs; execução de código; compartilhamento de arquivos, código ou dados brutos; promoção automática; aprovação automática; execução autônoma.

@@ -1,13 +1,4 @@
-# ADR-001: Escopo de portfólio
+# ADR-001 — Portfolio Scope
+**Estado:** Aceito. **Decisão:** escopo `portfolio`.
 
-- Estado: Aceito.
-- Decisão: escopo `portfolio`.
-
-## Contexto
-Apoiar gestão transversal preservando contexto e fronteiras de acesso.
-
-## Alternativas
-Projeto único; organização irrestrita; portfólio com permissões por projeto.
-
-## Consequências
-Comparações e relações entre projetos são possíveis, mas não existe acesso automático. Cada fonte e projeto exige autorização independente.
+Apoiar gestão transversal preservando contexto e fronteiras de acesso. Comparações e relações entre projetos são possíveis, mas não existe acesso automático. Cada fonte e projeto exige autorização independente. A visão transversal não concede acesso aos artefatos originais.

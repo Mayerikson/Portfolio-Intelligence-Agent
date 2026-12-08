@@ -1,44 +1,74 @@
-# Backlog
+# Backlog Consolidado
 
-Itens indicativos; nenhum está autorizado para implementação nesta fase.
+**Itens indicativos; nenhum item está autorizado para implementação pela v0.1.2.** Os IDs PIA-OPL da v0.1.1 são preservados para Opportunity & Learning. Os IDs PIA da v0.1.0 permanecem como referência histórica para Portfolio Intelligence; a consolidação abaixo agrupa sem apagar a origem.
 
-## P0 — Pré-requisitos
-- PIA-001 Validar casos de uso e personas.
+## P0 — Descoberta, governança e pré-requisitos
+- PIA-001 / PIA-OPL-001 Validar casos de uso, projetos-piloto e captura híbrida.
 - PIA-002 Inventariar fontes, owners, permissões e sensibilidade.
 - PIA-003 Definir threat model e matriz de autorização.
-- PIA-004 Definir esquema canônico.
-- PIA-005 Definir proveniência e citações.
-- PIA-006 Criar dataset sintético e rubricas.
-- PIA-007 Definir retenção, exportação e exclusão.
+- PIA-004 Definir esquema/modelo canônico e taxonomia de estados.
+- PIA-005 Definir proveniência, citações e metadados da central.
+- PIA-006 Criar fixtures sintéticas, rubricas e evals.
+- PIA-007 Definir retenção, exportação, arquivamento e exclusão.
+- PIA-OPL-002 Definir contrato mínimo da inbox local.
+- PIA-OPL-005 Calibrar critérios e pesos de scoring.
+- PIA-OPL-006 Definir agenda e limite da revisão semanal.
 
-## P1 — MVP somente leitura
+## P1 — Portfolio Intelligence Core, somente leitura
 - PIA-010 Catálogo de projetos.
-- PIA-011 Conector GitHub read-only com allowlist.
-- PIA-012 Ingestão incremental e deduplicação.
-- PIA-013 Retrieval híbrido com filtros de autorização.
-- PIA-014 Respostas citadas e abstenção.
-- PIA-015 Auditoria e telemetria.
+- PIA-011 Conector GitHub read-only com allowlist (sujeito a autorização futura).
+- PIA-012 Ingestão incremental, normalização e deduplicação com proveniência.
+- PIA-013 Retrieval híbrido com filtros obrigatórios de autorização.
+- PIA-014 Respostas citadas, abstenção e relatórios.
+- PIA-015 Auditoria, telemetria e observabilidade.
 - PIA-016 Relatório executivo.
-
-## P2 — Memória
 - PIA-020 Registro de decisões/ADRs.
 - PIA-021 Riscos, incidentes e experimentos.
 - PIA-022 Lições com contexto de validade.
 - PIA-023 Linha do tempo por projeto.
 - PIA-024 Feedback.
 
-## P3 — Inteligência transversal
+## P2 — Captura e triagem Opportunity & Learning
+- PIA-OPL-003 Definir metadados da central.
+- PIA-OPL-004 Aprovar taxonomia de estados.
+- PIA-OPL-007 Definir retenção e arquivamento.
+- PIA-OPL-010 Inbox local.
+- PIA-OPL-011 Central de metadados/referências.
+- PIA-OPL-012 Relações de duplicatas sem apagar origem.
+- PIA-OPL-013 Triagem assistida explicável.
+- PIA-OPL-014 Relatório semanal.
+- PIA-OPL-015 Registro de decisões.
+
+## P3 — Avaliação, experimentos e capacidades
+- PIA-OPL-020 Opportunity Scoring.
+- PIA-OPL-021 Custo de oportunidade.
+- PIA-OPL-022 Proposta para backlog local, sem aplicação automática.
+- PIA-OPL-023 Experiment Registry.
+- PIA-OPL-024 Outcome Tracking.
+- PIA-OPL-025 Histórico de capacidades validadas.
 - PIA-030 Grafo de dependências.
+- PIA-034 Priorização contextual.
+
+## P4 — Aprendizado transversal sanitizado
 - PIA-031 Detecção de padrões reutilizáveis.
 - PIA-032 Abstração e sanitização de lições.
 - PIA-033 Avaliação de aplicabilidade.
-- PIA-034 Priorização e custo de oportunidade.
+- PIA-OPL-030 Learning Pattern Registry.
+- PIA-OPL-031 Abstração de lições.
+- PIA-OPL-032 Verificação de sensibilidade/reidentificação.
+- PIA-OPL-033 Avaliação de aplicabilidade.
+- PIA-OPL-034 Aprovação do owner de destino.
+- PIA-OPL-035 Feedback de adoção/rejeição.
 
-## P4 — Assistência aprovada
+## P5 — Integrações e assistência controlada
 - PIA-040 Preparar issues e planos sem publicar.
 - PIA-041 Preview de mudanças.
 - PIA-042 Aprovação explícita por ação.
-- PIA-043 Execução limitada, auditada e reversível.
+- PIA-043 Execução limitada, auditada e reversível, somente se futuramente autorizada.
+- PIA-OPL-040 Conectores read-only.
+- PIA-OPL-041 Propostas de backlog com preview.
+- PIA-OPL-042 Aprovação e auditoria.
+- PIA-OPL-043 Métricas de impacto/custo.
 
 ## Aceite comum
-Permissões verificadas; proveniência; logs sem segredos; testes; evals; documentação; rollback para escrita; aprovação humana quando aplicável.
+Permissões verificadas; proveniência; justificativa; logs sem segredos; testes e evals; documentação; rollback para escrita; aprovação humana quando aplicável. Nenhum item deste backlog foi implementado ou iniciado por esta consolidação.
