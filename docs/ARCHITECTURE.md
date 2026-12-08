@@ -89,3 +89,12 @@ O PIA pode recomendar que um método seja considerado; não pode presumir que el
 
 ### 7.3 Componentes conceituais
 Method/Framework Registry, Domain Knowledge Library e Cross-Portfolio Applicability Review são conceitos documentais, não módulos implementados.
+
+## 8. Contexto institucional — AI Venture Powerhouse
+A camada institucional enquadra o PIA como inteligência central de uma organização venture com modelo econômico híbrido e mercado B2B/B2C. A organização mantém ventures de marcas independentes; o PIA oferece visão consolidada somente sobre dados e referências autorizados.
+
+A arquitetura lógica distingue: **Institutional / Strategic Core** (direção e políticas); **PIA Institutional Intelligence** (inteligência e recomendações); **Shared Capabilities** (tecnologia, IA, dados, design, mídia, growth e governança, quando formalmente disponibilizadas); e **Independent Ventures** (owners, métricas, dados e operação próprios).
+
+Capacidades compartilhadas não implicam compartilhamento de dados, credenciais, código, clientes ou IP. Cada venture mantém memória privada por padrão. Relações de serviço, titularidade, licenças e custos exigem instrumentos próprios.
+
+Esta seção é documental e não declara que unidades, equipes ou infraestrutura estejam implementadas.

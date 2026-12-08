@@ -34,3 +34,10 @@ Requisitos e políticas versionados; revisão de segurança e privacidade; teste
 - Nenhum método será aplicado, executado ou convertido em política operacional automaticamente.
 - Revisar métodos obsoletos, contestados ou dependentes de plataformas/condições que mudaram.
 - Registrar quem aprovou, em qual contexto, versão do método, finalidade e resultado.
+
+## Governança institucional da AI Venture Powerhouse
+Investimentos, contratos, compromissos externos, transferência/licenciamento de IP, compartilhamento de dados, publicação, ações financeiras, acesso privilegiado, mudanças em produção e encerramento de venture exigem aprovação humana explícita.
+
+O PIA é assessor, não autoridade executiva. Autorizações identificam ator, ação, alvo, escopo, prazo e consequência. Permissões não se propagam entre ventures. Em conflito entre política institucional e autonomia operacional, interromper ação de risco, registrar e escalar ao responsável humano.
+
+A arquitetura de marcas é independente. Endosso institucional é opcional e depende de aprovação. Pertencer ao portfólio não transfere titularidade de ativos ou responsabilidade contratual.

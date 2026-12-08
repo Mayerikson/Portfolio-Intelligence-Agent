@@ -44,3 +44,22 @@ A capacidade transversal deve ser incorporada ao desenho das fases 1, 4 e 5, sem
 - Na avaliação, distinguir método documentado de método validado por aplicação.
 - No aprendizado transversal, incluir biblioteca transversal, bibliotecas especializadas, memória privada e avaliação de aplicabilidade no destino.
 **Gate adicional:** isolamento, proveniência, revisão de direitos, avaliação contextual e aprovação do owner demonstrados em desenho e testes antes de qualquer implementação futura.
+
+## Evolução institucional — AI Venture Powerhouse v1.0 (proposta)
+### Etapa I — Constituição e descoberta
+Aprovar Charter, arquitetura organizacional, governança, arquitetura de marcas e ficha de venture. Inventariar projetos existentes com confirmação humana; não classificá-los automaticamente.
+**Gate:** identidade institucional, responsáveis, fronteiras de dados e critérios de entrada aprovados.
+
+### Etapa II — Portfolio intelligence
+Desenhar catálogo institucional e visão consolidada com recuperação autorizada, proveniência e isolamento entre ventures.
+**Gate:** autorização e isolamento demonstrados em testes.
+
+### Etapa III — Venture lifecycle
+Definir critérios para as etapas Discovery, Validation, Design, Build, Launch, Growth, Scale e Review, mantendo os estados operacionais Incubation, Development, Maintenance, Pivot, Paused, Discontinued e Exit em campo separado.
+**Gate:** cada decisão tem owner, evidência, orçamento/limite e registro.
+
+### Etapa IV — Shared capabilities
+Avaliar serviços compartilhados por escopo, prioridade, custo, SLA e autorização.
+**Gate:** titularidade, responsabilidades, acesso e custos formalizados.
+
+Nenhuma etapa constitui autorização automática de desenvolvimento ou operação.
