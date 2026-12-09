@@ -37,7 +37,6 @@ Reavaliar cobertura, qualidade, custo, latência, capacidade, adoção e benefí
 ## Fora do horizonte aprovado
 Autonomia irrestrita; promoção automática; compartilhamento bruto; sincronização irrestrita; execução autônoma de código; gestão automática de produção; ações financeiras; escrita generalizada.
 
-
 ## Extensão proposta v0.1.3 — inteligência transversal
 A capacidade transversal deve ser incorporada ao desenho das fases 1, 4 e 5, sem antecipar implementação:
 - Na descoberta, inventariar fontes, direitos, domínios e classificação.
@@ -62,4 +61,12 @@ Definir critérios para as etapas Discovery, Validation, Design, Build, Launch, 
 Avaliar serviços compartilhados por escopo, prioridade, custo, SLA e autorização.
 **Gate:** titularidade, responsabilidades, acesso e custos formalizados.
 
-Nenhuma etapa constitui autorização automática de desenvolvimento ou operação.
+## Extensão proposta — Knowledge Reuse Roadmap
+Documento complementar: [docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md](docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
+
+- **P0:** taxonomia, inventário de fontes/direitos, contrato KnowledgeSource/Method e fronteiras de bibliotecas.
+- **P1:** fixtures sintéticas, avaliação offline de classificação, scoring, sanitização e risco de reidentificação.
+- **P2:** piloto read-only em domínio e projetos autorizados, com feedback manual.
+- **P3:** conectores e propostas de backlog somente após gates de segurança, preview, aprovação e rollback.
+
+A extensão detalha a capacidade Cross-Portfolio já prevista; não cria novo núcleo, agente independente ou autorização de implementação.
