@@ -70,3 +70,17 @@ Documento complementar: [docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md](docs/PIA-KNOWLEDGE
 - **P3:** conectores e propostas de backlog somente após gates de segurança, preview, aprovação e rollback.
 
 A extensão detalha a capacidade Cross-Portfolio já prevista; não cria novo núcleo, agente independente ou autorização de implementação.
+
+
+## Extensão — Portfolio Execution Control (PEC), 2027
+
+A especificação está em [docs/PORTFOLIO-EXECUTION-CONTROL.md](docs/PORTFOLIO-EXECUTION-CONTROL.md). Ela coordena a execução dos três projetos sem criar um quarto produto.
+
+- **PEC-P0 — Manual:** registro único de compromissos, uma entrega principal por projeto, check-in diário de 5–10 minutos e revisão semanal de 20–30 minutos.
+- **PEC-P1 — Assistido:** coleta read-only de issues, PRs, commits e marcos; combinar evidência GitHub com horas e resultados informados pelo owner; relatório com citações e NOT_VERIFIED.
+- **PEC-P2 — Lembretes:** lembrete diário e revisão semanal somente após definição de horário/canal pelo owner; alterações de prioridades e escrita no GitHub exigem aprovação.
+- **PEC-P3 — Dashboard:** somente após pelo menos quatro ciclos semanais demonstrando utilidade do processo manual/assistido.
+
+Baseline de capacidade: 12h ICS, 7h Biblr, 3h PIA e 3h buffer/revisão por semana (25h de referência). Meta financeira do portfólio: R$ 5.000 de faturamento bruto mensal em dezembro de 2027; orçamento incremental inicial R$ 0. O ICS é a faixa prioritária de receita, Biblr a faixa protegida de produção e PIA a camada de controle.
+
+Alertas: atraso, falta de evidência, scope creep e possível hiperfoco (>25% acima da alocação, com deslocamento de outro projeto). Alertas são prompts de decisão, não punições nem travas irreversíveis.

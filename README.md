@@ -51,3 +51,8 @@ Documentos: [Institutional Charter](docs/institutional/INSTITUTIONAL-CHARTER.md)
 
 ## Evolução complementar — Knowledge Reuse
 A proposta [PIA Knowledge Reuse Roadmap](docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md) detalha taxonomia, proveniência, direitos, três níveis de biblioteca, scoring explicável, Bounded Efficiency, Explainability & Observability e gates de adoção. É documentação de planejamento; não autoriza implementação.
+
+
+## Portfolio Execution Control (PEC)
+
+O PIA coordena a capacidade de controle de execução do portfólio: compromissos, alocação de capacidade, check-ins, detecção de desvios, relatórios diários/semanais e registro de decisões. Consulte [Portfolio Execution Control — Operating Contract 2027](docs/PORTFOLIO-EXECUTION-CONTROL.md). O documento define inicialmente um processo manual, evoluindo para relatórios assistidos read-only; não declara automação ou monitoramento contínuo já implementados.

@@ -104,3 +104,17 @@ Documento: [docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md](docs/PIA-KNOWLEDGE-REUSE-ROADMA
 - PIA-075 Definir budgets, métricas, abstenção e limites de recuperação.
 - PIA-076 Definir auditoria, aprovação por owner, feedback e ciclo de revisão.
 **Aceite:** documentação completa, fixtures não sensíveis, fronteiras de acesso e gates de aprovação definidos. Nenhum item implementado.
+
+
+## P9 — Portfolio Execution Control (PEC), 2027
+Documento: [docs/PORTFOLIO-EXECUTION-CONTROL.md](docs/PORTFOLIO-EXECUTION-CONTROL.md). Itens propostos para planejamento; não significam implementação concluída.
+- PIA-080 Definir contrato de compromisso, status, owner, prazo, estimativa, aceite e evidência.
+- PIA-081 Criar registro semanal único de compromissos e capacidade por projeto.
+- PIA-082 Criar templates de check-in diário e relatório diário.
+- PIA-083 Criar template de revisão semanal e scorecard de execução.
+- PIA-084 Definir alertas de atraso, ausência de evidência, scope creep e focus drift.
+- PIA-085 Implementar coleta GitHub read-only com proveniência e estados NOT_VERIFIED.
+- PIA-086 Implementar relatório assistido diário/semanal com fatos, inferências e lacunas separados.
+- PIA-087 Avaliar lembretes agendados após o owner definir horário e canal.
+- PIA-088 Avaliar dashboard somente após quatro ciclos úteis.
+**Aceite:** check-in ≤10 min; revisão semanal ≤30 min; nenhuma prioridade ou tarefa alterada silenciosamente; nenhum esforço inferido apenas por commits; orçamento zero para o estágio manual; owner aprova mudanças e trade-offs.
