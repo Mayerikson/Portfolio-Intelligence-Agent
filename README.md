@@ -24,7 +24,7 @@ Os núcleos compartilham contratos conceituais, proveniência, governança, auto
 
 ## Documentos
 - Produto: [Visão](docs/PRODUCT-VISION.md), [Requisitos](docs/REQUIREMENTS.md), [Glossário](docs/GLOSSARY.md).
-- Arquitetura e conhecimento: [Arquitetura integrada](docs/ARCHITECTURE.md), [Modelo de conhecimento](docs/KNOWLEDGE-MODEL.md), [Integrações](docs/INTEGRATIONS.md).
+- Arquitetura e conhecimento: [Arquitetura integrada](docs/ARCHITECTURE.md), [Modelo de conhecimento](docs/KNOWLEDGE-MODEL.md), [Integrações](docs/INTEGRATIONS.md), [Cross-Portfolio Intelligence](docs/CROSS-PORTFOLIO-INTELLIGENCE.md), [Knowledge Reuse Roadmap](docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
 - Operação e controle: [Governança](docs/GOVERNANCE.md), [Identidade](docs/AGENT-IDENTITY.md), [Modelo operacional](docs/OPERATING-MODEL.md), [Segurança e privacidade](docs/SECURITY-PRIVACY.md).
 - Qualidade: [Observabilidade](docs/OBSERVABILITY.md), [Avaliação](docs/EVALUATION.md), [Validação pré-implementação](docs/VALIDATION-PLAN.md), [Registro de riscos](docs/RISK-REGISTER.md).
 - Opportunity & Learning: [Especificação](docs/OPPORTUNITY-LEARNING-SPEC.md), [Fluxo de captura](docs/IDEA-INTAKE-WORKFLOW.md).
@@ -48,3 +48,6 @@ A AI Venture Powerhouse é a organização central de criação e desenvolviment
 Documentos: [Institutional Charter](docs/institutional/INSTITUTIONAL-CHARTER.md), [Organizational Architecture](docs/institutional/ORGANIZATIONAL-ARCHITECTURE.md), [Brand Architecture](docs/institutional/BRAND-ARCHITECTURE.md), [Portfolio Register](docs/institutional/PORTFOLIO-REGISTER.md) e [Governance Policy](docs/institutional/GOVERNANCE-POLICY.md).
 
 **Limite:** evolução documental; não constitui pessoa jurídica, holding, contrato societário, transferência de IP ou autorização de implementação.
+
+## Evolução complementar — Knowledge Reuse
+A proposta [PIA Knowledge Reuse Roadmap](docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md) detalha taxonomia, proveniência, direitos, três níveis de biblioteca, scoring explicável, Bounded Efficiency, Explainability & Observability e gates de adoção. É documentação de planejamento; não autoriza implementação.
