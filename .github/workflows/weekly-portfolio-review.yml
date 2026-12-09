@@ -1,0 +1,108 @@
+name: Weekly Portfolio Review Email Notification
+
+on:
+  schedule:
+    # 08:00 America/Sao_Paulo (UTC-03:00) every Monday
+    - cron: "0 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-portfolio-review
+  cancel-in-progress: false
+
+jobs:
+  create-review-issue:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create the weekly briefing issue and notify the owner
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const assignee = "Mayerikson";
+
+            const date = new Intl.DateTimeFormat("en-CA", {
+              timeZone: "America/Sao_Paulo",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit"
+            }).format(new Date());
+
+            const title = `Portfolio Review — ${date}`;
+
+            // Avoid duplicate issues if the workflow is manually re-run.
+            const existing = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: "open",
+              per_page: 100
+            });
+
+            if (existing.data.some(issue => issue.title === title)) {
+              core.info(`An open briefing already exists: ${title}`);
+              return;
+            }
+
+            const body = [
+              "# Weekly Portfolio Review — PIA",
+              "",
+              "**When:** Monday, 08:00 (America/Sao_Paulo)",
+              "**Duration:** 30 minutes",
+              "**Owner:** @Mayerikson",
+              "",
+              "## 1. Executive briefing",
+              "- What was completed last week?",
+              "- What is overdue, blocked, or not verified?",
+              "- What decision needs the owner's approval?",
+              "",
+              "## 2. Biblr — protected delivery track (7h/week baseline)",
+              "- Active C0–C7 cycle and acceptance evidence:",
+              "- Tests/rendered artifacts/rights status:",
+              "- Blocker and next milestone:",
+              "",
+              "## 3. Intelligence Commerce Studio — primary revenue track (12h/week baseline)",
+              "- Customer conversations and qualified leads:",
+              "- Offers/proposals/orders/revenue:",
+              "- Variable costs, fees, refunds and contribution margin:",
+              "- Next commercial experiment:",
+              "",
+              "## 4. Portfolio Intelligence Agent — control track (3h/week baseline)",
+              "- PEC progress and evidence:",
+              "- Commitment register and reporting completeness:",
+              "- Risks, scope creep and decisions:",
+              "",
+              "## 5. Focus and capacity control",
+              "- Planned vs actual hours by project (owner-reported):",
+              "- Missed or displaced protected blocks:",
+              "- New ideas captured without interrupting committed work:",
+              "",
+              "## 6. Decisions and commitments for this week",
+              "- ICS — one primary outcome, owner, due date and acceptance evidence:",
+              "- Biblr — one primary outcome, owner, due date and acceptance evidence:",
+              "- PIA — one primary outcome, owner, due date and acceptance evidence:",
+              "- Explicit trade-offs approved by the owner:",
+              "",
+              "## Reporting rules",
+              "- Separate GitHub-verified facts, owner-reported updates, inference and missing data.",
+              "- Do not infer hours worked from commits.",
+              "- Do not mark work DONE without acceptance evidence.",
+              "- Do not silently change priorities, deadlines or scope.",
+              "- Portfolio planning baseline: 25h/week (12h ICS, 7h Biblr, 3h PIA, 3h buffer/review).",
+              "- 2027 portfolio objective: BRL 5,000 gross monthly revenue by December; target, not forecast or guarantee."
+            ].join("\n");
+
+            const issue = await github.rest.issues.create({
+              owner,
+              repo,
+              title,
+              body,
+              assignees: [assignee]
+            });
+
+            core.notice(`Created briefing issue #${issue.data.number}: ${issue.data.html_url}`);
