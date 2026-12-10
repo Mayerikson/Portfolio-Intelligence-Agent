@@ -17,7 +17,7 @@
     "build": "npm run build --workspace @pia/contracts && npm run build --workspace @pia/api && npm run build --workspace @pia/web",
     "typecheck": "npm run build --workspace @pia/contracts && npm run typecheck --workspace @pia/contracts && npm run typecheck --workspace @pia/api && npm run typecheck --workspace @pia/web",
     "test": "npm run build --workspace @pia/contracts && npm run test --workspace @pia/api",
-    "lint": "eslint apps packages vitest.config.ts",
+    "lint": "eslint \"apps/**/*.{ts,tsx}\" \"packages/**/*.ts\" vitest.config.ts",
     "check": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
