@@ -33,20 +33,25 @@ function App() {
     <aside className="sidebar">
       <a className="brand" href="#overview"><span className="brand-mark">P</span><span><b>PIA</b><small>PORTFOLIO INTELLIGENCE</small></span></a>
       <p className="nav-caption">WORKSPACE</p>
-      <div className="workspace"><span className="workspace-avatar">M</span><span><b>Meu portfólio</b><small>Owner workspace</small></span></div>
+      <div className="workspace"><span className="workspace-avatar">M</span><span><b>Meu portfólio</b><small>Ambiente local</small></span></div>
       <nav aria-label="Navegação principal">
-        {nav.map(([mark, label, id], index) => <a className={index === 0 ? "nav-link active" : "nav-link"} href={"#" + id} key={id}><span>{mark}</span>{label}{id === "chat" && <i>IA</i>}</a>)}
+        {nav.map(([mark, label, id], index) => {
+          const contents = <><span>{mark}</span>{label}{id === "chat" && <i>IA</i>}</>;
+          return index === 0
+            ? <a className="nav-link active" href="#overview" key={id}>{contents}</a>
+            : <button className="nav-link disabled" type="button" disabled aria-disabled="true" title="Disponível em uma próxima etapa" key={id}>{contents}</button>;
+        })}
       </nav>
       <div className="sidebar-bottom">
-        <div className="autonomy"><span className="green-dot" /><div><b>Autonomia assistida</b><small>Decisões sob aprovação humana</small></div></div>
-        <div className="owner"><span className="owner-avatar">O</span><div><b>Owner</b><small>Administrador do workspace</small></div></div>
+        <div className="autonomy"><span className="green-dot" /><div><b>Autonomia assistida</b><small>Princípio de produto e governança</small></div></div>
+        <div className="owner"><span className="owner-avatar">L</span><div><b>Ambiente local</b><small>Autenticação será implementada em S1</small></div></div>
       </div>
     </aside>
     <main className="content" id="overview">
       <header className="topbar"><div className="crumb">Workspace <span>/</span> <b>Visão geral</b></div><div className="top-actions"><span className="preview">FOUNDATION PREVIEW</span><span className={"api-state " + apiState}><i />{statusLabel}</span></div></header>
       <section className="heading"><div><p className="eyebrow">PORTFOLIO INTELLIGENCE SYSTEM</p><h1>Visão geral</h1><p>Inteligência, contexto e controle para decisões melhores em todo o portfólio.</p></div><span className="version">◷ &nbsp;Fundação v0.2.0</span></section>
       <section className="hero">
-        <div className="hero-copy"><span className="hero-label"><i /> FUNDAÇÃO DO SISTEMA</span><h2>Seu portfólio.<br /><em>Uma visão inteligente.</em></h2><p>O ambiente inicial do PIA está preparado. As capacidades de portfólio serão ativadas por etapas, com evidências, permissões e aprovação humana.</p><div className="hero-foot"><span>✓</span> Governança assistida ativa como regra de projeto</div></div>
+        <div className="hero-copy"><span className="hero-label"><i /> FUNDAÇÃO DO SISTEMA</span><h2>Seu portfólio.<br /><em>Uma visão inteligente.</em></h2><p>O ambiente inicial do PIA está preparado. As capacidades de portfólio serão ativadas por etapas, com evidências, permissões e aprovação humana.</p><div className="hero-foot"><span>✓</span> Governança assistida definida como regra de produto</div></div>
         <div className="orbital" aria-hidden="true"><div className="orbit orbit-a" /><div className="orbit orbit-b" /><div className="orbit orbit-c" /><div className="core">P</div><span className="sat sat-a">PI</span><span className="sat sat-b">OL</span><span className="sat sat-c">EX</span><small>CONNECTED INTELLIGENCE</small></div>
       </section>
       <section className="section-title"><div><h2>Estado da fundação</h2><p>Conectividade e capacidades atualmente disponíveis.</p></div><span>S0 / FOUNDATION</span></section>
