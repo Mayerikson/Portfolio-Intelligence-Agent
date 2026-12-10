@@ -156,3 +156,19 @@ Documentos: [Technical Foundation](docs/TECHNICAL-FOUNDATION-0.2.0.md), [Accepta
 - PIA-115 Definir release gate e revisão de segurança antes de qualquer deployment público.
 
 **Aceite:** modularidade sem microserviços prematuros; autorização antes da recuperação; zero escrita externa no MVP; evidências rastreáveis; testes de isolamento e prompt injection; nenhuma prioridade, prazo ou backlog alterado silenciosamente. Todos os itens permanecem propostos e não iniciados por este PR.
+
+
+## P12 — S0 Software Foundation (implementação em revisão)
+
+Documento: [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md). PR: https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12.
+
+- PIA-120 Criar workspace npm e baseline TypeScript estrita.
+- PIA-121 Criar API Fastify com liveness/readiness e health probe PostgreSQL.
+- PIA-122 Criar contrato Zod compartilhado para health responses.
+- PIA-123 Criar shell React/Vite para dashboard, chat e operações com estados vazios honestos.
+- PIA-124 Criar PostgreSQL local via Docker Compose e Drizzle adapter.
+- PIA-125 Criar CI para lint, typecheck, testes, build e audit de dependências.
+- PIA-126 Gerar, revisar e versionar package-lock.json antes de release.
+- PIA-127 Confirmar execução local e documentação de setup.
+
+**Estado:** implementação preparada em PR #12; não marcar S0 como concluído até CI, lockfile, revisão e merge. S0 não entrega autenticação, autorização, catálogo, conectores, IA, dados privados ou deployment.

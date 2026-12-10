@@ -1,11 +1,11 @@
 # Histórico de Consolidação
 
-## v0.2.0 — Technical Foundation & MVP Blueprint (proposta documental)
+## v0.2.0 — Technical Foundation & MVP Blueprint
 - Registra a escolha do owner por evolução completa e interface integrada: dashboard, chat e central de operações.
-- Propõe modular monolith, stack inicial, boundaries, primeiro vertical slice read-only e sequência S0–S10.
-- Define acceptance plan para evidências, citações, isolamento, prompt injection, revogação e ausência de escrita externa.
-- Registra ADR-009 como proposta sujeita à revisão do owner.
-- Não cria runtime, banco, frontend, API, conectores, credenciais ou deployment.
+- Owner aprovou a baseline modular monolítica e a stack inicial em 2026-12-10; identidade, hospedagem, modelo e pilotos permanecem abertos.
+- Define o primeiro vertical slice read-only e critérios de aceite para evidências, citações, isolamento, prompt injection e revogação.
+- S0 Software Foundation preparado em PR #12: workspace, API health, React shell, PostgreSQL local, Compose, CI e testes.
+- S0 permanece em revisão; não constitui release funcional ou autorização para dados privados, conectores ou deployment.
 
 ## v0.1.3 — Cross-Portfolio Intelligence & Knowledge Reuse (proposta documental)
 - Formaliza três níveis: biblioteca transversal, bibliotecas especializadas e memória privada por portfólio/projeto.
