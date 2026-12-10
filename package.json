@@ -2,6 +2,7 @@
   "name": "portfolio-intelligence-agent",
   "version": "0.2.0",
   "private": true,
+  "type": "module",
   "description": "Governed portfolio intelligence workspace",
   "engines": {
     "node": ">=22.12.0"
