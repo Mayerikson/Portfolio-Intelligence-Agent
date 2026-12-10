@@ -1,10 +1,10 @@
 # PIA v0.2.0 — Technical Foundation & MVP Blueprint
 
-**Status:** proposta técnica para revisão do owner; documentação somente.  
+**Status:** baseline técnica aprovada pelo owner em 2026-12-10; S0 em implementação.  
 **Baseline:** main em 5375931e5f3942302311075b7cc502b8c1c21018 (PR #10 incorporado).  
 **Autonomia:** assisted. **Identidade:** independent.  
 **Interface escolhida:** dashboard executivo + chat inteligente + central de operações.  
-**Implementação:** não iniciada por este documento.
+**Implementação:** S0 preparado em PR #12; ainda não é release funcional.
 
 ## 1. Objetivo da versão
 
@@ -57,7 +57,7 @@ Não foram encontrados, na árvore atual de main, runtime da aplicação, API, f
 | Empacotamento | Docker Compose local | Reproduzir web, API, worker e PostgreSQL sem serviço pago obrigatório. |
 | CI | GitHub Actions | Lint, typecheck, testes, build e verificação de dependências. |
 
-Esta tabela é uma recomendação de engenharia para o MVP, não uma decisão aceita. A versão exata das dependências, hospedagem, provedor de IA e identidade externa permanecem sujeitas à revisão e aprovação.
+A stack foi aprovada pelo owner para iniciar S0. Os manifests fixam versões diretas; o lockfile completo ainda precisa ser gerado, revisado e versionado. Hospedagem de produção, provedor de IA e identidade externa permanecem decisões abertas.
 
 ### Alternativas explicitamente adiadas
 
@@ -301,7 +301,7 @@ O MVP não será considerado pronto se qualquer item crítico falhar:
 
 ## 15. Decisões ainda abertas
 
-1. Aprovar ou revisar a baseline TypeScript/Node, Fastify, React/Vite e PostgreSQL.
+1. Baseline TypeScript/Node, Fastify, React/Vite e PostgreSQL: aprovada pelo owner em 2026-12-10.
 2. Escolher o provedor de identidade e o modelo de autenticação.
 3. Definir hospedagem e política de backup para produção.
 4. Escolher provedor/modelo de IA após evals e análise de privacidade/custo.
@@ -311,6 +311,10 @@ O MVP não será considerado pronto se qualquer item crítico falhar:
 
 ## 16. Gate de aprovação
 
-Este blueprint autoriza apenas revisão técnica e preparação do plano. A implementação de software começa em branch própria depois que o owner aprovar a baseline tecnológica, os projetos-piloto, o modelo de identidade e os critérios do S0/S1.
+Este blueprint autoriza a implementação de S0 em branch própria. S1 e os demais slices dependem dos gates correspondentes. A aprovação da stack não autoriza autenticação externa, conexão privada, provedor de IA, deployment público ou escrita externa.
 
 Nenhuma integração privada será autenticada, nenhuma credencial será solicitada ou armazenada, nenhum repositório de projeto será alterado e nenhuma ação externa será executada por este documento.
+
+
+## S0 implementation note
+The initial workspace, API health endpoints, React/Vite shell, PostgreSQL local service, Drizzle adapter, CI and health tests are prepared in [PR #12](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12). See [S0 Software Foundation](S0-SOFTWARE-FOUNDATION.md) for exact scope, setup and limitations. This scaffold does not implement portfolio data access or business workflows.

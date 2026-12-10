@@ -1,0 +1,35 @@
+{
+  "name": "portfolio-intelligence-agent",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Governed portfolio intelligence workspace",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:api": "npm run build --workspace @pia/contracts && npm run dev --workspace @pia/api",
+    "dev:web": "npm run dev --workspace @pia/web",
+    "build": "npm run build --workspace @pia/contracts && npm run build --workspace @pia/api && npm run build --workspace @pia/web",
+    "typecheck": "npm run build --workspace @pia/contracts && npm run typecheck --workspace @pia/contracts && npm run typecheck --workspace @pia/api && npm run typecheck --workspace @pia/web",
+    "test": "npm run build --workspace @pia/contracts && npm run test --workspace @pia/api",
+    "lint": "eslint \"apps/**/*.{ts,tsx}\" \"packages/**/*.ts\" vitest.config.ts",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.7",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.16.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0",
+    "tsx": "4.23.15",
+    "vitest": "5.1.2"
+  }
+}

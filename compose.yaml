@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: \${POSTGRES_DB:-pia_dev}
+      POSTGRES_USER: \${POSTGRES_USER:-pia}
+      POSTGRES_PASSWORD: \${POSTGRES_PASSWORD:?Copy .env.example to .env before starting}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pia_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \${POSTGRES_USER:-pia} -d \${POSTGRES_DB:-pia_dev}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  pia_postgres_data:

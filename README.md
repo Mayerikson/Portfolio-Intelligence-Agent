@@ -1,10 +1,10 @@
 # Portfolio Intelligence Agent (PIA)
-**Baseline documental v0.1.3 + proposta técnica v0.2.0 — aplicação ainda não implementada**
+**PIA v0.2.0 — baseline técnica aprovada; fundação S0 em revisão**
 
 ## Estado atual
-A baseline documental v0.1.x está consolidada. A v0.2.0 acrescenta um blueprint técnico e critérios de aceite propostos para o primeiro MVP; continua sendo uma entrega documental. O repositório ainda não contém runtime da aplicação, API, frontend, banco de dados ou conectores executáveis. O workflow semanal existente cria uma issue de revisão; não envia e-mail.
+A baseline documental v0.1.x e o blueprint técnico v0.2.0 estão consolidados. O owner aprovou a stack técnica em 2026-12-10. A fundação S0 (workspaces, API health, shell React, PostgreSQL local, CI e testes) está preparada em PR #12; até o merge e o commit do lockfile, não é uma release funcional. O CI já passou. O workflow semanal cria uma issue de revisão; não envia e-mail.
 
-Consulte [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md), [MVP Acceptance Plan](docs/MVP-ACCEPTANCE-0.2.0.md) e [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
+Consulte [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md), [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md), [MVP Acceptance Plan](docs/MVP-ACCEPTANCE-0.2.0.md) e [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
 
 ## Identidade e decisões vigentes
 - Escopo: `portfolio`.
@@ -34,7 +34,7 @@ Os núcleos compartilham contratos conceituais, proveniência, governança, auto
 - Decisões: [ADRs](docs/decisions/README.md).
 
 ## Limites e não objetivos
-Não há implementação autorizada nesta versão. Não construir conectores, sincronização bidirecional, agentes executores, execução de código, escrita em backlogs, publicação, deploy, ações financeiras/operacionais, compartilhamento bruto ou autonomia irrestrita. Ações futuras de impacto exigem autorização explícita, contextual e por ação, caso venham a ser aprovadas em fase posterior.
+A autorização atual cobre a fundação S0. Não construir conectores privados, sincronização bidirecional, agentes executores, execução de código, escrita em backlogs, publicação, deploy público, ações financeiras/operacionais, compartilhamento bruto ou autonomia irrestrita. S1 deve estabelecer autenticação e isolamento antes de conectar dados privados. Ações futuras de impacto exigem autorização explícita, contextual e por ação.
 
 ## Preservação documental
 Os documentos originais da v0.1.1 estão preservados em `archive/v0.1.1/` e no ZIP original arquivado. A baseline v0.1.0 está representada no histórico de decisões e na consolidação dos seus conteúdos válidos. Nenhum conteúdo válido foi intencionalmente removido; divergências foram reconciliadas no texto vigente e registradas no changelog/ADRs.
@@ -62,4 +62,8 @@ Consulte [Portfolio Opportunity Register 2027](docs/PORTFOLIO-OPPORTUNITY-REGIST
 
 
 ## PIA v0.2.0 — Technical Foundation & MVP Blueprint
-A proposta técnica recomenda um modular monolith com dashboard executivo, chat read-only e central de operações. O primeiro vertical slice é o Portfolio Intelligence Core com catálogo, allowlist de repositórios, ingestão GitHub read-only, evidências com proveniência e relatórios citados. A baseline tecnológica, identidade, hospedagem, provedor de IA e repositórios-piloto permanecem sujeitos à revisão do owner. Nenhuma implementação, conexão privada ou escrita externa é autorizada por estes documentos.
+A baseline técnica aprovada recomenda um modular monolith com dashboard executivo, chat read-only e central de operações. O S0 prepara a estrutura e os health checks; o primeiro vertical slice funcional permanece o Portfolio Intelligence Core. Identidade externa, hospedagem de produção, provedor de IA e repositórios-piloto continuam em aberto. Nenhuma conexão privada ou escrita externa é autorizada pelo S0.
+
+
+## Desenvolvimento local
+Consulte [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md) para requisitos, setup, comandos de verificação e limites de segurança. A fundação ainda não deve ser exposta à internet nem utilizada com dados privados.

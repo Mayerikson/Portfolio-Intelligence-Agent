@@ -1,6 +1,6 @@
 # ADR-009 — Technical Foundation and MVP Boundary
 
-**Status:** Proposed — owner review required.  
+**Status:** Accepted for S0 technical baseline — owner approval on 2026-12-10. Remaining open decisions are not approved by this status.  
 **Date:** 2026-12-10.  
 **Supersedes:** none.  
 **Related:** ADR-002 (Assisted Autonomy), ADR-007 (Cross-Portfolio Knowledge Reuse), ADR-008 (Method Knowledge Lifecycle), Portfolio Engineering Intelligence.
@@ -15,10 +15,10 @@ The technical baseline must support both functional cores without turning the PI
 
 Adopt a **modular monolith** as the initial deployment architecture, with explicit domain, application, policy, connector, and interface boundaries.
 
-Proposed technology baseline:
+Approved technology baseline for S0 and subsequent MVP slices:
 
 - TypeScript on Node.js 22+;
-- pnpm workspaces;
+- npm workspaces (selected for the initial scaffold);
 - Fastify REST API;
 - React + Vite web application;
 - PostgreSQL with Drizzle and explicit migrations;
@@ -28,7 +28,7 @@ Proposed technology baseline:
 - Docker Compose for reproducible local development;
 - GitHub Actions for CI.
 
-The exact dependency versions, production hosting, identity provider, and model provider remain open until evaluated.
+Initial package versions are pinned in workspace manifests; the CI-generated lockfile must be reviewed and committed before release builds. Production hosting, identity provider, and model provider remain open until evaluated.
 
 ## MVP boundary
 
@@ -83,8 +83,8 @@ Not preferred. Evaluate a GitHub App with installation limited to approved repos
 - The UI can expose dashboard, chat, and operations without creating separate products.
 - The first implementation remains intentionally read-only.
 - The architecture is portable, but production deployment and identity are not yet selected.
-- The owner must approve the open decisions and pilot scope before implementation begins.
+- The owner approved the technical baseline and S0 start on 2026-12-10; the remaining open decisions and pilot scope still require separate approval.
 
 ## Security and release gate
 
-No private GitHub connection, production deployment, model-provider connection, or external write capability is authorized by this proposed ADR. Implementation must pass the acceptance criteria in docs/MVP-ACCEPTANCE-0.2.0.md and the existing governance/security/evaluation documents.
+No private GitHub connection, production deployment, model-provider connection, or external write capability is authorized by this ADR or by S0. Implementation must pass the acceptance criteria in docs/MVP-ACCEPTANCE-0.2.0.md and the existing governance/security/evaluation documents.
