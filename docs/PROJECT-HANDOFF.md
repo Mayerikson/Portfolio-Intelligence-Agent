@@ -102,7 +102,7 @@ Execution order and acceptance criteria are in [PRIORITIZED-EXECUTION-PLAN.md](P
 
 ## 8. Open maintenance items
 
-At this snapshot, Dependabot PRs #13–#17 are open. Review each independently; do not batch-merge dependency updates without CI and peer-range verification. In particular, PR #17 proposes TypeScript 7.0.2, while the merged baseline pins TypeScript 6.0.3 after resolving the previous lint-toolchain compatibility issue.
+At this snapshot, Dependabot PRs #13–#17 are open. Review each independently; do not batch-merge dependency updates without CI and peer-range verification. PRs #13–#16 passed their observed CI runs. PR #17 proposes TypeScript 7.0.2 and its CI failed during dependency installation: `typescript-eslint@8.75.0` declares peer support `typescript >=4.8.4 <6.1.0`, so 7.0.2 is incompatible with the current lint toolchain. Keep the merged TypeScript 6.0.3 baseline unless the toolchain is deliberately upgraded and the full checks pass. Failure run: [#48668183490](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/48668183490).
 
 Issue #7 remains the weekly portfolio-review item created by the existing workflow; it is not proof of automatic portfolio analysis or email delivery.
 
