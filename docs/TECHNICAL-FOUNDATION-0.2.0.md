@@ -1,10 +1,10 @@
 # PIA v0.2.0 — Technical Foundation & MVP Blueprint
 
-**Status:** baseline técnica aprovada pelo owner em 2026-12-10; S0 em implementação.  
-**Baseline:** main em 5375931e5f3942302311075b7cc502b8c1c21018 (PR #10 incorporado).  
+**Status:** baseline técnica aprovada pelo owner em 2026-12-10; S0 mergeado; S1 pendente do gate de segurança/identidade.  
+**Baseline inicial:** main em 5375931e5f3942302311075b7cc502b8c1c21018 (PR #10 incorporado); S0 atual: merge commit `1aa4930804ee4f277a44395624014b4a242c8098` (PR #12).  
 **Autonomia:** assisted. **Identidade:** independent.  
 **Interface escolhida:** dashboard executivo + chat inteligente + central de operações.  
-**Implementação:** S0 preparado em PR #12; ainda não é release funcional.
+**Implementação:** S0 mergeado; fundação executável inicial, ainda não é MVP operacional nem release de produção.
 
 ## 1. Objetivo da versão
 
@@ -19,14 +19,9 @@ PEC, Knowledge Reuse e Portfolio Engineering Intelligence são capacidades coord
 
 ## 2. Estado de partida verificado
 
-A branch main está no commit 5375931e5f3942302311075b7cc502b8c1c21018, que incorpora o PR #10. O repositório contém uma baseline documental extensa, ADRs, roadmaps, backlog, um workflow do GitHub Actions e documentos de governança.
+A branch main agora incorpora o PR #12 (merge commit `1aa4930804ee4f277a44395624014b4a242c8098`). O repositório contém uma fundação executável inicial: workspaces npm, contratos Zod, API Fastify, shell React/Vite, adapter PostgreSQL/Drizzle, Docker Compose, CI, testes de health e lockfile versionado.
 
-Não foram encontrados, na árvore atual de main, runtime da aplicação, API, frontend, banco de dados, pacote de dependências, testes de aplicação ou conectores executáveis. Portanto:
-
-- arquitetura e contratos estão documentados, não implementados;
-- o workflow semanal cria uma issue de revisão; seu nome atual menciona e-mail, mas o YAML auditado não contém etapa de envio de e-mail;
-- a issue #7 é uma pauta criada pelo workflow, não evidência de que o PIA já faça análise automática do portfólio;
-- PR #10 adicionou uma especificação de engenharia governada, não um agente de correção.
+A fundação não é o PIA operacional. Ainda não existem autenticação, policy layer, catálogo de portfólio/projetos, migrations de domínio, conectores, evidence store, retrieval, provedor de IA, chat funcional, PEC persistido ou deployment de produção. O workflow semanal cria uma issue de revisão; não envia e-mail. A issue #7 é uma pauta criada pelo workflow, não evidência de análise automática do portfólio. PR #10 adicionou uma especificação de engenharia governada, não um agente de correção.
 
 ## 3. Princípios técnicos propostos
 
@@ -57,7 +52,7 @@ Não foram encontrados, na árvore atual de main, runtime da aplicação, API, f
 | Empacotamento | Docker Compose local | Reproduzir web, API, worker e PostgreSQL sem serviço pago obrigatório. |
 | CI | GitHub Actions | Lint, typecheck, testes, build e verificação de dependências. |
 
-A stack foi aprovada pelo owner para iniciar S0. Os manifests fixam versões diretas; o lockfile completo ainda precisa ser gerado, revisado e versionado. Hospedagem de produção, provedor de IA e identidade externa permanecem decisões abertas.
+A stack foi aprovada pelo owner para iniciar S0. Os manifests fixam versões diretas e `package-lock.json` está versionado. A CI ainda deve migrar de `npm install` para `npm ci` (issue #18). Hospedagem de produção, provedor de identidade/autenticação e provedor de IA permanecem decisões abertas.
 
 ### Alternativas explicitamente adiadas
 
@@ -311,10 +306,10 @@ O MVP não será considerado pronto se qualquer item crítico falhar:
 
 ## 16. Gate de aprovação
 
-Este blueprint autoriza a implementação de S0 em branch própria. S1 e os demais slices dependem dos gates correspondentes. A aprovação da stack não autoriza autenticação externa, conexão privada, provedor de IA, deployment público ou escrita externa.
+Este blueprint autorizou a implementação de S0, já mergeada pelo PR #12. S1 e os demais slices dependem dos gates correspondentes. A issue #18 registra o hardening restante de S0; a issue #19 registra o gate de threat model e identidade. A aprovação da stack não autoriza autenticação externa, conexão privada, provedor de IA, deployment público ou escrita externa.
 
 Nenhuma integração privada será autenticada, nenhuma credencial será solicitada ou armazenada, nenhum repositório de projeto será alterado e nenhuma ação externa será executada por este documento.
 
 
 ## S0 implementation note
-The initial workspace, API health endpoints, React/Vite shell, PostgreSQL local service, Drizzle adapter, CI and health tests are prepared in [PR #12](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12). See [S0 Software Foundation](S0-SOFTWARE-FOUNDATION.md) for exact scope, setup and limitations. This scaffold does not implement portfolio data access or business workflows.
+The initial workspace, API health endpoints, React/Vite shell, PostgreSQL local service, Drizzle adapter, CI, tests and committed lockfile were merged through [PR #12](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12). See [S0 Software Foundation](S0-SOFTWARE-FOUNDATION.md) and [Project Handoff](PROJECT-HANDOFF.md) for exact scope, setup and limitations. S0 does not implement portfolio data access or business workflows.
