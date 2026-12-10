@@ -1,8 +1,10 @@
 # Portfolio Intelligence Agent (PIA)
-**Consolidação documental v0.1.2 — arquitetura integrada aprovada — não implementada**
+**Baseline documental v0.1.3 + proposta técnica v0.2.0 — aplicação ainda não implementada**
 
-## Estado desta entrega
-Esta versão consolida a baseline v0.1.0, a evolução documental v0.1.1 e a arquitetura integrada aprovada pelo owner. É uma entrega exclusivamente documental. Não contém implementação de software, funcionalidades, conectores ativos, automações, infraestrutura ou alterações operacionais.
+## Estado atual
+A baseline documental v0.1.x está consolidada. A v0.2.0 acrescenta um blueprint técnico e critérios de aceite propostos para o primeiro MVP; continua sendo uma entrega documental. O repositório ainda não contém runtime da aplicação, API, frontend, banco de dados ou conectores executáveis. O workflow semanal existente cria uma issue de revisão; não envia e-mail.
+
+Consulte [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md), [MVP Acceptance Plan](docs/MVP-ACCEPTANCE-0.2.0.md) e [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
 
 ## Identidade e decisões vigentes
 - Escopo: `portfolio`.
@@ -57,3 +59,7 @@ O PIA coordena a capacidade de controle de execução do portfólio: compromisso
 
 ## Registro de oportunidades 2027
 Consulte [Portfolio Opportunity Register 2027](docs/PORTFOLIO-OPPORTUNITY-REGISTER-2027.md) para as hipóteses transversais de IA, governança, DVR/visão computacional, agentic commerce, geração de imagens, DuckDB/Parquet e manutenção preditiva. O registro preserva ideias para triagem; não altera prioridades, orçamento ou autorização dos projetos.
+
+
+## PIA v0.2.0 — Technical Foundation & MVP Blueprint
+A proposta técnica recomenda um modular monolith com dashboard executivo, chat read-only e central de operações. O primeiro vertical slice é o Portfolio Intelligence Core com catálogo, allowlist de repositórios, ingestão GitHub read-only, evidências com proveniência e relatórios citados. A baseline tecnológica, identidade, hospedagem, provedor de IA e repositórios-piloto permanecem sujeitos à revisão do owner. Nenhuma implementação, conexão privada ou escrita externa é autorizada por estes documentos.

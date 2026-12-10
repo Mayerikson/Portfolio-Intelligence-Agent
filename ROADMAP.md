@@ -88,3 +88,26 @@ Alertas: atraso, falta de evidência, scope creep e possível hiperfoco (>25% ac
 ## Proposed extension — Portfolio Engineering Intelligence
 
 The planning specification is [docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md). It describes a governed, phased engineering capability using read-only evidence first, followed by sandboxed diagnosis and draft PRs only after explicit project-owner approval. It does not authorize code execution, repository writes, autonomous repair, self-review, auto-merge, or deployment. Existing PIA phases, assisted autonomy, and project ownership remain unchanged.
+
+
+## Próxima etapa — PIA v0.2.0 Technical Foundation & MVP Blueprint
+
+Documentos:
+- [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md)
+- [MVP Acceptance & Verification Plan](docs/MVP-ACCEPTANCE-0.2.0.md)
+- [ADR-009 — Technical Foundation and MVP Boundary](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md)
+
+O owner selecionou evolução completa e interface integrada (dashboard, chat e central de operações). A proposta recomenda arquitetura modular monolítica, contratos tipados, persistência relacional, integração GitHub read-only e IA substituível por provider adapter. A stack é proposta, não decisão aceita.
+
+Sequência de slices após aprovação:
+- **S0:** workspace, CI, Docker Compose e health checks.
+- **S1:** identidade, sessão e policy layer.
+- **S2:** catálogo de portfólios/projetos e auditoria.
+- **S3:** conector GitHub read-only com allowlist.
+- **S4:** evidence store, proveniência e timeline.
+- **S5:** dashboard e relatórios citados.
+- **S6:** chat read-only, citações, abstenção e budgets.
+- **S7:** central de operações e PEC manual.
+- **S8–S10:** Opportunity & Learning, Knowledge Reuse e Engineering Intelligence, cada um com gates próprios.
+
+**Gate:** aprovação da baseline técnica, autenticação, hospedagem, primeiros projetos-piloto, matriz de permissões e critérios de aceite. O blueprint não autoriza conexão privada, deploy público, provedor de IA ou escrita externa.

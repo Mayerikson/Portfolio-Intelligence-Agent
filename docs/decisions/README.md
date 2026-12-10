@@ -14,3 +14,7 @@ ADRs documentam decisões; não implicam implementação. O ADR-004 da v0.1.0 (c
 ## Evolução v0.1.3
 - [ADR-007 — Cross-Portfolio Knowledge Reuse](ADR-007-CROSS-PORTFOLIO-KNOWLEDGE-REUSE.md) — Aceito como princípio documental; não implementado.
 - [ADR-008 — Method Knowledge Lifecycle](ADR-008-METHOD-KNOWLEDGE-LIFECYCLE.md) — Aceito como princípio documental; não implementado.
+
+
+## Propostas técnicas v0.2.0
+- [ADR-009 — Technical Foundation and MVP Boundary](ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md) — Proposto; requer revisão do owner; não implementado.
