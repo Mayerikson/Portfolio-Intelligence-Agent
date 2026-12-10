@@ -1,6 +1,6 @@
 # PIA S0 — Software Foundation
 
-**Status:** implementation prepared in PR #12; not yet merged or released.  
+**Status:** implementation prepared in PR #12; CI passed; not yet merged or released.  
 **Baseline:** PIA v0.2.0 technical foundation, approved by the owner on 2026-12-10.  
 **Autonomy:** assisted. **Identity:** independent.
 
@@ -41,7 +41,7 @@ The web interface intentionally shows empty states and API/database connection s
 - `npm run check`
 - `npm audit --audit-level=high`
 
-The CI workflow creates a package lock during dependency resolution and uploads it as a short-lived artifact for review. A committed lockfile is required before the workspace is treated as reproducible for release builds; do not use this scaffold for production deployment until that gate is closed.
+The CI workflow passed on run 48666682884: dependency audit reported zero vulnerabilities, all three API health tests passed, and the API/web production builds completed. It generated package-lock.json as artifact 16465940468. The lockfile must still be committed to the repository before release builds are treated as reproducible; do not use this scaffold for production deployment until that gate is closed.
 
 ## Security boundary
 

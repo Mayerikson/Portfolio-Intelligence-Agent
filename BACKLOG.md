@@ -171,4 +171,4 @@ Documento: [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md). PR: https:/
 - PIA-126 Gerar, revisar e versionar package-lock.json antes de release.
 - PIA-127 Confirmar execução local e documentação de setup.
 
-**Estado:** implementação preparada em PR #12; não marcar S0 como concluído até CI, lockfile, revisão e merge. S0 não entrega autenticação, autorização, catálogo, conectores, IA, dados privados ou deployment.
+**Estado:** implementação preparada em PR #12; CI aprovado. Não marcar S0 como concluído até o lockfile ser versionado, revisão e merge. S0 não entrega autenticação, autorização, catálogo, conectores, IA, dados privados ou deployment.

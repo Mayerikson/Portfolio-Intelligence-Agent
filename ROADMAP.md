@@ -97,7 +97,7 @@ Documentos:
 - [MVP Acceptance & Verification Plan](docs/MVP-ACCEPTANCE-0.2.0.md)
 - [ADR-009 — Technical Foundation and MVP Boundary](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md)
 
-O owner selecionou evolução completa e interface integrada (dashboard, chat e central de operações) e aprovou a baseline modular monolítica e a stack inicial em 2026-12-10. A implementação S0 foi preparada em PR #12; aguarda CI e merge. A aprovação não antecipa autenticação, conexão privada, provedor de IA ou deployment.
+O owner selecionou evolução completa e interface integrada (dashboard, chat e central de operações) e aprovou a baseline modular monolítica e a stack inicial em 2026-12-10. A implementação S0 está em PR #12; CI aprovado, aguardando revisão, lockfile versionado e merge. A aprovação não antecipa autenticação, conexão privada, provedor de IA ou deployment.
 
 Sequência de slices após aprovação:
 - **S0:** workspace, CI, Docker Compose e health checks.
@@ -116,4 +116,4 @@ Sequência de slices após aprovação:
 ### Estado de execução — S0 Software Foundation
 - Branch/PR: `feat/pia-s0-software-foundation` / PR #12 (em revisão).
 - Entregas: npm workspaces, contratos Zod, API Fastify com health checks, shell React/Vite, PostgreSQL + Drizzle adapter, Compose local, CI, Dependabot e testes de saúde.
-- Gate pendente: CI, revisão e commit do lockfile gerado; nenhum dado privado ou conector é autorizado nesta fase.
+- Gate pendente: revisão e commit do lockfile gerado; nenhum dado privado ou conector é autorizado nesta fase. CI passou no run 48666682884.

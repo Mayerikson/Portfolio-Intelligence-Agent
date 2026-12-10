@@ -5,7 +5,7 @@
 - Owner aprovou a baseline modular monolítica e a stack inicial em 2026-12-10; identidade, hospedagem, modelo e pilotos permanecem abertos.
 - Define o primeiro vertical slice read-only e critérios de aceite para evidências, citações, isolamento, prompt injection e revogação.
 - S0 Software Foundation preparado em PR #12: workspace, API health, React shell, PostgreSQL local, Compose, CI e testes.
-- S0 permanece em revisão; não constitui release funcional ou autorização para dados privados, conectores ou deployment.
+- S0 permanece em revisão; CI aprovado (3 testes, build completo e npm audit sem vulnerabilidades). Não constitui release funcional ou autorização para dados privados, conectores ou deployment.
 
 ## v0.1.3 — Cross-Portfolio Intelligence & Knowledge Reuse (proposta documental)
 - Formaliza três níveis: biblioteca transversal, bibliotecas especializadas e memória privada por portfólio/projeto.

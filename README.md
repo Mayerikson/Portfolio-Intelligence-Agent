@@ -2,7 +2,7 @@
 **PIA v0.2.0 — baseline técnica aprovada; fundação S0 em revisão**
 
 ## Estado atual
-A baseline documental v0.1.x e o blueprint técnico v0.2.0 estão consolidados. O owner aprovou a stack técnica em 2026-12-10. A fundação S0 (workspaces, API health, shell React, PostgreSQL local, CI e testes) está preparada em PR #12; até o merge e a aprovação do CI, não é uma release funcional. O workflow semanal cria uma issue de revisão; não envia e-mail.
+A baseline documental v0.1.x e o blueprint técnico v0.2.0 estão consolidados. O owner aprovou a stack técnica em 2026-12-10. A fundação S0 (workspaces, API health, shell React, PostgreSQL local, CI e testes) está preparada em PR #12; até o merge e o commit do lockfile, não é uma release funcional. O CI já passou. O workflow semanal cria uma issue de revisão; não envia e-mail.
 
 Consulte [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md), [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md), [MVP Acceptance Plan](docs/MVP-ACCEPTANCE-0.2.0.md) e [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
 
