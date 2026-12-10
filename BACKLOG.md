@@ -132,3 +132,27 @@ Specification: [docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](docs/PORTFOLIO-ENGIN
 - PIA-096 Evaluate external review/coding tools against privacy, pricing, access scopes, retention, and measurable outcomes.
 
 **Acceptance:** no self-approval, direct push to protected branches, auto-merge, deployment, production-secret access, or autonomous backlog mutation. These are planning items only; no item is READY or IN PROGRESS by virtue of this addition.
+
+
+## P11 — Technical Foundation & MVP Blueprint (proposta v0.2.0)
+
+Documentos: [Technical Foundation](docs/TECHNICAL-FOUNDATION-0.2.0.md), [Acceptance Plan](docs/MVP-ACCEPTANCE-0.2.0.md), [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
+
+- PIA-100 Definir baseline técnica modular e validar stack proposta.
+- PIA-101 Definir autenticação, principal, grants por projeto e policy enforcement.
+- PIA-102 Definir modelo de dados inicial e migrations versionadas.
+- PIA-103 Definir contrato de evidência/proveniência e estados epistemológicos.
+- PIA-104 Definir matriz de permissões GitHub App e allowlist por repositório.
+- PIA-105 Corrigir nomenclatura/semântica do workflow semanal: issue de revisão versus envio real de e-mail.
+- PIA-106 Preparar fixtures sintéticas e evals de citações, isolamento, abstenção e prompt injection.
+- PIA-107 Implementar S0: workspace, CI, Docker Compose e health checks, após gate.
+- PIA-108 Implementar S1: identidade e policy layer, após gate.
+- PIA-109 Implementar S2: catálogo de portfólio/projetos e audit events.
+- PIA-110 Implementar S3: ingestão GitHub read-only, allowlist, paginação, rate limits, checkpoints e revogação.
+- PIA-111 Implementar S4: evidence store, proveniência e timeline.
+- PIA-112 Implementar S5: dashboard e relatórios citados.
+- PIA-113 Implementar S6: chat read-only com provider adapter, citations, abstention e budgets.
+- PIA-114 Implementar S7: Operations Center e PEC manual, sem inferência de horas.
+- PIA-115 Definir release gate e revisão de segurança antes de qualquer deployment público.
+
+**Aceite:** modularidade sem microserviços prematuros; autorização antes da recuperação; zero escrita externa no MVP; evidências rastreáveis; testes de isolamento e prompt injection; nenhuma prioridade, prazo ou backlog alterado silenciosamente. Todos os itens permanecem propostos e não iniciados por este PR.
