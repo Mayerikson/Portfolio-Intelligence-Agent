@@ -1,6 +1,6 @@
 # Backlog Consolidado
 
-**Itens indicativos; nenhum item está autorizado para implementação pela v0.1.2.** Os IDs PIA-OPL da v0.1.1 são preservados para Opportunity & Learning. Os IDs PIA da v0.1.0 permanecem como referência histórica para Portfolio Intelligence; a consolidação abaixo agrupa sem apagar a origem.
+**Backlog consolidado com estado de execução em 2026-12-10.** Os IDs históricos PIA-OPL da v0.1.1 e PIA da v0.1.0 são preservados. Itens só são considerados em execução quando explicitamente marcados; autorização continua condicionada aos gates de governança e segurança.
 
 ## P0 — Descoberta, governança e pré-requisitos
 - PIA-001 / PIA-OPL-001 Validar casos de uso, projetos-piloto e captura híbrida.

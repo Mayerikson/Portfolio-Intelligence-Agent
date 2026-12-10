@@ -35,12 +35,12 @@ A fundação não é o PIA operacional. Ainda não existem autenticação, polic
 - **No premature vector infrastructure:** começar com busca relacional/textual e proveniência; embeddings e vector search dependem de evals que demonstrem benefício.
 - **Portable deployment:** desenvolvimento local reproduzível e containerizado; provedor de hospedagem fica em aberto.
 
-## 4. Baseline tecnológica proposta (não travada)
+## 4. Baseline tecnológica aprovada para S0 (com decisões ainda abertas)
 
 | Camada | Proposta inicial | Motivo / limite |
 |---|---|---|
 | Linguagem e runtime | TypeScript, Node.js 22+ | Alinha-se ao ambiente já usado pelo owner; versão exata fixada no scaffold/CI. |
-| Workspace | pnpm workspaces | Compartilhar contratos e tipos sem acoplar módulos. |
+| Workspace | npm workspaces | Compartilhar contratos e tipos sem acoplar módulos; `package-lock.json` versionado na raiz. |
 | API | Fastify + REST versionada | API leve, validação explícita e baixo custo operacional. |
 | Web | React + Vite | Dashboard, chat e operações numa aplicação web única. |
 | Contratos | Zod | Validar entradas, saídas e mensagens entre módulos. |
