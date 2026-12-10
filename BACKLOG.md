@@ -118,3 +118,17 @@ Documento: [docs/PORTFOLIO-EXECUTION-CONTROL.md](docs/PORTFOLIO-EXECUTION-CONTRO
 - PIA-087 Avaliar lembretes agendados após o owner definir horário e canal.
 - PIA-088 Avaliar dashboard somente após quatro ciclos úteis.
 **Aceite:** check-in ≤10 min; revisão semanal ≤30 min; nenhuma prioridade ou tarefa alterada silenciosamente; nenhum esforço inferido apenas por commits; orçamento zero para o estágio manual; owner aprova mudanças e trade-offs.
+
+## P10 — Portfolio Engineering Intelligence (proposal; not authorized)
+
+Specification: [docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md).
+
+- PIA-090 Define a common defect-intake and evidence template without changing project-local ownership.
+- PIA-091 Define read-only GitHub evidence collection, provenance, and `NOT_VERIFIED` handling.
+- PIA-092 Define sandbox, filesystem/command allowlists, credential boundaries, and kill-switch tests.
+- PIA-093 Define a controlled diagnostic pilot with reproducible fixtures and owner approval.
+- PIA-094 Define draft-PR capability with explicit branch/path scope, budgets, and audit history.
+- PIA-095 Define independent review and human-adjudicated evals for false positives and missed defects.
+- PIA-096 Evaluate external review/coding tools against privacy, pricing, access scopes, retention, and measurable outcomes.
+
+**Acceptance:** no self-approval, direct push to protected branches, auto-merge, deployment, production-secret access, or autonomous backlog mutation. These are planning items only; no item is READY or IN PROGRESS by virtue of this addition.

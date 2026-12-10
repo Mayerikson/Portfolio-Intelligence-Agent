@@ -84,3 +84,7 @@ A especificação está em [docs/PORTFOLIO-EXECUTION-CONTROL.md](docs/PORTFOLIO-
 Baseline de capacidade: 12h ICS, 7h Biblr, 3h PIA e 3h buffer/revisão por semana (25h de referência). Meta financeira do portfólio: R$ 5.000 de faturamento bruto mensal em dezembro de 2027; orçamento incremental inicial R$ 0. O ICS é a faixa prioritária de receita, Biblr a faixa protegida de produção e PIA a camada de controle.
 
 Alertas: atraso, falta de evidência, scope creep e possível hiperfoco (>25% acima da alocação, com deslocamento de outro projeto). Alertas são prompts de decisão, não punições nem travas irreversíveis.
+
+## Proposed extension — Portfolio Engineering Intelligence
+
+The planning specification is [docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md). It describes a governed, phased engineering capability using read-only evidence first, followed by sandboxed diagnosis and draft PRs only after explicit project-owner approval. It does not authorize code execution, repository writes, autonomous repair, self-review, auto-merge, or deployment. Existing PIA phases, assisted autonomy, and project ownership remain unchanged.
