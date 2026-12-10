@@ -1,6 +1,6 @@
 # Backlog Consolidado
 
-**Itens indicativos; nenhum item está autorizado para implementação pela v0.1.2.** Os IDs PIA-OPL da v0.1.1 são preservados para Opportunity & Learning. Os IDs PIA da v0.1.0 permanecem como referência histórica para Portfolio Intelligence; a consolidação abaixo agrupa sem apagar a origem.
+**Backlog consolidado com estado de execução em 2026-12-10.** Os IDs históricos PIA-OPL da v0.1.1 e PIA da v0.1.0 são preservados. Itens só são considerados em execução quando explicitamente marcados; autorização continua condicionada aos gates de governança e segurança.
 
 ## P0 — Descoberta, governança e pré-requisitos
 - PIA-001 / PIA-OPL-001 Validar casos de uso, projetos-piloto e captura híbrida.
@@ -158,7 +158,7 @@ Documentos: [Technical Foundation](docs/TECHNICAL-FOUNDATION-0.2.0.md), [Accepta
 **Aceite:** modularidade sem microserviços prematuros; autorização antes da recuperação; zero escrita externa no MVP; evidências rastreáveis; testes de isolamento e prompt injection; nenhuma prioridade, prazo ou backlog alterado silenciosamente. Todos os itens permanecem propostos e não iniciados por este PR.
 
 
-## P12 — S0 Software Foundation (implementação em revisão)
+## P12 — S0 Software Foundation (mergeado)
 
 Documento: [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md). PR: https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12.
 
@@ -171,4 +171,36 @@ Documento: [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md). PR: https:/
 - PIA-126 Gerar, revisar e versionar package-lock.json antes de release.
 - PIA-127 Confirmar execução local e documentação de setup.
 
-**Estado:** implementação preparada em PR #12; CI aprovado. Não marcar S0 como concluído até o lockfile ser versionado, revisão e merge. S0 não entrega autenticação, autorização, catálogo, conectores, IA, dados privados ou deployment.
+**Estado:** PR #12 mergeado na `main` em 2026-12-10. Itens PIA-120 a PIA-126 concluídos na fundação e no CI; PIA-127 (smoke test local completo, incluindo Compose e readiness) permanece pendente e foi desdobrado na issue #18. S0 não entrega autenticação, autorização, catálogo, conectores, IA, dados privados ou deployment.
+
+
+## P13 — Execução após merge do S0 (2026-12-10)
+
+Esta seção é o plano operacional vigente. As issues GitHub são a fonte de status de execução; este documento preserva a ordem e os gates.
+
+### P0 — Estabilização S0
+- [ ] **PIA-S0-01** Corrigir/validar interpolação do `compose.yaml`, executar `docker compose config`, subir PostgreSQL e testar `/health/ready`. [Issue #18](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/18)
+- [ ] **PIA-S0-02** Trocar CI de `npm install` para `npm ci` com lockfile versionado; retirar upload temporário do lockfile.
+- [ ] **PIA-S0-03** Atualizar comandos de setup e comprovar smoke test local em Node 22.
+
+### P0 — Gate de desenho S1
+- [ ] **PIA-S1-01** Atualizar threat model e aprovar a estratégia de autenticação, principal, sessão, grants, expiração, revogação e ambiente. [Issue #19](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/19)
+- [ ] **PIA-S1-02** Registrar decisão em ADR antes de implementar login ou conectar fontes privadas.
+
+### P1 — Implementação S1
+- [ ] **PIA-S1-03** Principal, adapter de autenticação e ciclo de sessão. [Issue #20](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/20)
+- [ ] **PIA-S1-04** Policy service deny-by-default, grants por projeto e isolamento. [Issue #21](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/21)
+- [ ] **PIA-S1-05** AuditEvent, redação de dados sensíveis e regressão de segurança. [Issue #22](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/22)
+
+### P2 — S2 Portfolio Catalog
+- [ ] **PIA-S2-01** Migrations e catálogo interno de portfólios/projetos, protegido pela policy layer. [Issue #23](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/23)
+
+### P3+ — Depois de S1/S2
+- GitHub read-only com allowlist, permissões mínimas e revogação.
+- Evidence store, proveniência, deduplicação e timeline.
+- Dashboard alimentado por dados reais e relatórios citados.
+- Chat read-only com provider adapter, citations, abstention e budgets.
+- Operations Center/PEC manual, sem inferir horas ou alterar compromissos.
+- Opportunity & Learning, Knowledge Reuse e Engineering Intelligence nos slices posteriores.
+
+**Regra de ordenação:** não iniciar S1 de implementação antes de fechar o desenho da issue #19. Não conectar GitHub privado, IA externa ou qualquer fonte sensível antes de autenticação, policy layer e testes de isolamento. Não habilitar escrita externa no MVP.

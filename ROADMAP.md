@@ -1,6 +1,6 @@
 # Roadmap Integrado
 
-**Planejamento documental. Nenhuma fase desta versão foi implementada. A sequência e os gates são propostas sujeitas à validação e aprovação antes de qualquer desenvolvimento.**
+**Estado de execução em 2026-12-10:** S0 — Software Foundation foi mergeado na `main` pelo PR #12; CI do PR aprovado. S0 não equivale ao MVP operacional. S0 hardening está registrado na issue #18. S1 é a próxima fase, condicionada ao gate de threat model/identidade da issue #19. As fases seguintes continuam planejadas e sujeitas aos respectivos gates.
 
 ## Fase 0 — Fundação documental
 Consolidar visão, decisões, requisitos, arquitetura integrada, segurança, governança, observabilidade, avaliação, roadmap e backlog.
@@ -90,14 +90,14 @@ Alertas: atraso, falta de evidência, scope creep e possível hiperfoco (>25% ac
 The planning specification is [docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md). It describes a governed, phased engineering capability using read-only evidence first, followed by sandboxed diagnosis and draft PRs only after explicit project-owner approval. It does not authorize code execution, repository writes, autonomous repair, self-review, auto-merge, or deployment. Existing PIA phases, assisted autonomy, and project ownership remain unchanged.
 
 
-## Próxima etapa — PIA v0.2.0 Technical Foundation & MVP Blueprint
+## PIA v0.2.0 — Technical Foundation & MVP Blueprint (baseline aprovada)
 
 Documentos:
 - [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md)
 - [MVP Acceptance & Verification Plan](docs/MVP-ACCEPTANCE-0.2.0.md)
 - [ADR-009 — Technical Foundation and MVP Boundary](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md)
 
-O owner selecionou evolução completa e interface integrada (dashboard, chat e central de operações) e aprovou a baseline modular monolítica e a stack inicial em 2026-12-10. A implementação S0 está em PR #12; CI aprovado, aguardando revisão, lockfile versionado e merge. A aprovação não antecipa autenticação, conexão privada, provedor de IA ou deployment.
+O owner selecionou evolução completa e interface integrada (dashboard, chat e central de operações) e aprovou a baseline modular monolítica e a stack inicial em 2026-12-10. S0 foi mergeado pelo PR #12; o lockfile está versionado e o CI do PR passou. A aprovação não antecipa autenticação, conexão privada, provedor de IA ou deployment.
 
 Sequência de slices após aprovação:
 - **S0:** workspace, CI, Docker Compose e health checks.
@@ -110,10 +110,18 @@ Sequência de slices após aprovação:
 - **S7:** central de operações e PEC manual.
 - **S8–S10:** Opportunity & Learning, Knowledge Reuse e Engineering Intelligence, cada um com gates próprios.
 
-**Gate:** aprovação da baseline técnica, autenticação, hospedagem, primeiros projetos-piloto, matriz de permissões e critérios de aceite. O blueprint não autoriza conexão privada, deploy público, provedor de IA ou escrita externa.
+**Gate vigente:** issue #18 deve fechar a reprodutibilidade do ambiente; issue #19 deve fechar threat model e decisões de identidade/autenticação. O blueprint não autoriza conexão privada, deploy público, provedor de IA ou escrita externa.
 
 
 ### Estado de execução — S0 Software Foundation
-- Branch/PR: `feat/pia-s0-software-foundation` / PR #12 (em revisão).
-- Entregas: npm workspaces, contratos Zod, API Fastify com health checks, shell React/Vite, PostgreSQL + Drizzle adapter, Compose local, CI, Dependabot e testes de saúde.
-- Gate pendente: revisão e commit do lockfile gerado; nenhum dado privado ou conector é autorizado nesta fase. CI passou no run 48666682884.
+- Estado: **mergeado** na `main` pelo PR #12 em 2026-12-10; merge commit `1aa4930804ee4f277a44395624014b4a242c8098`.
+- Entregas: npm workspaces, contratos Zod, API Fastify com health checks, shell React/Vite, PostgreSQL + Drizzle adapter, Compose local, CI, Dependabot, testes de saúde e `package-lock.json` versionado.
+- Verificação: CI do PR #12 aprovado no run [48667830062](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/48667830062): instalação, audit, lint, typecheck, 3 testes e builds aprovados.
+- Pendência de estabilização: issue #18 (Compose, `npm ci` e smoke test local). Nenhum dado privado, conector ou deployment público é autorizado.
+
+### Próxima fase — S1 Identity & Security Foundation
+1. Aprovar threat model e estratégia de autenticação (issue #19).
+2. Implementar principal e sessão (issue #20).
+3. Implementar policy layer deny-by-default e isolamento (issue #21).
+4. Implementar audit trail e testes de segurança (issue #22).
+5. Só então avançar ao catálogo interno de portfólios/projetos (issue #23).

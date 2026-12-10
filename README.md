@@ -1,8 +1,8 @@
 # Portfolio Intelligence Agent (PIA)
-**PIA v0.2.0 — baseline técnica aprovada; fundação S0 em revisão**
+**PIA v0.2.0 — S0 merged; S1 é a próxima etapa**
 
 ## Estado atual
-A baseline documental v0.1.x e o blueprint técnico v0.2.0 estão consolidados. O owner aprovou a stack técnica em 2026-12-10. A fundação S0 (workspaces, API health, shell React, PostgreSQL local, CI e testes) está preparada em PR #12; até o merge e o commit do lockfile, não é uma release funcional. O CI já passou. O workflow semanal cria uma issue de revisão; não envia e-mail.
+A baseline documental v0.1.x e o blueprint técnico v0.2.0 estão consolidados. O owner aprovou a stack técnica em 2026-12-10. A fundação S0 (workspaces, API health, shell React, PostgreSQL local, CI, testes e lockfile) foi incorporada à main pelo PR #12 em 2026-12-10. O CI do PR passou. S0 entrega a fundação de software, não o MVP operacional: autenticação, autorização, catálogo, conectores, evidências, IA e operações ainda não foram implementados. Próximo passo: issue #18 (hardening S0) e issue #19 (gate de segurança/identidade para S1). O workflow semanal cria uma issue de revisão; não envia e-mail.
 
 Consulte [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md), [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md), [MVP Acceptance Plan](docs/MVP-ACCEPTANCE-0.2.0.md) e [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
 
@@ -30,7 +30,7 @@ Os núcleos compartilham contratos conceituais, proveniência, governança, auto
 - Operação e controle: [Governança](docs/GOVERNANCE.md), [Identidade](docs/AGENT-IDENTITY.md), [Modelo operacional](docs/OPERATING-MODEL.md), [Segurança e privacidade](docs/SECURITY-PRIVACY.md).
 - Qualidade: [Observabilidade](docs/OBSERVABILITY.md), [Avaliação](docs/EVALUATION.md), [Validação pré-implementação](docs/VALIDATION-PLAN.md), [Registro de riscos](docs/RISK-REGISTER.md).
 - Opportunity & Learning: [Especificação](docs/OPPORTUNITY-LEARNING-SPEC.md), [Fluxo de captura](docs/IDEA-INTAKE-WORKFLOW.md).
-- Planejamento: [Roadmap](ROADMAP.md), [Backlog](BACKLOG.md), [Histórico](CHANGELOG.md).
+- Planejamento: [Roadmap](ROADMAP.md), [Backlog](BACKLOG.md), [Histórico](CHANGELOG.md), [Plano de execução priorizado](docs/PRIORITIZED-EXECUTION-PLAN.md), [Handoff de projeto](docs/PROJECT-HANDOFF.md).
 - Decisões: [ADRs](docs/decisions/README.md).
 
 ## Limites e não objetivos
@@ -62,8 +62,8 @@ Consulte [Portfolio Opportunity Register 2027](docs/PORTFOLIO-OPPORTUNITY-REGIST
 
 
 ## PIA v0.2.0 — Technical Foundation & MVP Blueprint
-A baseline técnica aprovada recomenda um modular monolith com dashboard executivo, chat read-only e central de operações. O S0 prepara a estrutura e os health checks; o primeiro vertical slice funcional permanece o Portfolio Intelligence Core. Identidade externa, hospedagem de produção, provedor de IA e repositórios-piloto continuam em aberto. Nenhuma conexão privada ou escrita externa é autorizada pelo S0.
+A baseline técnica aprovada recomenda um modular monolith com dashboard executivo, chat read-only e central de operações. O S0 foi mergeado e entrega a estrutura inicial e health checks; o primeiro vertical slice funcional permanece o Portfolio Intelligence Core. Identidade de autenticação, hospedagem de produção, provedor de IA e repositórios-piloto continuam em aberto. Nenhuma conexão privada ou escrita externa é autorizada pelo S0.
 
 
 ## Desenvolvimento local
-Consulte [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md) para requisitos, setup, comandos de verificação e limites de segurança. A fundação ainda não deve ser exposta à internet nem utilizada com dados privados.
+Consulte [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md), [Handoff](docs/PROJECT-HANDOFF.md) e [Plano priorizado](docs/PRIORITIZED-EXECUTION-PLAN.md) para estado real, setup, pendências e sequência de execução. A fundação ainda não deve ser exposta à internet nem utilizada com dados privados.

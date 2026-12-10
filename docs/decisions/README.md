@@ -16,5 +16,5 @@ ADRs documentam decisões; não implicam implementação. O ADR-004 da v0.1.0 (c
 - [ADR-008 — Method Knowledge Lifecycle](ADR-008-METHOD-KNOWLEDGE-LIFECYCLE.md) — Aceito como princípio documental; não implementado.
 
 
-## Propostas técnicas v0.2.0
-- [ADR-009 — Technical Foundation and MVP Boundary](ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md) — Proposto; requer revisão do owner; não implementado.
+## Baseline técnica v0.2.0
+- [ADR-009 — Technical Foundation and MVP Boundary](ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md) — Aceito para a baseline S0; não implica aprovação das decisões ainda abertas (provedor de identidade, hosting, IA, pilotos e integrações).

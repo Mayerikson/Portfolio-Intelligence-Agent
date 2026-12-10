@@ -1,5 +1,13 @@
 # Histórico de Consolidação
 
+## 2026-12-10 — S0 Software Foundation mergeado
+- PR #12 incorporado à `main` (merge commit `1aa4930804ee4f277a44395624014b4a242c8098`).
+- `package-lock.json` versionado na raiz.
+- CI do PR #12 aprovado: instalação, audit, lint, typecheck, 3 testes e builds.
+- S0 entrega a fundação executável inicial, não o MVP operacional; smoke test local e hardening de Compose/`npm ci` seguem na issue #18.
+- Criadas issues #18–#23 para estabilização S0, gate de segurança S1, autenticação/sessão, policy layer, auditoria/testes e catálogo S2.
+- Criados handoff e plano priorizado para retomada do trabalho.
+
 ## v0.2.0 — Technical Foundation & MVP Blueprint
 - Registra a escolha do owner por evolução completa e interface integrada: dashboard, chat e central de operações.
 - Owner aprovou a baseline modular monolítica e a stack inicial em 2026-12-10; identidade, hospedagem, modelo e pilotos permanecem abertos.
