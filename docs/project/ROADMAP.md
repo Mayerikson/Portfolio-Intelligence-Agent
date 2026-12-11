@@ -62,7 +62,7 @@ Avaliar serviços compartilhados por escopo, prioridade, custo, SLA e autorizaç
 **Gate:** titularidade, responsabilidades, acesso e custos formalizados.
 
 ## Extensão proposta — Knowledge Reuse Roadmap
-Documento complementar: [docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md](docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
+Documento complementar: [../knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md](../knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
 
 - **P0:** taxonomia, inventário de fontes/direitos, contrato KnowledgeSource/Method e fronteiras de bibliotecas.
 - **P1:** fixtures sintéticas, avaliação offline de classificação, scoring, sanitização e risco de reidentificação.
@@ -74,7 +74,7 @@ A extensão detalha a capacidade Cross-Portfolio já prevista; não cria novo n�
 
 ## Extensão — Portfolio Execution Control (PEC), 2027
 
-A especificação está em [docs/PORTFOLIO-EXECUTION-CONTROL.md](docs/PORTFOLIO-EXECUTION-CONTROL.md). Ela coordena a execução dos três projetos sem criar um quarto produto.
+A especificação está em [../portfolio/PORTFOLIO-EXECUTION-CONTROL.md](../portfolio/PORTFOLIO-EXECUTION-CONTROL.md). Ela coordena a execução dos três projetos sem criar um quarto produto.
 
 - **PEC-P0 — Manual:** registro único de compromissos, uma entrega principal por projeto, check-in diário de 5–10 minutos e revisão semanal de 20–30 minutos.
 - **PEC-P1 — Assistido:** coleta read-only de issues, PRs, commits e marcos; combinar evidência GitHub com horas e resultados informados pelo owner; relatório com citações e NOT_VERIFIED.
@@ -87,15 +87,15 @@ Alertas: atraso, falta de evidência, scope creep e possível hiperfoco (>25% ac
 
 ## Proposed extension — Portfolio Engineering Intelligence
 
-The planning specification is [docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md). It describes a governed, phased engineering capability using read-only evidence first, followed by sandboxed diagnosis and draft PRs only after explicit project-owner approval. It does not authorize code execution, repository writes, autonomous repair, self-review, auto-merge, or deployment. Existing PIA phases, assisted autonomy, and project ownership remain unchanged.
+The planning specification is [../portfolio/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](../portfolio/PORTFOLIO-ENGINEERING-INTELLIGENCE.md). It describes a governed, phased engineering capability using read-only evidence first, followed by sandboxed diagnosis and draft PRs only after explicit project-owner approval. It does not authorize code execution, repository writes, autonomous repair, self-review, auto-merge, or deployment. Existing PIA phases, assisted autonomy, and project ownership remain unchanged.
 
 
 ## PIA v0.2.0 — Technical Foundation & MVP Blueprint (baseline aprovada)
 
 Documentos:
-- [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md)
-- [MVP Acceptance & Verification Plan](docs/MVP-ACCEPTANCE-0.2.0.md)
-- [ADR-009 — Technical Foundation and MVP Boundary](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md)
+- [Technical Foundation & MVP Blueprint](../architecture/TECHNICAL-FOUNDATION-0.2.0.md)
+- [MVP Acceptance & Verification Plan](../product/MVP-ACCEPTANCE-0.2.0.md)
+- [ADR-009 — Technical Foundation and MVP Boundary](../decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md)
 
 O owner selecionou evolução completa e interface integrada (dashboard, chat e central de operações) e aprovou a baseline modular monolítica e a stack inicial em 2026-12-10. S0 foi mergeado pelo PR #12; o lockfile está versionado e o CI do PR passou. A aprovação não antecipa autenticação, conexão privada, provedor de IA ou deployment.
 

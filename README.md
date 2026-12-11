@@ -1,10 +1,13 @@
 # Portfolio Intelligence Agent (PIA)
+
+> Índice completo da documentação: [docs/README.md](docs/README.md).
+
 **PIA v0.2.0 — S0 merged; S1 é a próxima etapa**
 
 ## Estado atual
 A baseline documental v0.1.x e o blueprint técnico v0.2.0 estão consolidados. O owner aprovou a stack técnica em 2026-12-10. A fundação S0 (workspaces, API health, shell React, PostgreSQL local, CI, testes e lockfile) foi incorporada à main pelo PR #12 em 2026-12-10. O CI do PR passou. S0 entrega a fundação de software, não o MVP operacional: autenticação, autorização, catálogo, conectores, evidências, IA e operações ainda não foram implementados. Próximo passo: issue #18 (hardening S0) e issue #19 (gate de segurança/identidade para S1). O workflow semanal cria uma issue de revisão; não envia e-mail.
 
-Consulte [Technical Foundation & MVP Blueprint](docs/TECHNICAL-FOUNDATION-0.2.0.md), [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md), [MVP Acceptance Plan](docs/MVP-ACCEPTANCE-0.2.0.md) e [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
+Consulte [Technical Foundation & MVP Blueprint](docs/architecture/TECHNICAL-FOUNDATION-0.2.0.md), [S0 Software Foundation](docs/architecture/S0-SOFTWARE-FOUNDATION.md), [MVP Acceptance Plan](docs/product/MVP-ACCEPTANCE-0.2.0.md) e [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
 
 ## Identidade e decisões vigentes
 - Escopo: `portfolio`.
@@ -25,12 +28,12 @@ Transformar evidências autorizadas e dispersas em memória organizacional rastr
 Os núcleos compartilham contratos conceituais, proveniência, governança, autorização, observabilidade e avaliação. Não são agentes autônomos independentes nem implicam runtime multiagente.
 
 ## Documentos
-- Produto: [Visão](docs/PRODUCT-VISION.md), [Requisitos](docs/REQUIREMENTS.md), [Glossário](docs/GLOSSARY.md).
-- Arquitetura e conhecimento: [Arquitetura integrada](docs/ARCHITECTURE.md), [Modelo de conhecimento](docs/KNOWLEDGE-MODEL.md), [Integrações](docs/INTEGRATIONS.md), [Cross-Portfolio Intelligence](docs/CROSS-PORTFOLIO-INTELLIGENCE.md), [Knowledge Reuse Roadmap](docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
-- Operação e controle: [Governança](docs/GOVERNANCE.md), [Identidade](docs/AGENT-IDENTITY.md), [Modelo operacional](docs/OPERATING-MODEL.md), [Segurança e privacidade](docs/SECURITY-PRIVACY.md).
-- Qualidade: [Observabilidade](docs/OBSERVABILITY.md), [Avaliação](docs/EVALUATION.md), [Validação pré-implementação](docs/VALIDATION-PLAN.md), [Registro de riscos](docs/RISK-REGISTER.md).
-- Opportunity & Learning: [Especificação](docs/OPPORTUNITY-LEARNING-SPEC.md), [Fluxo de captura](docs/IDEA-INTAKE-WORKFLOW.md).
-- Planejamento: [Roadmap](ROADMAP.md), [Backlog](BACKLOG.md), [Histórico](CHANGELOG.md), [Plano de execução priorizado](docs/PRIORITIZED-EXECUTION-PLAN.md), [Handoff de projeto](docs/PROJECT-HANDOFF.md).
+- Produto: [Visão](docs/product/PRODUCT-VISION.md), [Requisitos](docs/product/REQUIREMENTS.md), [Glossário](docs/product/GLOSSARY.md).
+- Arquitetura e conhecimento: [Arquitetura integrada](docs/architecture/ARCHITECTURE.md), [Modelo de conhecimento](docs/knowledge/KNOWLEDGE-MODEL.md), [Integrações](docs/operations/INTEGRATIONS.md), [Cross-Portfolio Intelligence](docs/knowledge/CROSS-PORTFOLIO-INTELLIGENCE.md), [Knowledge Reuse Roadmap](docs/knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
+- Operação e controle: [Governança](docs/governance/GOVERNANCE.md), [Identidade](docs/product/AGENT-IDENTITY.md), [Modelo operacional](docs/governance/OPERATING-MODEL.md), [Segurança e privacidade](docs/governance/SECURITY-PRIVACY.md).
+- Qualidade: [Observabilidade](docs/operations/OBSERVABILITY.md), [Avaliação](docs/operations/EVALUATION.md), [Validação pré-implementação](docs/operations/VALIDATION-PLAN.md), [Registro de riscos](docs/governance/RISK-REGISTER.md).
+- Opportunity & Learning: [Especificação](docs/knowledge/OPPORTUNITY-LEARNING-SPEC.md), [Fluxo de captura](docs/operations/IDEA-INTAKE-WORKFLOW.md).
+- Planejamento: [Roadmap](docs/project/ROADMAP.md), [Backlog](docs/project/BACKLOG.md), [Histórico](docs/project/CHANGELOG.md), [Plano de execução priorizado](docs/project/PRIORITIZED-EXECUTION-PLAN.md), [Handoff de projeto](docs/project/PROJECT-HANDOFF.md).
 - Decisões: [ADRs](docs/decisions/README.md).
 
 ## Limites e não objetivos
@@ -40,7 +43,7 @@ A autorização atual cobre a fundação S0. Não construir conectores privados,
 Os documentos originais da v0.1.1 estão preservados em `archive/v0.1.1/` e no ZIP original arquivado. A baseline v0.1.0 está representada no histórico de decisões e na consolidação dos seus conteúdos válidos. Nenhum conteúdo válido foi intencionalmente removido; divergências foram reconciliadas no texto vigente e registradas no changelog/ADRs.
 
 ## Evolução documental v0.1.3 — Cross-Portfolio Intelligence
-A proposta v0.1.3 especifica reutilização de conhecimento entre portfólios por três níveis: biblioteca transversal, bibliotecas especializadas e memória privada. A reutilização é contextual, mantém proveniência e direitos, exige revisão de segurança e aprovação do owner do destino. Consulte [Cross-Portfolio Intelligence & Knowledge Reuse](docs/CROSS-PORTFOLIO-INTELLIGENCE.md) e os [ADRs](docs/decisions/README.md).
+A proposta v0.1.3 especifica reutilização de conhecimento entre portfólios por três níveis: biblioteca transversal, bibliotecas especializadas e memória privada. A reutilização é contextual, mantém proveniência e direitos, exige revisão de segurança e aprovação do owner do destino. Consulte [Cross-Portfolio Intelligence & Knowledge Reuse](docs/knowledge/CROSS-PORTFOLIO-INTELLIGENCE.md) e os [ADRs](docs/decisions/README.md).
 
 **Estado:** somente documentação; a v0.1.2 permanece como baseline integrada anterior. Nenhuma funcionalidade foi implementada.
 
@@ -52,13 +55,13 @@ Documentos: [Institutional Charter](docs/institutional/INSTITUTIONAL-CHARTER.md)
 **Limite:** evolução documental; não constitui pessoa jurídica, holding, contrato societário, transferência de IP ou autorização de implementação.
 
 ## Evolução complementar — Knowledge Reuse
-A proposta [PIA Knowledge Reuse Roadmap](docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md) detalha taxonomia, proveniência, direitos, três níveis de biblioteca, scoring explicável, Bounded Efficiency, Explainability & Observability e gates de adoção. É documentação de planejamento; não autoriza implementação.
+A proposta [PIA Knowledge Reuse Roadmap](docs/knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md) detalha taxonomia, proveniência, direitos, três níveis de biblioteca, scoring explicável, Bounded Efficiency, Explainability & Observability e gates de adoção. É documentação de planejamento; não autoriza implementação.
 
 ## Portfolio Execution Control (PEC)
-O PIA coordena a capacidade de controle de execução do portfólio: compromissos, alocação de capacidade, check-ins, detecção de desvios, relatórios diários/semanais e registro de decisões. Consulte [Portfolio Execution Control — Operating Contract 2027](docs/PORTFOLIO-EXECUTION-CONTROL.md). O documento define inicialmente um processo manual, evoluindo para relatórios assistidos read-only; não declara automação ou monitoramento contínuo já implementados.
+O PIA coordena a capacidade de controle de execução do portfólio: compromissos, alocação de capacidade, check-ins, detecção de desvios, relatórios diários/semanais e registro de decisões. Consulte [Portfolio Execution Control — Operating Contract 2027](docs/portfolio/PORTFOLIO-EXECUTION-CONTROL.md). O documento define inicialmente um processo manual, evoluindo para relatórios assistidos read-only; não declara automação ou monitoramento contínuo já implementados.
 
 ## Registro de oportunidades 2027
-Consulte [Portfolio Opportunity Register 2027](docs/PORTFOLIO-OPPORTUNITY-REGISTER-2027.md) para as hipóteses transversais de IA, governança, DVR/visão computacional, agentic commerce, geração de imagens, DuckDB/Parquet e manutenção preditiva. O registro preserva ideias para triagem; não altera prioridades, orçamento ou autorização dos projetos.
+Consulte [Portfolio Opportunity Register 2027](docs/portfolio/PORTFOLIO-OPPORTUNITY-REGISTER-2027.md) para as hipóteses transversais de IA, governança, DVR/visão computacional, agentic commerce, geração de imagens, DuckDB/Parquet e manutenção preditiva. O registro preserva ideias para triagem; não altera prioridades, orçamento ou autorização dos projetos.
 
 
 ## PIA v0.2.0 — Technical Foundation & MVP Blueprint
@@ -66,4 +69,4 @@ A baseline técnica aprovada recomenda um modular monolith com dashboard executi
 
 
 ## Desenvolvimento local
-Consulte [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md), [Handoff](docs/PROJECT-HANDOFF.md) e [Plano priorizado](docs/PRIORITIZED-EXECUTION-PLAN.md) para estado real, setup, pendências e sequência de execução. A fundação ainda não deve ser exposta à internet nem utilizada com dados privados.
+Consulte [S0 Software Foundation](docs/architecture/S0-SOFTWARE-FOUNDATION.md), [Handoff](docs/project/PROJECT-HANDOFF.md) e [Plano priorizado](docs/project/PRIORITIZED-EXECUTION-PLAN.md) para estado real, setup, pendências e sequência de execução. A fundação ainda não deve ser exposta à internet nem utilizada com dados privados.
