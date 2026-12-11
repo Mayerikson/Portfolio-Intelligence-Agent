@@ -74,9 +74,9 @@ This is a warning, not a diagnosis. Ask the owner whether to stop, continue with
 No automatic punishment, task deletion, branch protection change, or hard lockout. The guardrail is a decision gate: work cannot be considered a new commitment until the trade-off is recorded.
 
 ## 9. Daily and weekly report format
-**Daily:** date; reporting completeness; primary commitment and expected evidence; completed/partial/blocked/not verified; actual hours by ICS/Biblr/PIA/buffer; overdue commitments and age; focus drift, scope creep and unresolved decisions; one recommended next action.
+**Daily:** date; reporting completeness; primary commitment and expected evidence; completed/partial/blocked/not verified; actual hours by ICS/Biblr/PIA/buffer; overdue commitments and age; focus drift, scope creep and unresolved decisions; one recommended next action. When AI is used materially, also record project/task, provider/model/version, usage units when available, estimated versus billed cost, retries/fallbacks and output status.
 
-**Weekly:** planned vs actual hours and variance; commitment reliability; deliverable progress by project; revenue, orders, leads, conversion and contribution margin where available; blockers and carry-over work; scope changes; next week's capacity and three project outcomes.
+**Weekly:** planned vs actual hours and variance; commitment reliability; deliverable progress by project; revenue, orders, leads, conversion and contribution margin where available; AI/model usage and cost by project when available; cost per accepted deliverable or business result; blockers and carry-over work; scope changes; next week's capacity and three project outcomes.
 
 Reports must distinguish measured facts, owner-provided updates, inferred risks and missing data. Never fabricate activity or treat missing telemetry as proof of inactivity.
 
@@ -84,6 +84,14 @@ Reports must distinguish measured facts, owner-provided updates, inferred risks 
 Track gross revenue vs 2027 target; contribution margin after variable costs and payment fees; sales/paid engagements and refunds; leads and conversion where measurable; hours spent by project; outputs delivered; weekly commitment reliability; unplanned work and scope changes.
 
 Do not optimize vanity metrics (commits, lines of code, number of agents, prompts or issues) at the expense of customer value and revenue evidence.
+
+### AI unit economics and token governance
+
+For material model-assisted workflows, record the model/provider and version, task, usage units (for example input/output tokens when exposed), estimated cost, actual billed cost when available, latency, errors, retries, fallback events and the accepted output or business result. Distinguish `UNKNOWN`, estimated and billed values; do not report unavailable usage as zero.
+
+Evaluate cost per accepted result alongside quality, reliability, privacy and human review effort. A cheaper model or gateway is not a win if it increases rework, false approvals, latency or risk. Compare alternatives on a fixed task set and preserve a deterministic baseline where practical.
+
+Free tiers are not a zero-risk or guaranteed-capacity strategy: quotas, rate limits, terms and retention can change. Do not send private/customer data to an unreviewed provider. No paid API, subscription, hosting, model gateway, provider switch or automatic fallback to a new provider is authorized by this section; require owner approval, a documented business case, data-handling review, budget ceiling and stop condition first.
 
 ## 11. Implementation phases
 ### PEC-P0 — Manual, immediately usable
@@ -117,6 +125,7 @@ Do not optimize vanity metrics (commits, lines of code, number of agents, prompt
 - Over-concentration is flagged using owner-reported hours.
 - No project silently consumes another project's protected capacity.
 - Reports separate evidence, inference and missing data.
+- AI usage, estimated cost and billed cost are distinguishable; cost is related to accepted outputs or business results when measurable.
 - No external or repository write occurs without explicit approval.
 - Process supports the 2027 BRL 5,000/month gross revenue objective without requiring paid infrastructure.
 
