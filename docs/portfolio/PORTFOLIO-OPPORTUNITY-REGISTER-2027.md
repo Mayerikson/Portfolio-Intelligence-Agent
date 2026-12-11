@@ -33,11 +33,13 @@ Este registro não substitui os backlogs dos projetos nem promove automaticament
 
 Validar: catálogo de provedores/modelos, preços reais, disponibilidade, latência, qualidade por tarefa, limites, retenção de dados, política de fallback e custo total. Comparar com baseline de um único modelo. Nenhum ranking isolado deve decidir roteamento de produção.
 
+Referências candidatas identificadas no intake de 2026-12-11: Rotaz, FreeLLMAPI, OpenRouter, NVIDIA NIM, Kilo Gateway, OVH e DeepSeek. São opções para comparação, não recomendações ou dependências aprovadas. Verificar licença/termos, segurança, retenção, limites, preço vigente, compatibilidade e comportamento de fallback; não presumir que uma cota gratuita seja estável ou adequada a dados privados.
+
 ### OPP-2027-002 — Skills antes de multiagentes
 
 **Hipótese:** um agente bem configurado, com ferramentas limitadas, skills versionadas e contexto disciplinado, pode resolver a maioria dos fluxos com menor complexidade.
 
-Validar por evals: workflow simples vs. skill especializada vs. subagentes. Adicionar agentes apenas quando houver ganho demonstrável de qualidade, tempo ou custo e uma razão explícita de paralelismo/especialização.
+Validar por evals: workflow simples vs. skill especializada vs. subagentes. Adicionar agentes apenas quando houver ganho demonstrável de qualidade, tempo ou custo e uma razão explícita de paralelismo/especialização. Incluir como candidatos: especificação antes do código, decomposição em tickets verificáveis, builder/verifier independente, revisores especializados e worktrees apenas para tarefas independentes. Medir custo de coordenação, conflitos e retrabalho, não apenas throughput.
 
 ### OPP-2027-003 — Modelos decisórios
 
@@ -118,6 +120,20 @@ Indicadores candidatos:
 - **DEFERRED / REJECTED:** decisão registrada com motivo.
 
 A triagem semanal do PIA pode recomendar prioridade, mas somente o owner do projeto decide a entrada em seu backlog.
+
+### Filtro de valor para IA e automação
+
+Antes de promover uma ideia tecnológica acima de `IDEA`, registrar:
+
+1. **Problema:** qual fricção, custo, risco ou perda observável precisa ser resolvida?
+2. **Pessoa/empresa:** quem sente o problema, quem usa a solução e quem é responsável pela decisão?
+3. **Tarefa:** qual atividade concreta, recorrente e delimitada será alterada ou automatizada?
+4. **Recompensa/resultado:** qual mudança mensurável é esperada (receita, margem, tempo, qualidade ou risco) e qual é a linha de base?
+5. **Alternativa simples:** o que um processo determinístico ou manual bem desenhado já resolveria?
+6. **Custo total:** tokens/modelos, infraestrutura, coordenação, manutenção, dados, revisão humana e custo de falhas.
+7. **Evidência:** o que foi observado, o que é hipótese e qual teste barato pode refutar a ideia?
+
+Se não houver beneficiário identificável, tarefa concreta ou resultado mensurável, a proposta permanece `IDEA` ou é `DEFERRED`. Automatizar uma tarefa desnecessária não é criação de valor. A recompensa deve justificar o custo total e os riscos; velocidade de implementação, volume de código e número de agentes não substituem essa avaliação.
 
 ## 6. Próxima revisão
 
