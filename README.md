@@ -1,4 +1,6 @@
 # Portfolio Intelligence Agent (PIA)
+
+> Índice completo da documentação: [docs/README.md](docs/README.md).
 **PIA v0.2.0 — S0 merged; S1 é a próxima etapa**
 
 ## Estado atual

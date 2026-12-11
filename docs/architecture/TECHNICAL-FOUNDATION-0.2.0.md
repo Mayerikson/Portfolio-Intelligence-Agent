@@ -312,4 +312,4 @@ Nenhuma integração privada será autenticada, nenhuma credencial será solicit
 
 
 ## S0 implementation note
-The initial workspace, API health endpoints, React/Vite shell, PostgreSQL local service, Drizzle adapter, CI, tests and committed lockfile were merged through [PR #12](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12). See [S0 Software Foundation](S0-SOFTWARE-FOUNDATION.md) and [Project Handoff](PROJECT-HANDOFF.md) for exact scope, setup and limitations. S0 does not implement portfolio data access or business workflows.
+The initial workspace, API health endpoints, React/Vite shell, PostgreSQL local service, Drizzle adapter, CI, tests and committed lockfile were merged through [PR #12](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12). See [S0 Software Foundation](S0-SOFTWARE-FOUNDATION.md) and [Project Handoff](../project/PROJECT-HANDOFF.md) for exact scope, setup and limitations. S0 does not implement portfolio data access or business workflows.

@@ -95,7 +95,7 @@ Permissões verificadas; proveniência; justificativa; logs sem segredos; testes
 **Aceite:** nenhuma venture classificada por inferência; isolamento de dados; decisões humanas; titularidade e responsabilidades documentadas. Itens não implementados.
 
 ## P8 — Knowledge Reuse Operational Specification (proposta documental)
-Documento: [docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md](docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
+Documento: [../knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md](../knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
 - PIA-070 Definir taxonomia e estados de maturidade de métodos/frameworks.
 - PIA-071 Definir contrato KnowledgeSource/Method com proveniência, autoria, licença e versão.
 - PIA-072 Definir bibliotecas transversal, especializada e memória privada.
@@ -107,7 +107,7 @@ Documento: [docs/PIA-KNOWLEDGE-REUSE-ROADMAP.md](docs/PIA-KNOWLEDGE-REUSE-ROADMA
 
 
 ## P9 — Portfolio Execution Control (PEC), 2027
-Documento: [docs/PORTFOLIO-EXECUTION-CONTROL.md](docs/PORTFOLIO-EXECUTION-CONTROL.md). Itens propostos para planejamento; não significam implementação concluída.
+Documento: [../portfolio/PORTFOLIO-EXECUTION-CONTROL.md](../portfolio/PORTFOLIO-EXECUTION-CONTROL.md). Itens propostos para planejamento; não significam implementação concluída.
 - PIA-080 Definir contrato de compromisso, status, owner, prazo, estimativa, aceite e evidência.
 - PIA-081 Criar registro semanal único de compromissos e capacidade por projeto.
 - PIA-082 Criar templates de check-in diário e relatório diário.
@@ -121,7 +121,7 @@ Documento: [docs/PORTFOLIO-EXECUTION-CONTROL.md](docs/PORTFOLIO-EXECUTION-CONTRO
 
 ## P10 — Portfolio Engineering Intelligence (proposal; not authorized)
 
-Specification: [docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md).
+Specification: [../portfolio/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](../portfolio/PORTFOLIO-ENGINEERING-INTELLIGENCE.md).
 
 - PIA-090 Define a common defect-intake and evidence template without changing project-local ownership.
 - PIA-091 Define read-only GitHub evidence collection, provenance, and `NOT_VERIFIED` handling.
@@ -136,7 +136,7 @@ Specification: [docs/PORTFOLIO-ENGINEERING-INTELLIGENCE.md](docs/PORTFOLIO-ENGIN
 
 ## P11 — Technical Foundation & MVP Blueprint (proposta v0.2.0)
 
-Documentos: [Technical Foundation](docs/TECHNICAL-FOUNDATION-0.2.0.md), [Acceptance Plan](docs/MVP-ACCEPTANCE-0.2.0.md), [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
+Documentos: [Technical Foundation](../architecture/TECHNICAL-FOUNDATION-0.2.0.md), [Acceptance Plan](../product/MVP-ACCEPTANCE-0.2.0.md), [ADR-009](../decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
 
 - PIA-100 Definir baseline técnica modular e validar stack proposta.
 - PIA-101 Definir autenticação, principal, grants por projeto e policy enforcement.
@@ -160,7 +160,7 @@ Documentos: [Technical Foundation](docs/TECHNICAL-FOUNDATION-0.2.0.md), [Accepta
 
 ## P12 — S0 Software Foundation (mergeado)
 
-Documento: [S0 Software Foundation](docs/S0-SOFTWARE-FOUNDATION.md). PR: https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12.
+Documento: [S0 Software Foundation](../architecture/S0-SOFTWARE-FOUNDATION.md). PR: https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12.
 
 - PIA-120 Criar workspace npm e baseline TypeScript estrita.
 - PIA-121 Criar API Fastify com liveness/readiness e health probe PostgreSQL.
