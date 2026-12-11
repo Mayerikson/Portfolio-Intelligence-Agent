@@ -53,6 +53,7 @@ Documentação organizada por domínio. O código executável permanece em `apps
 - [Portfolio Opportunity Register 2027](portfolio/PORTFOLIO-OPPORTUNITY-REGISTER-2027.md)
 - [Portfolio Engineering Intelligence](portfolio/PORTFOLIO-ENGINEERING-INTELLIGENCE.md)
 - [Portfolio Reference Intelligence & Engineering Standard 2027](portfolio/PORTFOLIO-REFERENCE-INTELLIGENCE-AND-ENGINEERING-STANDARD-2027.md)
+- [ICS Data Intelligence Pilot 001 — PIA Oversight Handoff](portfolio/ICS-DATA-INTELLIGENCE-PILOT-OVERSIGHT.md)
 
 ## Project
 - [Project Handoff](project/PROJECT-HANDOFF.md)
