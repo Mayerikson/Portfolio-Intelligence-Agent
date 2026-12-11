@@ -40,6 +40,7 @@ Documentação organizada por domínio. O código executável permanece em `apps
 - [Cross-Portfolio Intelligence](knowledge/CROSS-PORTFOLIO-INTELLIGENCE.md)
 - [Opportunity & Learning Specification](knowledge/OPPORTUNITY-LEARNING-SPEC.md)
 - [Knowledge Reuse Roadmap](knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md)
+- [Agent Engineering Reference Catalog](knowledge/AGENT-ENGINEERING-REFERENCE-CATALOG.md)
 
 ## Operations
 - [Idea Intake Workflow](operations/IDEA-INTAKE-WORKFLOW.md)
