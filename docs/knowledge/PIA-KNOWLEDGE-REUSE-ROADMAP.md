@@ -149,6 +149,33 @@ Complementa:
 - `docs/SECURITY-PRIVACY.md`
 - `docs/OBSERVABILITY.md`
 - `docs/EVALUATION.md`
+- [Agent Engineering Reference Catalog](AGENT-ENGINEERING-REFERENCE-CATALOG.md)
 - `ROADMAP.md` e `BACKLOG.md`
+
+## 13. Agent Engineering Reference Intake — documentation only
+
+The [Agent Engineering Reference Catalog](AGENT-ENGINEERING-REFERENCE-CATALOG.md) records candidate patterns extracted from the owner-provided `5. Ideias--visuais.zip` and `02. VPS KVM1.zip` packages:
+
+- Agent Loop and explicit stop conditions.
+- Structured function/tool calling and schema validation.
+- Tool selection from a bounded registry.
+- Error classification, bounded retries, timeout and idempotency.
+- Goal definitions with observable acceptance criteria.
+- Scheduled triggers (Cron) as triggers, never as authorization.
+- Scoped delegation and supervisor acceptance.
+- Plugin/MCP extension points subject to source, security and permission review.
+
+The catalog preserves the distinction between educational material, a documented pattern, an offline-tested pattern and a capability validated in a named project. The notebooks' offline/simulated execution is not production evidence; the Hermes material is not a complete deployment guide. Rights to redistribute course assets remain unverified.
+
+### Mapping to existing phases
+
+- **P0:** register source, author, rights, version, domain and maturity; no source assets are copied.
+- **P1:** use synthetic fixtures to evaluate schemas, loop termination, tool selection, authorization separation, retries, cancellation, injection resistance, evidence-backed completion, cost and abstention.
+- **P2:** present read-only, provenance-backed recommendations to explicitly named project owners; do not execute tools or mutate destination projects.
+- **P3:** any implementation or write-capable integration requires a separate destination-owner decision, threat model, permission grant, acceptance criteria and rollback plan.
+
+These are evaluation topics within the existing P0–P3 Knowledge Reuse roadmap, not new roadmap phases or backlog items. The catalog does not authorize an agent runtime, multi-agent orchestration, private-source connectors or autonomous execution in PIA.
+
+**Rule:** a candidate pattern remains `DOCUMENTED / CANDIDATE ONLY` until it passes a reproducible evaluation in a named context. A high applicability score cannot override rights, security, isolation or owner-approval gates.
 
 **Regra final:** o PIA compartilha padrões sanitizados e autorizados, nunca contexto bruto por conveniência. A adoção é contextual, explicável, limitada e aprovada pelo owner do destino.
