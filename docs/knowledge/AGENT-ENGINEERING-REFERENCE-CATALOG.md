@@ -20,8 +20,21 @@ This is a documentation-only catalog. No code, dependency, prompt library, vendo
 | `5. Ideias--visuais.zip` | Six didactic notebooks covering Agent Loop, schemas/function calling, tool selection and error handling; additional creative/visual material. | Educational examples; notebook execution used offline/simulated model behavior. Not production validation. | Abstract the concepts below; do not copy notebook code, prompts, assets or course content. |
 | `02. VPS KVM1.zip` | Hermes Agent material covering Cron, `/goal`, plugins and subagents, with example configuration/task material. | Product/documentation reference; not a complete VPS deployment guide or proof of safe production operation. | Record as an alternative reference only. No installation, service, plugin, MCP or delegation integration. |
 | `05. AULA 05 - Ciclo da VITÓRIA PÚBLICA - Descrição - Catálogo Telegram @ListagemCursos @mestredoscursoss.zip` | Primarily commercial/e-commerce lesson descriptions, including demand, competition, pricing, ads and marketplace topics. | Catalog descriptions, not complete lessons or independently verified methods. | No agent-engineering adoption. Commercial themes are handled in the ICS review and its own domain backlog. |
+| Owner-provided video summaries (2026-12-11) — engineering workflows | Spec-first alignment, software workshop/factory workflows, builder/verifier separation, specialist reviews, trust ladders, feedback loops, worktree isolation, bounded parallelism and Skills-first design. | Summaries and selected links supplied by the owner; no independent reproduction or production benchmark was supplied. | Extract candidate practices AER-09–AER-13. Do not copy source code/prompts or adopt a multi-agent runtime. |
+| Owner-provided video summaries (2026-12-11) — model gateways and FinOps | Rotaz, FreeLLMAPI, OpenRouter, NVIDIA NIM, Kilo Gateway, OVH, DeepSeek, model fallback and token/cost governance. | Video summaries and project/provider links; quotas, pricing, terms, security and availability may change and were not independently verified in this intake. | Add research context to OPP-2027-001 and AER-14. No provider or gateway becomes a product dependency. |
+| Owner-provided video summaries (2026-12-11) — generative UI and product value | A2UI, declarative component composition, and problem/person/task/value qualification. | Video summary and protocol reference; no production integration or commercial validation supplied. | Keep UI composition as an ICS research candidate; use the value filter in portfolio triage. |
 
-The canonical cross-project intake record is the [ICS adoption review for the three ZIP packages](https://github.com/Mayerikson/intelligence-commerce-studio/blob/main/docs/ADOPTION-REVIEW-2026-12-11.md). It records the inspected package contents and the limitations that must travel with these references.
+The canonical cross-project intake record for the earlier ZIP packages is the [ICS adoption review](https://github.com/Mayerikson/intelligence-commerce-studio/blob/main/docs/ADOPTION-REVIEW-2026-12-11.md). The video summaries below are a separate intake and must retain their own provenance and limitations.
+
+### Exact source locators supplied with the video intake
+
+- [Rotaz repository](https://github.com/alissonpaganini/rotaz), [Rotaz site](https://rotaz.dev), and [Rotaz update video](https://www.youtube.com/watch?v=_uyGDoXbSPo).
+- [FreeLLMAPI setup video](https://www.youtube.com/watch?v=eIyuosrlfPE).
+- [Matt Pocock workflow video](https://www.youtube.com/watch?v=mU8WKII1gpk), [Matt's Skills repository](https://github.com/mattpocock/skills), and [AI Hero Skills](https://www.aihero.dev/skills).
+- [Urdume / Spec-Driven Development video](https://www.youtube.com/watch?v=51Ywx_rT9Tc).
+- [A2UI 1.0 video](https://www.youtube.com/watch?v=mGowCtQ-nnY) and [A2UI project site](https://a2ui.org).
+
+Other video summaries in the submitted material did not include a complete URL or exact title. Their identities are not inferred here. The summaries are treated as owner-supplied leads, not as independently verified evidence.
 
 **Rights and provenance:** the ZIP inventory does not establish redistribution rights for course PDFs, notebooks, prompts, images or other assets. Preserve source names and review date; do not reproduce or redistribute source materials. Any future reuse requires authorship, license/terms, permission and intended-use review.
 
@@ -39,6 +52,12 @@ All entries below have maturity **DOCUMENTED / CANDIDATE ONLY**. None is tested 
 | AER-06 | Scheduled execution (Cron) | Technique | Trigger a previously defined task on a schedule. | A schedule is not an authorization grant. Each run still needs a valid owner, scope, policy, expiry, budget and audit record. |
 | AER-07 | Delegation to subagents | Framework / Skill Specification | Split a bounded task into smaller tasks with explicit inputs, outputs and acceptance criteria. | No authority inheritance or cross-project permission propagation. The target supervisor must accept the task; reviewer independence and human approval remain required. |
 | AER-08 | Plugin/MCP extension points | Skill Specification | Describe external tools through discoverable, typed interfaces. | No plugin/MCP is approved by discovery alone. Require vendor/source review, identity, least privilege, policy enforcement, schema validation, audit and revocation. |
+| AER-09 | Specification-first alignment | Method / Checklist | Clarify the problem and assumptions before coding; produce a versioned specification, decompose it into bounded tickets, and define acceptance evidence for each ticket. | A specification is not proof of correctness. Keep scope small, identify unresolved decisions, and require owner approval for material scope changes. |
+| AER-10 | Independent builder/verifier | Framework / Technique | Separate implementation from verification. A reviewer starts from the acceptance contract and a fresh context, then checks the result independently. | The verifier must not inherit the builder's unsupported claims. Independence is not guaranteed merely by using a second agent or model; record shared context and conflicts of interest. |
+| AER-11 | Evidence-based trust ladder | Method / Checklist | Increase delegation only as deterministic tests, type checks, lint, reproducible failure cases, integration tests and representative real runs demonstrate reliability. | Trust is task-specific and reversible. Passing tests do not establish editorial, legal, visual or business quality that the tests do not measure. Human approval remains for consequential changes. |
+| AER-12 | Bounded parallelism and coordination cost | Technique / Framework | Split only independent work; isolate concurrent changes with branches/worktrees; integrate through explicit contracts and review. Measure coordination, conflicts and rework as well as throughput. | More agents do not imply more output. Shared-file contention, duplicated work, context loss and merge risk can exceed parallelism gains. |
+| AER-13 | Skills before agent proliferation | Skill Specification / Method | Prefer a small number of supervised agents with versioned, reusable Skills and explicit capability contracts; introduce another agent only for a distinct role or measurable parallelism benefit. | Skills do not grant permissions. Each tool/action remains independently authorized; stale or overly prescriptive Skills can constrain newer models and must be versioned/evaluated. |
+| AER-14 | FinOps per task and accepted outcome | Technique / Checklist | Record model/provider/version, usage, estimated versus billed cost, latency, retries/fallbacks and the accepted output or business result. Compare cost per accepted result, not token price alone. | Free quotas and rate limits are volatile. Never route to a provider solely because it is free or cheap; review data handling, retention, quality, policy and fallback behavior first. |
 
 The catalog deliberately distinguishes **a concept described in a source** from **a pattern evaluated by the portfolio** and **a capability validated in a specific project**. These maturity states must never be collapsed.
 
@@ -72,11 +91,20 @@ Before recommending a pattern to a venture:
    - bounded retry, timeout, idempotency and duplicate side-effect prevention;
    - prompt-injection and untrusted tool/source content;
    - evidence-backed completion, abstention and audit completeness;
-   - cost, latency, token use and human review burden.
+   - cost, latency, token use and human review burden;
+   - specification ambiguity, ticket acceptance and scope drift;
+   - reviewer independence, false approvals and missed defects;
+   - trust progression by task class and evidence coverage;
+   - parallel-work conflicts, merge rework and coordination overhead;
+   - cost per accepted deliverable, including provider fallback and quota failures.
 6. Report false positives, missed failures, unknowns and reproducibility limitations.
 7. Obtain approval from the destination owner before any project-specific pilot or implementation.
 
 A deterministic workflow remains the baseline. An agent pattern is justified only when evaluation demonstrates a material benefit that exceeds its added cost, risk and maintenance burden.
+
+### Software workshop / factory as a composite workflow
+
+The source material converges on a quality-first delivery loop: clarify/grill → specify → decompose → build → independently verify → review specialized risks → human approve → integrate and learn. Treat this as an operating pattern, not a mandate to create a new factory service or dozens of agents. A dashboard is optional observability, not the control plane. Git worktrees are useful only for independent tasks with clear ownership and integration contracts. Measure accepted outcomes, escaped defects, rework, coordination overhead and total cost; do not use PR count or code volume as a proxy for value.
 
 ## 6. PIA-specific constraints
 
@@ -108,7 +136,7 @@ This catalog is a reference input to the existing Knowledge Reuse work; it creat
 ## 8. Decision
 
 - **Record:** agent-engineering patterns as candidate knowledge in the existing PIA Knowledge Reuse capability.
-- **Do not adopt:** Hermes Agent, Cron, plugins, MCP servers, subagent runtime, course notebooks or third-party frameworks as dependencies.
+- **Do not adopt:** Hermes Agent, Cron, plugins, MCP servers, subagent runtime, course notebooks, Rotaz, FreeLLMAPI or third-party frameworks as project dependencies through this catalog.
 - **Do not implement:** a PIA execution loop, autonomous task runner, code-writing agent or repository integration through this document.
 - **Preserve:** assisted autonomy, one PIA with two functional cores, project-local ownership, evidence/provenance, default-deny isolation and human decision gates.
 
