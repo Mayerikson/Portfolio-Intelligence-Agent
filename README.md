@@ -29,7 +29,7 @@ Os núcleos compartilham contratos conceituais, proveniência, governança, auto
 
 ## Documentos
 - Produto: [Visão](docs/product/PRODUCT-VISION.md), [Requisitos](docs/product/REQUIREMENTS.md), [Glossário](docs/product/GLOSSARY.md).
-- Arquitetura e conhecimento: [Arquitetura integrada](docs/architecture/ARCHITECTURE.md), [Modelo de conhecimento](docs/knowledge/KNOWLEDGE-MODEL.md), [Integrações](docs/operations/INTEGRATIONS.md), [Cross-Portfolio Intelligence](docs/knowledge/CROSS-PORTFOLIO-INTELLIGENCE.md), [Knowledge Reuse Roadmap](docs/PIA-KNOWLEDGE-REUSE-docs/project/ROADMAP.md).
+- Arquitetura e conhecimento: [Arquitetura integrada](docs/architecture/ARCHITECTURE.md), [Modelo de conhecimento](docs/knowledge/KNOWLEDGE-MODEL.md), [Integrações](docs/operations/INTEGRATIONS.md), [Cross-Portfolio Intelligence](docs/knowledge/CROSS-PORTFOLIO-INTELLIGENCE.md), [Knowledge Reuse Roadmap](docs/knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md).
 - Operação e controle: [Governança](docs/governance/GOVERNANCE.md), [Identidade](docs/product/AGENT-IDENTITY.md), [Modelo operacional](docs/governance/OPERATING-MODEL.md), [Segurança e privacidade](docs/governance/SECURITY-PRIVACY.md).
 - Qualidade: [Observabilidade](docs/operations/OBSERVABILITY.md), [Avaliação](docs/operations/EVALUATION.md), [Validação pré-implementação](docs/operations/VALIDATION-PLAN.md), [Registro de riscos](docs/governance/RISK-REGISTER.md).
 - Opportunity & Learning: [Especificação](docs/knowledge/OPPORTUNITY-LEARNING-SPEC.md), [Fluxo de captura](docs/operations/IDEA-INTAKE-WORKFLOW.md).
@@ -55,7 +55,7 @@ Documentos: [Institutional Charter](docs/institutional/INSTITUTIONAL-CHARTER.md)
 **Limite:** evolução documental; não constitui pessoa jurídica, holding, contrato societário, transferência de IP ou autorização de implementação.
 
 ## Evolução complementar — Knowledge Reuse
-A proposta [PIA Knowledge Reuse Roadmap](docs/PIA-KNOWLEDGE-REUSE-docs/project/ROADMAP.md) detalha taxonomia, proveniência, direitos, três níveis de biblioteca, scoring explicável, Bounded Efficiency, Explainability & Observability e gates de adoção. É documentação de planejamento; não autoriza implementação.
+A proposta [PIA Knowledge Reuse Roadmap](docs/knowledge/PIA-KNOWLEDGE-REUSE-ROADMAP.md) detalha taxonomia, proveniência, direitos, três níveis de biblioteca, scoring explicável, Bounded Efficiency, Explainability & Observability e gates de adoção. É documentação de planejamento; não autoriza implementação.
 
 ## Portfolio Execution Control (PEC)
 O PIA coordena a capacidade de controle de execução do portfólio: compromissos, alocação de capacidade, check-ins, detecção de desvios, relatórios diários/semanais e registro de decisões. Consulte [Portfolio Execution Control — Operating Contract 2027](docs/portfolio/PORTFOLIO-EXECUTION-CONTROL.md). O documento define inicialmente um processo manual, evoluindo para relatórios assistidos read-only; não declara automação ou monitoramento contínuo já implementados.
