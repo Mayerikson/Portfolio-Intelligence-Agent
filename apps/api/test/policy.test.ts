@@ -234,7 +234,7 @@ describe("policy enforcement over HTTP", () => {
     const portfolioId = randomUUID();
     const projectA = randomUUID();
     const projectB = randomUUID();
-    const catalog = new Map([
+    const catalog = new Map<string, { portfolioId: string; classification: "private" }>([
       [projectA, { portfolioId, classification: "private" as const }],
       [projectB, { portfolioId, classification: "private" as const }]
     ]);
