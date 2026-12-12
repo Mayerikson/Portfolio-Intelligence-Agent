@@ -1,143 +1,60 @@
 # PIA — Project Handoff
 
-**Snapshot:** 2026-12-10  
+**Snapshot:** 2026-12-11  
 **Repository:** [Mayerikson/Portfolio-Intelligence-Agent](https://github.com/Mayerikson/Portfolio-Intelligence-Agent)  
-**Default branch:** `main`  
-**Current baseline:** `1aa4930804ee4f277a44395624014b4a242c8098`  
-**Latest merged delivery:** PR [#12 — S0 Software Foundation](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/12)
+**Default branch:** `main`
 
 ## 1. Executive status
+S0, S1 e S2 estão na `main`. Isto é uma fundação de software com identidade local, autorização, auditoria e catálogo interno. **Não é um MVP operacional nem um release de produção.**
 
-S0 is merged. The PR CI run [#48667830062](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/48667830062) completed successfully:
+| Slice | Entrega | PRs |
+|---|---|---|
+| S0 | Workspace, API Fastify com health checks, shell React, PostgreSQL local, Compose, CI | #12 |
+| S1 | ADR-010 e threat model (proposto); principal, login local e sessões; policy deny-by-default com grants; audit trail e regressão de segurança | #30, #31, #32, #33 |
+| S2 | Catálogo interno de portfólios e projetos: API `/v1`, migration `0004`, interface em `#portfolio` | #36 |
+| Correção | Tipos e timeouts nos testes | #35 |
 
-- dependency installation and `npm audit`;
-- ESLint;
-- TypeScript checks for contracts, API and web;
-- 3 API health tests;
-- API and web production builds.
-
-The root `package-lock.json` is committed. This is a software foundation, **not an operational PIA MVP and not a production release**.
+Verificação mais recente: `npm run check` aprovado localmente em 2026-12-11 (lint, typecheck, 71 testes, builds). Os testes automáticos usam repositórios em memória; **a validação com PostgreSQL real ainda não foi feita**.
 
 ## 2. Approved product direction — preserve
+- Scope `portfolio`; evolution `full` em slices; interface integrada (dashboard, chat e central de operações).
+- Identity `independent` (do agente); autonomy `assisted`; idea intake e review `hybrid`; aprendizado transversal `sanitized`.
+- Um PIA com dois núcleos coordenados: Portfolio Intelligence Core e Opportunity & Learning Intelligence.
+- Papel institucional: o PIA é **supervisor** que reporta ao AVC (ADR-011, proposto). O AVC é independente; o PIA não coordena o Biblr nem o ICS.
+- Aprovação humana para decisões e ações com impacto. Contato externo só com aprovação humana. Logs de sistema entram como eventos estruturados e sanitizados, não como arquivos brutos.
+- PEC começa manual; não inferir esforço a partir de commits.
 
-- Scope: `portfolio`.
-- Evolution: full, delivered in staged slices.
-- Interface: both — executive dashboard + read-only chat + operations center.
-- Agent identity: `independent`.
-- Autonomy: `assisted`.
-- Product shape: one PIA with two coordinated functional cores, not autonomous independent agents:
-  1. Portfolio Intelligence Core.
-  2. Opportunity & Learning Intelligence.
-- Idea intake: `hybrid`.
-- Evaluation/review: `hybrid`, with human decision in the agreed cadence.
-- Cross-portfolio learning: `sanitized`, with provenance, rights review and contextual approval by the destination owner.
-- PEC is initially manual, then read-only/assisted; do not infer effort from commits.
-- Human approval remains mandatory for decisions and actions with impact.
+## 3. O que existe
+- Login local de um owner, sessões no servidor, cookie `HttpOnly`, CSRF e allowlist de origens.
+- Policy central deny-by-default, grants por workspace, portfólio e projeto, revogação imediata.
+- Audit trail append-only no banco, correlação por requisição e redação de segredos.
+- Catálogo interno com owner, propósito, status, classificação, arquivamento lógico e permissões calculadas no servidor.
+- Ferramentas: `npm run grants`, `npm run audit:events`, `npm run auth:hash-password`, `npm run db:migrate`.
 
-**Important distinction:** `independent` is the approved identity of the PIA agent. The user authentication provider and login/session strategy are still undecided.
+## 4. O que não existe
+Conectores externos, GitHub, evidence store, ingestão, provedor de IA, chat funcional, PEC persistente, Opportunity & Learning, multiusuário, gestão de grants pela interface, deployment público e qualquer escrita externa.
 
-## 3. What S0 actually delivered
+## 5. Gates e pendências
+1. **Validação com PostgreSQL real:** seguir `docs/operations/VALIDATION-S0-S2.md`. Fecha #18, #20, #21, #22 e #23 com evidência.
+2. **ADR-010:** aprovação do owner e resposta às quatro questões (Opção A, owner único, prazos de sessão, OIDC futuro). Fecha #19.
+3. **ADR-011:** registra o PIA como supervisor sob o AVC; passa a Aceito com o merge.
+4. **ADR-012 e S3:** credenciais e dados do conector GitHub. Nada é conectado antes da aprovação.
+5. **Powerhouse:** atualizar `agent-registry/PIA-SUPERVISOR.md` no repositório `ai-venture-powerhouse` para refletir o papel do ADR-011.
 
-- npm workspaces: `packages/contracts`, `apps/api`, `apps/web`.
-- Shared Zod health contract.
-- Fastify API with `/health/live` and `/health/ready`; readiness probes PostgreSQL with `SELECT 1`.
-- PostgreSQL connection pool and Drizzle adapter.
-- React/Vite interface shell with an API status indicator and honest empty states.
-- Docker Compose PostgreSQL service.
-- Strict TypeScript, ESLint, Vitest and GitHub Actions CI.
-- Dependabot update configuration.
-- Root `package-lock.json`.
+## 6. Manutenção
+- Dependabot: #13 e #14 aptos após CI; #15 compatível com o workflow semanal; #16 (`@types/node` 26) e #17 (TypeScript 7) devem ser fechados com `@dependabot ignore this major version`, porque o projeto roda em Node 22 e o `typescript-eslint` 8.75.0 só aceita TypeScript até a versão 6.0.
+- Issue #7 é o item semanal gerado pelo workflow; não prova análise automática.
 
-## 4. What is not implemented
-
-Do not describe or treat these capabilities as available yet:
-
-- user authentication, sessions, identity provider or project authorization;
-- portfolio/project catalog CRUD or domain migrations;
-- project-level data isolation enforcement;
-- GitHub App/private repository integration or any external connector;
-- evidence store, ingestion, provenance pipeline or retrieval;
-- AI provider, orchestration, functional chat, embeddings or citations;
-- persistent PEC/operations workflows;
-- Opportunity & Learning runtime;
-- production deployment, backups/restore or incident operations;
-- any external write action.
-
-The current UI is a foundation shell. Most navigation sections are intentionally unavailable. The API has health endpoints only.
-
-## 5. Known S0 stabilization work
-
-Issue [#18](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/18) tracks the remaining reproducibility/smoke-test work:
-
-1. Validate and normalize variable interpolation in `compose.yaml`; run `docker compose config`.
-2. Change CI from `npm install` to `npm ci` using the committed lockfile.
-3. Remove the temporary lockfile artifact-upload step from CI.
-4. Run PostgreSQL locally and verify `GET /health/ready`.
-5. Confirm the documented local workflow on Node 22.
-
-The current Compose file contains backslashes immediately before variable expressions; do not assume Compose works until the configuration check passes. CI currently uses `npm install`, not `npm ci`.
-
-## 6. Priority execution queue
-
-| Priority | Work | GitHub |
-|---|---|---|
-| P0 | S0 Compose/CI/local smoke-test hardening | [#18](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/18) |
-| P0 | S1 threat model and authentication decision gate | [#19](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/19) |
-| P1 | Principal, authentication adapter and session lifecycle | [#20](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/20) |
-| P1 | Deny-by-default policy layer and project isolation | [#21](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/21) |
-| P1 | Audit trail and security regression suite | [#22](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/22) |
-| P2 | Internal portfolio/project catalog | [#23](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/23) |
-
-Execution order and acceptance criteria are in [PRIORITIZED-EXECUTION-PLAN.md](PRIORITIZED-EXECUTION-PLAN.md).
-
-## 7. Required gates
-
-- Close S0 stabilization #18 before treating local setup as reproducible.
-- Approve threat model and authentication/session ADR in #19 before implementing auth.
-- Complete principal/session #20 and policy/isolation #21 before private source integration.
-- Complete audit/security tests #22 before advancing to private GitHub data.
-- Only then build catalog S2 #23 and consider GitHub read-only integration.
-- Never grant write permissions to the MVP GitHub connector.
-- Never expose the current scaffold publicly or connect private data before S1 security gates pass.
-
-## 8. Open maintenance items
-
-At this snapshot, Dependabot PRs #13–#17 are open. Review each independently; do not batch-merge dependency updates without CI and peer-range verification. PRs #13–#16 passed their observed CI runs. PR #17 proposes TypeScript 7.0.2 and its CI failed during dependency installation: `typescript-eslint@8.75.0` declares peer support `typescript >=4.8.4 <6.1.0`, so 7.0.2 is incompatible with the current lint toolchain. Keep the merged TypeScript 6.0.3 baseline unless the toolchain is deliberately upgraded and the full checks pass. Failure run: [#48668183490](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/48668183490).
-
-Issue #7 remains the weekly portfolio-review item created by the existing workflow; it is not proof of automatic portfolio analysis or email delivery.
-
-## 9. Local developer workflow (Windows CMD)
-
-From the repository root:
-
+## 7. Fluxo local (Windows CMD)
 ```cmd
 copy .env.example .env
-docker compose config
-docker compose up -d db
 npm ci
-```
-
-Then open two CMD windows in the repository root:
-
-```cmd
+docker compose up -d db
+npm run db:migrate
+npm run grants -- bootstrap
 npm run dev:api
 ```
+Em outro terminal: `npm run dev:web`; abrir `http://localhost:5173/#portfolio`. Antes, gerar o hash com `npm run auth:hash-password` e gravá-lo em `PIA_LOCAL_OWNER_PASSWORD_HASH` no `.env`. Nunca commitar o `.env` nem expor o ambiente à internet.
 
-```cmd
-npm run dev:web
-```
-
-Open `http://localhost:5173`. API readiness endpoint: `http://127.0.0.1:3001/health/ready`.
-
-Run quality checks:
-
-```cmd
-npm run check
-npm audit --audit-level=high
-```
-
-If `docker compose config` fails, stop and resolve issue #18 before proceeding. Do not expose the development server to the public internet.
-
-## 10. Resume instruction
-
-When returning to PIA, first inspect the latest `main`, open issues and Dependabot PRs. Continue with issue #18 and issue #19; do not re-create S0 or reopen merged PR #12. Preserve the approved product direction and security boundaries above.
+## 8. Resume instruction
+Ao retomar, inspecione a `main`, as issues abertas e os PRs do Dependabot. Conclua primeiro a validação com PostgreSQL e o gate do ADR-010. Só então planeje a S3. Preserve a direção de produto e os limites de segurança acima.

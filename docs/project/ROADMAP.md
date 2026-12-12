@@ -1,6 +1,6 @@
 # Roadmap Integrado
 
-**Estado de execução em 2026-12-10:** S0 — Software Foundation foi mergeado na `main` pelo PR #12; CI do PR aprovado. S0 não equivale ao MVP operacional. S0 hardening está registrado na issue #18. S1 é a próxima fase, condicionada ao gate de threat model/identidade da issue #19. As fases seguintes continuam planejadas e sujeitas aos respectivos gates.
+**Estado de execução em 2026-12-11:** S0 (PR #12), S1 — identidade, sessão, policy deny-by-default e auditoria (PRs #31, #32 e #33; ADR-010 proposto no PR #30) — e S2 — catálogo interno (PR #36) — estão na `main`. A validação com PostgreSQL real ainda está pendente (`docs/operations/VALIDATION-S0-S2.md`) e o ADR-010 aguarda aprovação do owner (issue #19). O ADR-011 registra o PIA como supervisor sob o AVC. A S3 (conector GitHub somente leitura) está especificada em `docs/architecture/S3-GITHUB-READONLY-CONNECTOR.md` e só começa após esses gates e a aprovação do ADR-012. S0–S2 não equivalem ao MVP operacional.
 
 ## Fase 0 — Fundação documental
 Consolidar visão, decisões, requisitos, arquitetura integrada, segurança, governança, observabilidade, avaliação, roadmap e backlog.
@@ -119,9 +119,17 @@ Sequência de slices após aprovação:
 - Verificação: CI do PR #12 aprovado no run [48667830062](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/48667830062): instalação, audit, lint, typecheck, 3 testes e builds aprovados.
 - Pendência de estabilização: issue #18 (Compose, `npm ci` e smoke test local). Nenhum dado privado, conector ou deployment público é autorizado.
 
-### Próxima fase — S1 Identity & Security Foundation
-1. Aprovar threat model e estratégia de autenticação (issue #19).
-2. Implementar principal e sessão (issue #20).
-3. Implementar policy layer deny-by-default e isolamento (issue #21).
-4. Implementar audit trail e testes de segurança (issue #22).
-5. Só então avançar ao catálogo interno de portfólios/projetos (issue #23).
+### Estado de execução — S1 Identity & Security Foundation
+- #20: principal, login local de um owner e sessões (PR #31). #21: policy deny-by-default e grants (PR #32). #22: audit trail append-only e regressão de segurança (PR #33). Correção de tipos e timeouts dos testes no PR #35.
+- #19: ADR-010 e threat model propostos (PR #30); aprovação do owner pendente.
+- Verificação local de 2026-12-11: lint, typecheck, 71 testes e builds aprovados, com repositórios em memória. Pendente: validação com PostgreSQL real.
+
+### Estado de execução — S2 Portfolio Catalog
+- #23: catálogo interno de portfólios e projetos entregue no PR #36 (API `/v1`, migration `0004`, interface em `#portfolio`, auditoria transacional).
+- Pendente: evidência com PostgreSQL real antes de fechar a issue.
+
+### Próxima fase — S3 GitHub read-only connector
+1. Fechar a validação S0–S2 e o gate do ADR-010.
+2. Aprovar o ADR-012 (credenciais e dados) e escolher os repositórios da allowlist.
+3. Implementar em slices S3.1 a S3.4, sem nenhuma permissão de escrita.
+Especificação: `docs/architecture/S3-GITHUB-READONLY-CONNECTOR.md`.

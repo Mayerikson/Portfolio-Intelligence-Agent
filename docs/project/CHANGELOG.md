@@ -1,5 +1,13 @@
 # Histórico de Consolidação
 
+## 2026-12-11 — S1 e S2 na main; ADR-011 e S3 propostos
+- PRs incorporados à `main`: #30 (ADR-010 proposto e threat model), #31 (principal, login local e sessões), #32 (policy deny-by-default e grants), #33 (audit trail), #35 (tipos e timeouts nos testes) e #36 (catálogo interno: API, migration 0004 e interface).
+- `npm run check` local aprovado: lint, typecheck, 71 testes e builds. Os testes usam repositórios em memória; a validação com PostgreSQL real está pendente.
+- ADR-011 (PR #34, proposto) registra o PIA como supervisor sob o AVC. ADR-012 (proposto) trata credenciais e dados do conector GitHub.
+- Adicionados: roteiro de validação S0–S2, especificação da S3 e handoff atualizado.
+- Issues #18–#23 permanecem abertas até a evidência de validação; ADR-010 aguarda aprovação do owner.
+- Nenhum conector, provedor de IA ou escrita externa foi habilitado.
+
 ## 2026-12-10 — S0 Software Foundation mergeado
 - PR #12 incorporado à `main` (merge commit `1aa4930804ee4f277a44395624014b4a242c8098`).
 - `package-lock.json` versionado na raiz.
