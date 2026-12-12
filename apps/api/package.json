@@ -10,7 +10,8 @@
     "test": "vitest run --config ../../vitest.config.ts",
     "start": "node dist/server.js",
     "db:migrate": "node --env-file=../../.env --import tsx src/migrate.ts",
-    "auth:hash-password": "node --import tsx src/tools/hash-password.ts"
+    "auth:hash-password": "node --import tsx src/tools/hash-password.ts",
+    "grants": "node --env-file=../../.env --import tsx src/tools/grants.ts"
   },
   "dependencies": {
     "@pia/contracts": "0.2.0",
