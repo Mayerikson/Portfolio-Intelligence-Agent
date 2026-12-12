@@ -1,9 +1,12 @@
 import Fastify, { LogController, type FastifyInstance, type FastifyServerOptions } from "fastify";
 import { HealthResponseSchema } from "@pia/contracts";
+import { registerAuth } from "./auth/plugin.js";
+import type { AuthOptions } from "./auth/types.js";
 
 export interface BuildAppOptions {
   healthProbe: () => Promise<void>;
   logger?: FastifyServerOptions["logger"];
+  auth?: AuthOptions;
 }
 
 export function buildApp(options: BuildAppOptions): FastifyInstance {
@@ -28,6 +31,8 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
       return reply.code(503).send(response);
     }
   });
+
+  if (options.auth) registerAuth(app, options.auth);
 
   return app;
 }

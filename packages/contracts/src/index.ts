@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+export * from "./auth.js";
+
 export const HealthResponseSchema = z.object({
   status: z.enum(["ok", "ready", "not_ready"]),
   service: z.literal("pia-api")
