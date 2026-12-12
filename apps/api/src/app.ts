@@ -5,6 +5,8 @@ import { createAuditService, type AuditService } from "./audit/audit-service.js"
 import { MemoryAuditStore } from "./audit/memory-store.js";
 import type { AuditStore } from "./audit/types.js";
 import { registerAuth } from "./auth/plugin.js";
+import { registerCatalog } from "./catalog/plugin.js";
+import type { CatalogRepository } from "./catalog/types.js";
 import type { AuthOptions } from "./auth/types.js";
 import { MemoryGrantStore } from "./policy/memory-store.js";
 import { registerPolicy } from "./policy/plugin.js";
@@ -22,6 +24,7 @@ export interface BuildAppOptions {
   auth?: AuthOptions;
   policy?: PolicyOptions;
   audit?: { store: AuditStore };
+  catalog?: { repository: CatalogRepository };
 }
 
 export function buildApp(options: BuildAppOptions): FastifyInstance {
@@ -62,6 +65,7 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
     app.decorate("audit", audit);
     registerAuth(app, options.auth, audit);
     registerPolicy(app, options.policy ?? { grants: new MemoryGrantStore() }, audit);
+    if (options.catalog) registerCatalog(app, options.catalog.repository, options.auth.now ?? (() => new Date()));
   }
 
   return app;
