@@ -11,7 +11,8 @@
     "start": "node dist/server.js",
     "db:migrate": "node --env-file=../../.env --import tsx src/migrate.ts",
     "auth:hash-password": "node --import tsx src/tools/hash-password.ts",
-    "grants": "node --env-file=../../.env --import tsx src/tools/grants.ts"
+    "grants": "node --env-file=../../.env --import tsx src/tools/grants.ts",
+    "audit:events": "node --env-file=../../.env --import tsx src/tools/audit.ts"
   },
   "dependencies": {
     "@pia/contracts": "0.2.0",

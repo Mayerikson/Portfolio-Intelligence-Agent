@@ -6,7 +6,7 @@ import {
   type ResourceRef,
   type Scope
 } from "@pia/contracts";
-import type { AccessGrant, AuthorizedScopes, PolicyOptions, PolicyPrincipal } from "./types.js";
+import type { AccessGrant, AuthorizedScopes, DecisionContext, DecisionEvent, PolicyOptions, PolicyPrincipal } from "./types.js";
 
 function deny(reason: Decision["reason"]): Decision {
   return { effect: "deny", reason };
@@ -70,19 +70,35 @@ export function createPolicyService(options: PolicyOptions) {
   }
 
   return {
-    async decide(principal: PolicyPrincipal, action: unknown, resource: unknown): Promise<Decision> {
-      const decision = await evaluate(principal, action, resource);
-      if (options.onDecision) {
-        const parsedResource = ResourceRefSchema.safeParse(resource);
+    async decide(
+      principal: PolicyPrincipal,
+      action: unknown,
+      resource: unknown,
+      context: DecisionContext = { correlationId: null }
+    ): Promise<Decision> {
+      let decision = await evaluate(principal, action, resource);
+      const parsedResource = ResourceRefSchema.safeParse(resource);
+      const buildEvent = (current: Decision): DecisionEvent => ({
+        principalId: principal?.id ?? null,
+        action: typeof action === "string" ? action : "invalid",
+        resourceType: parsedResource.success ? parsedResource.data.type : null,
+        resourceId: parsedResource.success ? parsedResource.data.id : null,
+        effect: current.effect,
+        reason: current.reason
+      });
+
+      if (options.recorder) {
         try {
-          options.onDecision({
-            principalId: principal?.id ?? null,
-            action: typeof action === "string" ? action : "invalid",
-            resourceType: parsedResource.success ? parsedResource.data.type : null,
-            resourceId: parsedResource.success ? parsedResource.data.id : null,
-            effect: decision.effect,
-            reason: decision.reason
-          });
+          await options.recorder(buildEvent(decision), context);
+        } catch {
+          // Fail closed: an allow that cannot be audited is not an allow.
+          if (decision.effect === "allow") decision = deny("audit_unavailable");
+        }
+      }
+
+      if (options.onDecision) {
+        try {
+          options.onDecision(buildEvent(decision));
         } catch {
           // A failing listener must never change the authorization outcome.
         }

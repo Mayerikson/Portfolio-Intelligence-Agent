@@ -18,6 +18,7 @@
     "db:migrate": "npm run db:migrate --workspace @pia/api",
     "auth:hash-password": "npm run auth:hash-password --workspace @pia/api",
     "grants": "npm run grants --workspace @pia/api --",
+    "audit:events": "npm run audit:events --workspace @pia/api --",
     "build": "npm run build --workspace @pia/contracts && npm run build --workspace @pia/api && npm run build --workspace @pia/web",
     "typecheck": "npm run build --workspace @pia/contracts && npm run typecheck --workspace @pia/contracts && npm run typecheck --workspace @pia/api && npm run typecheck --workspace @pia/web",
     "test": "npm run build --workspace @pia/contracts && npm run test --workspace @pia/api",

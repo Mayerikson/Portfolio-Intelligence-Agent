@@ -1,4 +1,5 @@
 import { buildApp } from "./app.js";
+import { PgAuditStore } from "./audit/pg-store.js";
 import { createLocalAuthAdapter } from "./auth/local-adapter.js";
 import { PgSessionStore } from "./auth/pg-store.js";
 import { parseEnvironment } from "./config.js";
@@ -26,6 +27,7 @@ async function main(): Promise<void> {
       allowedOrigins: environment.PIA_ALLOWED_ORIGINS
     },
     policy: { grants: new PgGrantStore(database.pool) },
+    audit: { store: new PgAuditStore(database.pool) },
     logger: {
       level: environment.LOG_LEVEL,
       redact: {

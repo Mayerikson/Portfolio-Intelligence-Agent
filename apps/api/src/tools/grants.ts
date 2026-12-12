@@ -1,9 +1,14 @@
 import { randomUUID } from "node:crypto";
+import type { Pool } from "pg";
 import { ActionSchema, ScopeSchema, WORKSPACE_ID, type Scope } from "@pia/contracts";
+import { createAuditService } from "../audit/audit-service.js";
+import { grantCreatedInput, grantRevokedInput } from "../audit/grant-events.js";
+import { PgAuditStore } from "../audit/pg-store.js";
 import { parseEnvironment } from "../config.js";
 import { createDatabase } from "../database.js";
 import { invalidActionsForScope } from "../policy/grant-rules.js";
 import { PgGrantStore } from "../policy/pg-store.js";
+import type { AccessGrant } from "../policy/types.js";
 
 const USAGE = [
   "Uso:",
@@ -24,6 +29,30 @@ function out(value: unknown): void {
   process.stdout.write(JSON.stringify(value, null, 2) + "\n");
 }
 
+// The client exposes the same query() used by the stores; the cast keeps one SQL path for grants and audit.
+async function inTransaction<T>(pool: Pool, work: (db: Pool) => Promise<T>): Promise<T> {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+    const result = await work(client as unknown as Pool);
+    await client.query("COMMIT");
+    return result;
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+}
+
+async function createAudited(pool: Pool, grant: AccessGrant, actorId: string): Promise<void> {
+  await inTransaction(pool, async (db) => {
+    const audit = createAuditService({ store: new PgAuditStore(db), now: () => new Date() });
+    await new PgGrantStore(db).create(grant);
+    await audit.record(grantCreatedInput(grant, actorId, randomUUID()));
+  });
+}
+
 async function main(): Promise<void> {
   const [command, ...args] = process.argv.slice(2);
   const environment = parseEnvironment(process.env);
@@ -33,14 +62,21 @@ async function main(): Promise<void> {
 
   try {
     if (command === "bootstrap") {
-      const scope: Scope = { type: "workspace", id: WORKSPACE_ID };
       const existing = await store.listForPrincipal(ownerId, { includeRevoked: false });
       if (existing.some((grant) => grant.scope.type === "workspace" && grant.actions.includes("portfolio:create"))) {
         out({ status: "already_granted", principalId: ownerId });
         return;
       }
-      const grant = { id: randomUUID(), principalId: ownerId, scope, actions: ["portfolio:create" as const], grantedBy: ownerId, grantedAt: new Date(), revokedAt: null };
-      await store.create(grant);
+      const grant: AccessGrant = {
+        id: randomUUID(),
+        principalId: ownerId,
+        scope: { type: "workspace", id: WORKSPACE_ID },
+        actions: ["portfolio:create"],
+        grantedBy: ownerId,
+        grantedAt: new Date(),
+        revokedAt: null
+      };
+      await createAudited(database.pool, grant, ownerId);
       out({ status: "granted", grantId: grant.id, principalId: ownerId });
     } else if (command === "list" && args[0]) {
       out(await store.listForPrincipal(args[0], { includeRevoked: true }));
@@ -51,11 +87,28 @@ async function main(): Promise<void> {
       const parsedActions = actions.flatMap((item) => (item.success ? [item.data] : []));
       const invalid = invalidActionsForScope(scope.type, parsedActions);
       if (invalid.length > 0) throw new Error("Acoes nao permitidas para o escopo " + scope.type + ": " + invalid.join(", "));
-      const grant = { id: randomUUID(), principalId: args[0], scope, actions: parsedActions, grantedBy: ownerId, grantedAt: new Date(), revokedAt: null };
-      await store.create(grant);
+      const grant: AccessGrant = {
+        id: randomUUID(),
+        principalId: args[0],
+        scope,
+        actions: parsedActions,
+        grantedBy: ownerId,
+        grantedAt: new Date(),
+        revokedAt: null
+      };
+      await createAudited(database.pool, grant, ownerId);
       out({ status: "granted", grantId: grant.id });
     } else if (command === "revoke" && args[0]) {
-      out({ status: (await store.revoke(args[0], new Date())) ? "revoked" : "not_found_or_already_revoked" });
+      const grantId = args[0];
+      const status = await inTransaction(database.pool, async (db) => {
+        const grants = new PgGrantStore(db);
+        const existing = await grants.findById(grantId);
+        if (!existing || !(await grants.revoke(grantId, new Date()))) return "not_found_or_already_revoked";
+        const audit = createAuditService({ store: new PgAuditStore(db), now: () => new Date() });
+        await audit.record(grantRevokedInput(existing, ownerId, randomUUID()));
+        return "revoked";
+      });
+      out({ status });
     } else {
       process.stdout.write(USAGE + "\n");
       process.exitCode = 1;
