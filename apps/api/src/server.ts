@@ -1,4 +1,6 @@
 import { buildApp } from "./app.js";
+import { createLocalAuthAdapter } from "./auth/local-adapter.js";
+import { PgSessionStore } from "./auth/pg-store.js";
 import { parseEnvironment } from "./config.js";
 import { createDatabase } from "./database.js";
 
@@ -7,14 +9,39 @@ async function main(): Promise<void> {
   const database = createDatabase(environment.DATABASE_URL);
   const app = buildApp({
     healthProbe: async () => { await database.pool.query("SELECT 1"); },
+    auth: {
+      adapter: createLocalAuthAdapter({
+        id: environment.PIA_LOCAL_OWNER_ID,
+        username: environment.PIA_LOCAL_OWNER_USERNAME,
+        displayName: environment.PIA_LOCAL_OWNER_DISPLAY_NAME,
+        passwordHash: environment.PIA_LOCAL_OWNER_PASSWORD_HASH ?? null
+      }),
+      store: new PgSessionStore(database.pool),
+      policy: {
+        absoluteTtlMs: environment.PIA_SESSION_ABSOLUTE_TTL_MINUTES * 60_000,
+        idleTtlMs: environment.PIA_SESSION_IDLE_TTL_MINUTES * 60_000
+      },
+      cookieSecure: environment.PIA_COOKIE_SECURE,
+      allowedOrigins: environment.PIA_ALLOWED_ORIGINS
+    },
     logger: {
       level: environment.LOG_LEVEL,
       redact: {
-        paths: ["req.headers.authorization", "req.headers.cookie", "req.headers.x-api-key"],
+        paths: [
+          "req.headers.authorization",
+          "req.headers.cookie",
+          "req.headers.x-api-key",
+          "req.headers[\"x-csrf-token\"]",
+          "res.headers[\"set-cookie\"]"
+        ],
         censor: "[REDACTED]"
       }
     }
   });
+
+  if (!environment.PIA_LOCAL_OWNER_PASSWORD_HASH) {
+    app.log.warn("PIA_LOCAL_OWNER_PASSWORD_HASH is not set: login is disabled");
+  }
 
   app.addHook("onClose", async () => { await database.pool.end(); });
 

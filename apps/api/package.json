@@ -8,7 +8,9 @@
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --config ../../vitest.config.ts",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "db:migrate": "node --env-file=../../.env --import tsx src/migrate.ts",
+    "auth:hash-password": "node --import tsx src/tools/hash-password.ts"
   },
   "dependencies": {
     "@pia/contracts": "0.2.0",
