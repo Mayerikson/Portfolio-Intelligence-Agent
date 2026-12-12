@@ -1,23 +1,41 @@
+import { randomUUID } from "node:crypto";
 import Fastify, { LogController, type FastifyInstance, type FastifyServerOptions } from "fastify";
 import { HealthResponseSchema } from "@pia/contracts";
+import { createAuditService, type AuditService } from "./audit/audit-service.js";
+import { MemoryAuditStore } from "./audit/memory-store.js";
+import type { AuditStore } from "./audit/types.js";
 import { registerAuth } from "./auth/plugin.js";
 import type { AuthOptions } from "./auth/types.js";
 import { MemoryGrantStore } from "./policy/memory-store.js";
 import { registerPolicy } from "./policy/plugin.js";
 import type { PolicyOptions } from "./policy/types.js";
 
+declare module "fastify" {
+  interface FastifyInstance {
+    audit: AuditService;
+  }
+}
+
 export interface BuildAppOptions {
   healthProbe: () => Promise<void>;
   logger?: FastifyServerOptions["logger"];
   auth?: AuthOptions;
   policy?: PolicyOptions;
+  audit?: { store: AuditStore };
 }
 
 export function buildApp(options: BuildAppOptions): FastifyInstance {
   const app = Fastify({
     logger: options.logger ?? false,
     logController: new LogController({ disableRequestLogging: true }),
-    bodyLimit: 1_048_576
+    bodyLimit: 1_048_576,
+    genReqId: () => randomUUID(),
+    requestIdHeader: false
+  });
+
+  app.addHook("onSend", async (request, reply, payload) => {
+    reply.header("x-correlation-id", request.id);
+    return payload;
   });
 
   app.get("/health/live", async (_request, reply) => {
@@ -37,8 +55,13 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
   });
 
   if (options.auth) {
-    registerAuth(app, options.auth);
-    registerPolicy(app, options.policy ?? { grants: new MemoryGrantStore() });
+    const audit = createAuditService({
+      store: options.audit?.store ?? new MemoryAuditStore(),
+      now: options.auth.now ?? (() => new Date())
+    });
+    app.decorate("audit", audit);
+    registerAuth(app, options.auth, audit);
+    registerPolicy(app, options.policy ?? { grants: new MemoryGrantStore() }, audit);
   }
 
   return app;

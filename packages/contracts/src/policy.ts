@@ -49,6 +49,6 @@ export type GrantView = z.infer<typeof GrantSchema>;
 
 export const DecisionSchema = z.object({
   effect: z.enum(["allow", "deny"]),
-  reason: z.enum(["granted", "inherited_portfolio_grant", "no_principal", "invalid_request", "no_grant", "policy_error"])
+  reason: z.enum(["granted", "inherited_portfolio_grant", "no_principal", "invalid_request", "no_grant", "policy_error", "audit_unavailable"])
 });
 export type Decision = z.infer<typeof DecisionSchema>;

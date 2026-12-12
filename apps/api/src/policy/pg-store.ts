@@ -63,4 +63,13 @@ export class PgGrantStore implements GrantStore {
     }
     return grants;
   }
+
+  async findById(grantId: string): Promise<AccessGrant | null> {
+    const result = await this.pool.query<GrantRow>(
+      "SELECT id, principal_id, scope_type, scope_id, actions, granted_by, granted_at, revoked_at FROM access_grants WHERE id = $1",
+      [grantId]
+    );
+    const row = result.rows[0];
+    return row ? toGrant(row) : null;
+  }
 }

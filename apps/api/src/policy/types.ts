@@ -25,11 +25,17 @@ export interface DecisionEvent {
   reason: Decision["reason"];
 }
 
+export interface DecisionContext {
+  correlationId: string | null;
+}
+
 export type DecisionListener = (event: DecisionEvent) => void;
+export type DecisionRecorder = (event: DecisionEvent, context: DecisionContext) => Promise<void>;
 
 export interface PolicyOptions {
   grants: GrantStore;
   onDecision?: DecisionListener;
+  recorder?: DecisionRecorder;
 }
 
 export interface AuthorizedScopes {

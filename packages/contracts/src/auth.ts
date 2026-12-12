@@ -22,6 +22,6 @@ export const SessionResponseSchema = z.object({
 export type SessionResponse = z.infer<typeof SessionResponseSchema>;
 
 export const AuthErrorSchema = z.object({
-  error: z.enum(["UNAUTHENTICATED", "INVALID_CREDENTIALS", "VALIDATION_ERROR", "FORBIDDEN", "RATE_LIMITED", "NOT_FOUND"])
+  error: z.enum(["UNAUTHENTICATED", "INVALID_CREDENTIALS", "VALIDATION_ERROR", "FORBIDDEN", "RATE_LIMITED", "NOT_FOUND", "UNAVAILABLE"])
 });
 export type AuthError = z.infer<typeof AuthErrorSchema>;
