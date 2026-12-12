@@ -2,11 +2,15 @@ import Fastify, { LogController, type FastifyInstance, type FastifyServerOptions
 import { HealthResponseSchema } from "@pia/contracts";
 import { registerAuth } from "./auth/plugin.js";
 import type { AuthOptions } from "./auth/types.js";
+import { MemoryGrantStore } from "./policy/memory-store.js";
+import { registerPolicy } from "./policy/plugin.js";
+import type { PolicyOptions } from "./policy/types.js";
 
 export interface BuildAppOptions {
   healthProbe: () => Promise<void>;
   logger?: FastifyServerOptions["logger"];
   auth?: AuthOptions;
+  policy?: PolicyOptions;
 }
 
 export function buildApp(options: BuildAppOptions): FastifyInstance {
@@ -32,7 +36,10 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
     }
   });
 
-  if (options.auth) registerAuth(app, options.auth);
+  if (options.auth) {
+    registerAuth(app, options.auth);
+    registerPolicy(app, options.policy ?? { grants: new MemoryGrantStore() });
+  }
 
   return app;
 }

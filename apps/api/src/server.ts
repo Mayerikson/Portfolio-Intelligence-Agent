@@ -3,6 +3,7 @@ import { createLocalAuthAdapter } from "./auth/local-adapter.js";
 import { PgSessionStore } from "./auth/pg-store.js";
 import { parseEnvironment } from "./config.js";
 import { createDatabase } from "./database.js";
+import { PgGrantStore } from "./policy/pg-store.js";
 
 async function main(): Promise<void> {
   const environment = parseEnvironment(process.env);
@@ -24,6 +25,7 @@ async function main(): Promise<void> {
       cookieSecure: environment.PIA_COOKIE_SECURE,
       allowedOrigins: environment.PIA_ALLOWED_ORIGINS
     },
+    policy: { grants: new PgGrantStore(database.pool) },
     logger: {
       level: environment.LOG_LEVEL,
       redact: {
