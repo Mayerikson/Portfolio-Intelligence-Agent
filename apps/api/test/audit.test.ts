@@ -56,7 +56,7 @@ function harness(options: { brokenGrants?: boolean } = {}) {
   const portfolioId = randomUUID();
   const projectA = randomUUID();
   const projectB = randomUUID();
-  const catalog = new Map([
+  const catalog = new Map<string, string>([
     [projectA, portfolioId],
     [projectB, portfolioId]
   ]);
