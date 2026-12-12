@@ -1,5 +1,6 @@
 import { buildApp } from "./app.js";
 import { PgAuditStore } from "./audit/pg-store.js";
+import { PgCatalogRepository } from "./catalog/pg-repository.js";
 import { createLocalAuthAdapter } from "./auth/local-adapter.js";
 import { PgSessionStore } from "./auth/pg-store.js";
 import { parseEnvironment } from "./config.js";
@@ -28,6 +29,7 @@ async function main(): Promise<void> {
     },
     policy: { grants: new PgGrantStore(database.pool) },
     audit: { store: new PgAuditStore(database.pool) },
+    catalog: { repository: new PgCatalogRepository(database.pool) },
     logger: {
       level: environment.LOG_LEVEL,
       redact: {

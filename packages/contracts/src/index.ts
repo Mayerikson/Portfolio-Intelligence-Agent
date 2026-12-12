@@ -2,6 +2,7 @@ import { z } from "zod";
 
 export * from "./audit.js";
 export * from "./auth.js";
+export * from "./catalog.js";
 export * from "./policy.js";
 
 export const HealthResponseSchema = z.object({

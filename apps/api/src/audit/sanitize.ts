@@ -7,7 +7,8 @@ const ALLOWED_METADATA_KEYS = new Set([
   "grantedActions",
   "requestedAction",
   "deletedCount",
-  "olderThanDays"
+  "olderThanDays",
+  "changedFields"
 ]);
 
 const SECRET_LIKE = /(bearer\s+\S+|eyJ[\w-]{10,}|scrypt:\d|password\s*[=:]|token\s*[=:]|cookie\s*[=:]|secret\s*[=:])/i;

@@ -7,7 +7,13 @@ export const AuditActionSchema = z.enum([
   "authz.decision",
   "grant.created",
   "grant.revoked",
-  "audit.purged"
+  "audit.purged",
+  "catalog.portfolio_created",
+  "catalog.portfolio_updated",
+  "catalog.portfolio_archived",
+  "catalog.project_created",
+  "catalog.project_updated",
+  "catalog.project_archived"
 ]);
 export type AuditAction = z.infer<typeof AuditActionSchema>;
 
