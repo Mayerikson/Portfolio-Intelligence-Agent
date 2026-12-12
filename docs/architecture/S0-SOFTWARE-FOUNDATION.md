@@ -26,14 +26,16 @@ The web interface intentionally shows empty states and API/database connection s
 
 1. Install Node.js 22.24.0 or a compatible Node 22 release.
 2. Copy .env.example to .env and keep the credentials local.
-3. Start PostgreSQL: `docker compose up -d db`.
-4. Install dependencies: `npm ci` (the committed lockfile is the source of truth; CI migration to `npm ci` is tracked in issue #18).
-5. In terminal 1, start the API: `npm run dev:api`.
-6. In terminal 2, start the web app: `npm run dev:web`.
-7. Open http://localhost:5173. The API health endpoint is proxied by Vite; direct endpoint: http://127.0.0.1:3001/health/ready.
+3. Validate the Compose file with `docker compose config`.
+4. Start PostgreSQL: `docker compose up -d db`.
+5. Install dependencies: `npm ci` (the committed lockfile is the source of truth).
+6. In terminal 1, start the API: `npm run dev:api`.
+7. In terminal 2, start the web app: `npm run dev:web`.
+8. Open http://localhost:5173. The API health endpoint is proxied by Vite; direct endpoint: http://127.0.0.1:3001/health/ready.
 
 ## Verification
 
+- `docker compose config`
 - `npm run lint`
 - `npm run typecheck`
 - `npm test`
@@ -41,7 +43,7 @@ The web interface intentionally shows empty states and API/database connection s
 - `npm run check`
 - `npm audit --audit-level=high`
 
-The PR CI passed on run [48667830062](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/48667830062): dependency installation, audit, lint, typecheck, all three API health tests, API build and web build succeeded. `package-lock.json` is committed at the repository root. CI still uses `npm install` and uploads a temporary lockfile artifact; issue #18 tracks switching to `npm ci` and removing the obsolete artifact step.
+The PR CI passed on run [48667830062](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/48667830062): dependency installation, audit, lint, typecheck, all three API health tests, API build and web build succeeded. `package-lock.json` is committed at the repository root. CI uses `npm ci` with the committed lockfile, validates `docker compose config`, and no longer uploads a temporary lockfile artifact.
 
 ## Security boundary
 
@@ -55,4 +57,4 @@ The PR CI passed on run [48667830062](https://github.com/Mayerikson/Portfolio-In
 
 ## Next gate
 
-S0 code is merged and CI is green. Its local runtime smoke test and Compose/CI reproducibility hardening remain tracked in [issue #18](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/18). S1 begins with the threat-model and identity decision gate in [issue #19](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/19), followed by principal/session, deny-by-default authorization, audit trail and isolation tests. No private connector or sensitive project data may be connected before those controls are implemented and verified.
+S0 code is merged and CI is green. Its local runtime smoke test remains documented in [issue #18](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/18). S1 begins with the threat-model and identity decision gate in [issue #19](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/issues/19), followed by principal/session, deny-by-default authorization, audit trail and isolation tests. No private connector or sensitive project data may be connected before those controls are implemented and verified.
