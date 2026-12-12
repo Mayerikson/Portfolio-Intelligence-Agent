@@ -2,10 +2,14 @@
 
 > Índice completo da documentação: [docs/README.md](docs/README.md).
 
-**PIA v0.2.0 — S0 merged; S1 é a próxima etapa**
+**PIA v0.2.0 — S0, S1 e S2 incorporados à `main`**
 
 ## Estado atual
-A baseline documental v0.1.x e o blueprint técnico v0.2.0 estão consolidados. O owner aprovou a stack técnica em 2026-12-10. A fundação S0 (workspaces, API health, shell React, PostgreSQL local, CI, testes e lockfile) foi incorporada à main pelo PR #12 em 2026-12-10. O CI do PR passou. S0 entrega a fundação de software, não o MVP operacional: autenticação, autorização, catálogo, conectores, evidências, IA e operações ainda não foram implementados. Próximo passo: issue #18 (hardening S0) e issue #19 (gate de segurança/identidade para S1). O workflow semanal cria uma issue de revisão; não envia e-mail.
+O PIA ainda não é um MVP operacional. S0 inclui a API Fastify, a interface React, o ambiente PostgreSQL local e o CI. S1 acrescenta autenticação local, sessões, autorização por permissões explícitas e auditoria. S2 inclui o catálogo interno de portfólios e projetos.
+
+O [CI da `main` no commit `60f3a36`](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/48971390651) aprovou **71 testes** com repositórios em memória. A [validação de S0–S2 com PostgreSQL real](docs/operations/VALIDATION-S0-S2.md) continua pendente. O ADR-010 aguarda aprovação do owner.
+
+Consulte o [handoff](docs/project/PROJECT-HANDOFF.md) e o [histórico de alterações](docs/project/CHANGELOG.md). O workflow semanal cria uma issue de revisão e não envia e-mail.
 
 Consulte [Technical Foundation & MVP Blueprint](docs/architecture/TECHNICAL-FOUNDATION-0.2.0.md), [S0 Software Foundation](docs/architecture/S0-SOFTWARE-FOUNDATION.md), [MVP Acceptance Plan](docs/product/MVP-ACCEPTANCE-0.2.0.md) e [ADR-009](docs/decisions/ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md).
 
@@ -37,7 +41,7 @@ Os núcleos compartilham contratos conceituais, proveniência, governança, auto
 - Decisões: [ADRs](docs/decisions/README.md).
 
 ## Limites e não objetivos
-A autorização atual cobre a fundação S0. Não construir conectores privados, sincronização bidirecional, agentes executores, execução de código, escrita em backlogs, publicação, deploy público, ações financeiras/operacionais, compartilhamento bruto ou autonomia irrestrita. S1 deve estabelecer autenticação e isolamento antes de conectar dados privados. Ações futuras de impacto exigem autorização explícita, contextual e por ação.
+**S3 não está autorizado.** O conector GitHub permanece em especificação. Não construir conectores privados, sincronização bidirecional, agentes executores, execução de código, escrita em backlogs, publicação, deploy público, ações financeiras/operacionais, compartilhamento bruto ou autonomia irrestrita. Ações futuras de impacto exigem autorização explícita, contextual e por ação.
 
 ## Preservação documental
 Os documentos originais da v0.1.1 estão preservados em `archive/v0.1.1/` e no ZIP original arquivado. A baseline v0.1.0 está representada no histórico de decisões e na consolidação dos seus conteúdos válidos. Nenhum conteúdo válido foi intencionalmente removido; divergências foram reconciliadas no texto vigente e registradas no changelog/ADRs.
@@ -65,7 +69,7 @@ Consulte [Portfolio Opportunity Register 2027](docs/portfolio/PORTFOLIO-OPPORTUN
 
 
 ## PIA v0.2.0 — Technical Foundation & MVP Blueprint
-A baseline técnica aprovada recomenda um modular monolith com dashboard executivo, chat read-only e central de operações. O S0 foi mergeado e entrega a estrutura inicial e health checks; o primeiro vertical slice funcional permanece o Portfolio Intelligence Core. Identidade de autenticação, hospedagem de produção, provedor de IA e repositórios-piloto continuam em aberto. Nenhuma conexão privada ou escrita externa é autorizada pelo S0.
+A baseline técnica aprovada recomenda um modular monolith com dashboard executivo, chat read-only e central de operações. Com S0–S2 integrados, o primeiro vertical slice funcional permanece o Portfolio Intelligence Core. A aprovação do modelo de identidade, hospedagem de produção, provedor de IA e repositórios-piloto continuam em aberto. Nenhuma conexão privada ou escrita externa é autorizada pela integração de S0–S2.
 
 
 ## Desenvolvimento local
