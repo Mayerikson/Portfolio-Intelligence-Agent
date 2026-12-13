@@ -1,5 +1,9 @@
 # PIA — Project Handoff
 
+**Diretriz vigente · 13/12/2026 — FROZEN.** A [decisão institucional](https://github.com/Mayerikson/ai-venture-powerhouse/blob/8282116e9b3d7182804c92dfef70686a88289209/decisions/ADR-0005-PORTFOLIO-PRIORITY-2027.md) suspende desenvolvimento e expansão até reativação expressa do proprietário. Preservação indispensável, segurança, backup e prevenção de perda de dados continuam permitidos. O plano abaixo permanece histórico.
+
+A `main` observada é `8db55a96e785889244c5c8f9750e4b528c4b04a2`. A correção S0–S2 fica preservada na [#41 (Draft)](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/41), head `c988f9f5aa503ab52ce678264bef44170f7cb6ad`. No corte, lint, tipos, testes e build passaram, e o job PostgreSQL do candidato falhou. S0–S2 permanece sem aceite operacional. Manter abertas a [#40](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/40), a [#34](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/34) e as issues #18–#23. S3 permanece suspensa. O workflow semanal e Dependabot mantêm as configurações observadas e qualquer ajuste exige autorização própria.
+
 **Snapshot:** 2026-12-11  
 **Repository:** [Mayerikson/Portfolio-Intelligence-Agent](https://github.com/Mayerikson/Portfolio-Intelligence-Agent)  
 **Default branch:** `main`
