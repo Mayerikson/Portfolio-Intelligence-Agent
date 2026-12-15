@@ -18,3 +18,8 @@ ADRs documentam decisões; não implicam implementação. O ADR-004 da v0.1.0 (c
 
 ## Baseline técnica v0.2.0
 - [ADR-009 — Technical Foundation and MVP Boundary](ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md) — Aceito para a baseline S0; não implica aprovação das decisões ainda abertas (provedor de identidade, hosting, IA, pilotos e integrações).
+
+
+## S1 e papel institucional
+- [ADR-010 — Identity, Authentication and Session](ADR-010-IDENTITY-AUTHENTICATION-SESSION.md) — Proposto; aguarda aprovação do owner.
+- [ADR-011 — PIA como supervisor de inteligência e aprendizado](ADR-011-PIA-SUPERVISOR-ROLE-AND-LEARNING-HUB.md) — Proposto; decisão do owner de 2026-12-11, efetiva com o merge. Não autoriza implementação.
