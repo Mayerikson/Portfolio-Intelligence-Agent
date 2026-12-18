@@ -1,5 +1,7 @@
 # Roadmap Integrado
 
+> **Nota de direção 18/12/2026:** mandato futuro exclusivamente auditoria, recomendações e revalidação, documentado em [Enterprise 360](../audits/enterprise-360/MANDATE.md). O roadmap abaixo é baseline histórica a reconciliar na auditoria, não autorização de novos slices. PIA continua congelado para expansão; transferências, descontinuações, S3 e automação dependem de análise de dependências e decisão posterior.
+
 **Estado de execução em 2026-12-11:** S0 (PR #12), S1 — identidade, sessão, policy deny-by-default e auditoria (PRs #31, #32 e #33; ADR-010 proposto no PR #30) — e S2 — catálogo interno (PR #36) — estão na `main`. A validação com PostgreSQL real ainda está pendente (`docs/operations/VALIDATION-S0-S2.md`) e o ADR-010 aguarda aprovação do owner (issue #19). O ADR-011 registra o PIA como supervisor sob o AVC. A S3 (conector GitHub somente leitura) está especificada em `docs/architecture/S3-GITHUB-READONLY-CONNECTOR.md` e só começa após esses gates e a aprovação do ADR-012. S0–S2 não equivalem ao MVP operacional.
 
 ## Fase 0 — Fundação documental

@@ -1,5 +1,10 @@
 # Índice da documentação
 
+## Auditoria empresarial — direção futura
+- [Kit V4.0](audits/enterprise-360/README.md) · [Prompt Mestre](audits/enterprise-360/MASTER-PROMPT.md) · [Sessões GPT/Codex](audits/enterprise-360/SESSIONS.md).
+- [Mandato PIA](audits/enterprise-360/MANDATE.md) · [critérios](audits/enterprise-360/CRITERIA.md) · [automação e realocação futura](audits/enterprise-360/AUTOMATION-ROADMAP.md).
+- A direção histórica abaixo é preservada para a auditoria; não presume implementação ou autorização de mudanças.
+
 Documentação organizada por domínio. O código executável permanece em `apps/` e `packages/`; este diretório contém especificações, decisões e handoffs.
 
 ## Navegação rápida
