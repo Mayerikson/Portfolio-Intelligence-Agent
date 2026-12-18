@@ -1,5 +1,14 @@
 # PIA — Project Handoff
 
+## Checkpoint documental — 18/12/2026
+- Preflight: main PIA `6100d0197c173f88d5abf1a23daedfaeef5ff42c`, AVP active-delivery ICS-AFFILIATE-001 ACTIVE, WIP=1; classificação IN-SCOPE (apoio de governança autorizado, sem nova entrega principal). O registro local antigo ICS-OR-001 está desatualizado frente ao YAML; preservar divergências históricas.
+- O que fizemos: preparar kit [Enterprise 360](../audits/enterprise-360/README.md), mandato, prompts GPT/Codex, critérios, templates, readequação e automação planejadas; alterações exclusivamente Markdown. Escopo atual do PIA passa a ter direção futura de fiscal independente da operação, sem alteração do runtime.
+- Onde estamos: auditoria de referência NÃO EXECUTADA; preservar S0–S2, validação PostgreSQL/ADR/S3 pendentes, nenhuma realocação, código/CI/agendamento/estado central alterado. Verificação documental local de links internos do kit PASS; nenhum teste de runtime foi executado. SHA final e PR devem ser verificados no GitHub.
+- **Próxima ação única:** quando o Founder terminar a entrega em andamento e autorizar a auditoria, executar etapa 0 somente leitura do [guia](../audits/enterprise-360/SESSIONS.md), fixando baseline comum. Não seguir a retomada histórica abaixo para desenvolver S3 sem reconciliação e autorização.
+- Retomada copiável: "Leia o kit Enterprise 360 e este checkpoint. Confirme autorização, WIP e SHA dos alvos; execute somente etapa 0 — leitura. Registre próximos passos e pare."
+
+## Snapshot histórico preservado (11/12/2026)
+
 **Snapshot:** 2026-12-11  
 **Repository:** [Mayerikson/Portfolio-Intelligence-Agent](https://github.com/Mayerikson/Portfolio-Intelligence-Agent)  
 **Default branch:** `main`

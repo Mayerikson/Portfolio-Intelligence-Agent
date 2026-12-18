@@ -18,3 +18,7 @@ ADRs documentam decisões; não implicam implementação. O ADR-004 da v0.1.0 (c
 
 ## Baseline técnica v0.2.0
 - [ADR-009 — Technical Foundation and MVP Boundary](ADR-009-TECHNICAL-FOUNDATION-AND-MVP-BOUNDARY.md) — Aceito para a baseline S0; não implica aprovação das decisões ainda abertas (provedor de identidade, hosting, IA, pilotos e integrações).
+
+
+## Direção de auditoria independente
+- [ADR-013 — PIA mandato exclusivo de fiscalização](ADR-013-PIA-INDEPENDENT-ASSURANCE.md) — direção documental aprovada pelo Founder, implementação e reconciliação de ADRs anteriores pendentes.

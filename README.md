@@ -1,5 +1,7 @@
 # Portfolio Intelligence Agent (PIA)
 
+> **Direção aprovada para preparação documental (18/12/2026):** PIA será exclusivamente auditor/fiscal da operação, recomenda e revalida; AVP decide e coordena. Consulte [Kit de auditoria empresarial 360°](docs/audits/enterprise-360/README.md), [mandato](docs/audits/enterprise-360/MANDATE.md) e [guia de execução](docs/audits/enterprise-360/SESSIONS.md). A auditoria de referência ainda não ocorreu, nenhum componente foi removido/transferido, S0–S2 continuam sendo a baseline técnica e PIA permanece congelado para novas funcionalidades até decisão do Founder. As descrições seguintes registram o estado e a direção histórica a reconciliar. O [handoff](docs/project/PROJECT-HANDOFF.md) informa a retomada; não execute instalação ou migração para uma auditoria de leitura.
+
 > Índice completo da documentação: [docs/README.md](docs/README.md).
 
 **PIA v0.2.0 — S0, S1 e S2 incorporados à `main`**
