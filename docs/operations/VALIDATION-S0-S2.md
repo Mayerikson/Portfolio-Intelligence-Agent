@@ -26,6 +26,8 @@ docker compose ps
 ```
 **Esperado:** `docker compose config` sem erro; o serviço `db` em estado `healthy`.
 
+Antes de migrar, provisione as credenciais separadas conforme [Recuperação e privilégios PostgreSQL](POSTGRES-S0-S2-HARDENING.md). Execute a primeira passagem de 0005 com a credencial administrativa e use `pia_migrator` na repetição. Use somente `pia_app` no runtime.
+
 ## 2. Migrations (#18, #20, #21, #22, #23)
 ```cmd
 npm run db:migrate
@@ -36,7 +38,7 @@ npm run db:migrate
 ```cmd
 docker compose exec db psql -U pia -d pia_dev -c "\dt"
 ```
-**Esperado:** a primeira execução aplica as migrations 0001 a 0004; a segunda não reaplica nem falha; a lista de tabelas inclui `audit_events`, `portfolios` e `projects`, além das tabelas de sessões e grants.
+**Esperado:** a primeira execução aplica as migrations 0001 a 0005; a segunda não reaplica nem falha; a lista de tabelas inclui `audit_events`, `portfolios` e `projects`, além das tabelas de sessões e grants.
 
 Para conferir que a sessão não guarda o valor do cookie, liste a estrutura da tabela de sessões (use o nome mostrado no `\dt`):
 ```cmd
@@ -122,9 +124,9 @@ docker compose exec db psql -U pia -d pia_dev -c "DELETE FROM audit_events"
 ```cmd
 docker compose exec db psql -U pia -d pia_dev -c "TRUNCATE audit_events"
 ```
-**Esperado:** `ERROR: audit_events is append-only` nos três.
+**Esperado:** as três operações são recusadas. Com a sessão autenticada de `pia_app`, confirme SQLSTATE 42501. O usuário de bootstrap observa a proteção do trigger.
 
-Retenção:
+Retenção (forneça a URL de `pia_retention` somente a este comando):
 ```cmd
 npm run audit:events -- purge --days 29
 ```
