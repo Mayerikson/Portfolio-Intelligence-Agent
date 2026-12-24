@@ -1,5 +1,20 @@
 # Histórico de Consolidação
 
+## 2026-12-24 — Mandato único e correção de fatos
+- PIA passa a ter um só papel vigente: fiscal independente (ADR-013, aceito). Documentos da direção anterior marcados como históricos.
+- **Correção sobre homologação:** "validação pendente" estava incompleto. Houve tentativa em PostgreSQL 17 em 13/12/2026, e ela falhou. Causa e limites no [roteiro](../operations/VALIDATION-S0-S2.md#resultado-registrado).
+- **Correção sobre o CI de S1 e S2**, conferida nos checks do GitHub (UTC, 12/12/2026):
+
+| PR | Integrada | Fim do CI | Resultado |
+|---|---|---|---|
+| #31, sessões | 00:37:55 | 00:38:15 | PASS, depois do merge |
+| #32, permissões | 00:48:02 | 00:48:24 | **FAIL**, depois do merge |
+| #33, trilha | 00:58:14 | 00:58:34 | **FAIL**, depois do merge |
+| #35, correção dos testes | 01:21:35 | 01:21:29 | PASS, antes do merge |
+| #36, catálogo | 01:37:55 | 01:38:28 | PASS, depois do merge |
+
+A `main` ficou com o CI reprovado por cerca de 34 minutos. Desde a #35, o CI da árvore atual passa.
+
 ## 2026-12-11 — S1 e S2 na main; ADR-011 e S3 propostos
 - PRs incorporados à `main`: #30 (ADR-010 proposto e threat model), #31 (principal, login local e sessões), #32 (policy deny-by-default e grants), #33 (audit trail), #35 (tipos e timeouts nos testes) e #36 (catálogo interno: API, migration 0004 e interface).
 - `npm run check` local aprovado: lint, typecheck, 71 testes e builds. Os testes usam repositórios em memória; a validação com PostgreSQL real está pendente.

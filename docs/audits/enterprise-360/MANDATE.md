@@ -1,10 +1,45 @@
-# Mandato do PIA — decisão de direção do Founder
-Data: 18/12/2026. Status: direção documental aprovada para preparação, reorganização técnica condicionada à auditoria e decisão posterior.
+# Mandato do PIA
 
-- PIA é o fiscal permanente da operação, não desenvolvedor, controlador financeiro executivo, dono do registro de ideias ou decisor de portfólio. Recebe critérios e acesso mínimo de leitura; examina evidências, contesta narrativas, recomenda, emite parecer imutável/histórico e revalida a correção. Reporta ao AVP e ao Founder; risco crítico de imediato.
-- AVP mantém inovação, caixa, prioridades, decisões e delegação; os projetos executam apenas decisões autorizadas. Separar executor, verificador e aprovador. O PIA deve ser auditado por sessão/revisor que não participou de sua implementação; não declarar independência externa/certificação quando o proprietário ou modelo é compartilhado.
-- Frentes de trabalho: AVP, PIA, Biblr e ICS. Todo repositório próprio acessível pode alimentar inventário histórico, sem reativação ou edição. Esta regra não libera WIP nem altera a entrega ativa. O papel anterior do PIA (intelligence/execution control e Opportunity & Learning) é baseline a reconciliar, não autorização de expansão. S0–S2 e evidências/gates pendentes permanecem preservados.
-- Operação: controles diários proporcionais ao risco, gestão semanal sem duplicar o Portfolio Review, fiscalização quinzenal, caixa e ganhos mensais, aprofundamento trimestral/extraordinário. Manual primeiro; automação após homologação. Resultado em português.
-- A primeira auditoria é referência de leitura integral com cobertura explícita; depois auditar deltas e riscos. Critérios firmes, não conclusões pré-determinadas; primeira inspeção sem parecer anterior se possível, depois reconciliar histórico e requisitos. Nunca excluir contexto necessário.
-- Gestão comercial, financeira, jurídica, operacional, pessoas e tecnologia: medir resultado para possível empresa ou portfólio pessoal. Meta comercial 3:1 benefício econômico/custo incremental total, horizonte e premissas; exceções de aprendizagem aprovadas com teto de perda, horas, prazo e stop. Não confundir receita ou economia de tempo com caixa; capacidades internas medidas pelo retorno líquido e mitigação de risco, não por receita fictícia.
-- Preservar registros originais e métodos; nenhuma mudança de prioridade, migração, congelamento físico, deleção, merge, execução externa, despesa, ativação de S3 ou ação de produção por este documento. Não se trata de auditoria contábil certificada ou aconselhamento jurídico.
+Direção aprovada pelo Founder em 18/12/2026 e ratificada em 24/12/2026. Decisão: [ADR-013](../../decisions/ADR-013-PIA-INDEPENDENT-ASSURANCE.md). O texto anterior está no [histórico](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/blob/baec07f2100c032f4e55408266e9b2e1bc4b0f74/docs/audits/enterprise-360/MANDATE.md).
+
+## O que o PIA faz e não faz
+
+| Faz | Não faz |
+|---|---|
+| Examina evidências num commit fixo | Escreve nos projetos auditados |
+| Registra achado, prova, contraprova e severidade | Define prioridade, prazo ou orçamento |
+| Recomenda e revalida a correção | Corrige o que auditou |
+| Informa risco crítico ao Founder na hora | Mantém o registro de ideias ou o controle de execução |
+
+## Independência perante o AVP
+
+- O PIA responde ao Founder. O AVP recebe o parecer, decide o encaminhamento e **não edita** o texto do auditor.
+- O AVP também é auditado, com os mesmos critérios.
+- Discordância fica registrada ao lado do achado. O achado só sai por revalidação ou por risco aceito pelo Founder.
+- Independência aqui é funcional: o proprietário é o mesmo e os modelos de IA podem coincidir. Não é auditoria externa nem certificação. Todo parecer declara autor, modelo e limites.
+
+## O que é fiscalizado em cada projeto
+
+| Projeto | Perguntas fixas | Evidência aceita |
+|---|---|---|
+| AVP | Existe uma só entrega ativa e ela coincide com a atividade? As decisões têm fonte? Os critérios de parada foram cumpridos? | `active-delivery.yml`, merges nas quatro `main`, PRs |
+| Biblr | O que foi entregue tem nota humana, origem e licença por arquivo? O relatório reprovado bloqueia a entrega? | Código no commit, CI, relatório do episódio, registro de direitos |
+| ICS | Cada resultado tem fonte e separa pendente, aprovado e pago? O canal é permitido? Dados de terceiros estão fora do repositório? | Relatório da plataforma, código no commit, regras do programa |
+| Todos | O CI estava verde antes do merge? O teste citado rodou nesse commit? Há segredo, dado pessoal ou gasto não autorizado? | Checks com data, SHA, resultado do comando |
+
+## Quem fiscaliza o PIA
+
+- Achados sobre o PIA entram no mesmo registro, com projeto `PIA`.
+- Quem corrigiu não revalida. Para o PIA, a revalidação é do Founder ou de um auditor em sessão separada, com outro modelo quando possível, sem o parecer anterior na primeira leitura.
+- A cada três ciclos, um achado já fechado é reaberto por amostra e refeito do zero.
+- Se dois ciclos seguidos não gerarem nenhuma decisão ou correção, a fiscalização passa a ser sob demanda.
+
+## Controles obrigatórios
+
+| Tema | Regra |
+|---|---|
+| Segurança | Somente leitura; nenhum código do alvo é executado sem autorização e isolamento |
+| Privacidade | Registro e pareceres fora de repositório. Vulnerabilidade explorável vai só ao Founder |
+| Custo | R$ 0 incremental e até 2 horas por ciclo. Passou disso, reduz o escopo |
+| Qualidade | `NÃO VERIFICADO` é resposta válida. Relato não vira fato |
+| Independência tecnológica | Arquivos abertos e verificações sem IA. Qualquer fornecedor pode executar o kit |

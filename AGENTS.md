@@ -10,7 +10,7 @@ Before starting any work, read:
 
 ## Current portfolio constraint
 
-Portfolio WIP limit is one principal delivery. Read the canonical YAML for the current principal delivery; do not infer priority from historical local records. At the 2026-12-18 documentary preflight it was ICS-AFFILIATE-001 (ACTIVE), WIP=1. PIA is frozen/not active for principal feature development.
+Portfolio WIP limit is one principal delivery. Read the canonical YAML for the current principal delivery; do not copy it here or infer priority from historical local records. PIA is frozen for principal feature development.
 
 Preserve PIA's current roadmap, S0-S2 evidence, PostgreSQL validation status and pending owner decisions. Do not start new principal features, create unrelated issues/branches/PRs or change project priorities unless the Founder explicitly reprioritizes.
 
@@ -26,5 +26,11 @@ At session end, update docs/project/PROJECT-HANDOFF.md with changes, commits, te
 
 This file is agent guidance, not a security boundary. Follow branch protection, required checks and explicit owner approvals.
 
-## Documentary mandate — 2026-12-18
-The Founder authorized bounded supporting governance documentation (IN-SCOPE), not runtime expansion or delivery reprioritization. Read [audit kit](docs/audits/enterprise-360/README.md) and [mandate](docs/audits/enterprise-360/MANDATE.md). Future PIA role: audit, recommend, independently revalidate; report to AVP/Founder. Before any audit, obtain explicit read-only authorization, fix baseline SHA and use [session guide](docs/audits/enterprise-360/SESSIONS.md). Never write to audited targets or publish private findings to this public repo. Preserve existing S0–S2 and pending gates; migration/archival/S3/automation require subsequent decisions. During read-only audit, keep checkpoints privately outside targets; for authorized development follow the existing canonical handoff.
+## Mandate
+
+PIA is independent assurance: it audits, recommends and revalidates. Read the [mandate](docs/audits/enterprise-360/MANDATE.md) and the [audit kit](docs/audits/enterprise-360/README.md).
+
+- Fix the audited commit before reading. Never write to audited repositories or run their code without explicit authorization.
+- Findings, filled reports and private data never enter this public repository.
+- Whoever corrected a finding does not revalidate it.
+- S0–S2 is preserved and frozen. No new product features, connectors, agents, databases or dashboards.

@@ -1,5 +1,7 @@
 # PIA — Prioritized Execution Plan
 
+> **Direção anterior, preservada como histórico.** O papel vigente do PIA está no [mandato](../audits/enterprise-360/MANDATE.md); em caso de conflito, vale o mandato.
+
 **Snapshot:** 2026-12-10  
 **Baseline:** S0 merged in PR #12.  
 **Source of execution truth:** linked GitHub issues; this document defines sequence, dependencies and acceptance gates.

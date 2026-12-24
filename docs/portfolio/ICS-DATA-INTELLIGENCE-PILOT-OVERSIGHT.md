@@ -1,5 +1,7 @@
 # ICS Data Intelligence Pilot 001 — PIA Oversight Handoff
 
+> **Direção anterior, preservada como histórico.** O papel vigente do PIA está no [mandato](../audits/enterprise-360/MANDATE.md); em caso de conflito, vale o mandato.
+
 **Status:** PLANNED — oversight specification only; no integration implemented  
 **Source venture:** Intelligence Commerce Studio (ICS)  
 **Portfolio owner:** Mayerikson  

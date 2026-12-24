@@ -1,5 +1,7 @@
 # Portfolio Execution Control (PEC) — Operating Contract 2027
 
+> **Histórico desde 24/12/2026.** O controle de execução pertence ao AVP: [estado canônico](https://github.com/Mayerikson/ai-venture-powerhouse/blob/main/portfolio/active-delivery.yml). Metas, horas e prioridades abaixo não valem mais. O PIA segue o [mandato](../audits/enterprise-360/MANDATE.md).
+
 **Owner:** portfolio owner  
 **Timezone:** America/Sao_Paulo  
 **Status:** approved for planning; no autonomous enforcement or background monitoring is implemented by this document.

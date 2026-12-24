@@ -1,5 +1,7 @@
 # Modelo Operacional
 
+> **Direção anterior, preservada como histórico.** O papel vigente do PIA está no [mandato](../audits/enterprise-360/MANDATE.md); em caso de conflito, vale o mandato.
+
 ## Cadência proposta
 - Contínuo: captura local e triagem assistida, sem alterar prioridades ou interromper execução.
 - Semanal: revisão humana de ideias, oportunidades, decisões pendentes e propostas.
