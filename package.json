@@ -22,8 +22,10 @@
     "build": "npm run build --workspace @pia/contracts && npm run build --workspace @pia/api && npm run build --workspace @pia/web",
     "typecheck": "npm run build --workspace @pia/contracts && npm run typecheck --workspace @pia/contracts && npm run typecheck --workspace @pia/api && npm run typecheck --workspace @pia/web",
     "test": "npm run build --workspace @pia/contracts && npm run test --workspace @pia/api",
+    "assurance": "node scripts/assurance.mjs",
+    "test:assurance": "node --test scripts/assurance.test.mjs",
     "lint": "eslint \"apps/**/*.{ts,tsx}\" \"packages/**/*.ts\" vitest.config.ts",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build"
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:assurance && npm run build"
   },
   "devDependencies": {
     "@types/node": "22.20.7",
