@@ -1,4 +1,7 @@
 # Como executar — manual, GPT ou Codex
+
+> **Histórico desde 24/12/2026.** Substituído pelo [guia V5](EXECUTION-GUIDE-V5.md); para a rotina, use o [ciclo](CYCLE.md).
+
 Aguardar término da entrega vigente e autorização do Founder. Não há cron ou data de início automática. Use os mesmos critérios e baseline para todas as sessões.
 
 ## Etapa 0 — única abertura

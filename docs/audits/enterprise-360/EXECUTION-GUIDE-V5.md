@@ -1,5 +1,5 @@
 # Guia de execução V5 — comece aqui
-Leia [Master V5](MASTER-PROMPT-V5.md) e [modelo](REPORT-TEMPLATE-V5.md). Uma auditoria GPT-only e outra Claude-only, sem trocar resultados até fechar ambas. Mesma baseline de quatro SHAs, data de corte e critérios. Não usar Codex no GPT nem GPT no Claude. Claude Code opcional para análise local; Claude web se tiver acesso suficiente. Não presumir acesso a GitHub.
+Leia [Master V5](MASTER-PROMPT-V5.md) e [modelo](REPORT-TEMPLATE-V5.md). Um fornecedor basta. Se o Founder pedir dois, faça uma auditoria com cada um, sem trocar resultados até fechar ambas. Mesma baseline de quatro SHAs, data de corte e critérios. Não usar Codex no GPT nem GPT no Claude. Claude Code opcional para análise local; Claude web se tiver acesso suficiente. Não presumir acesso a GitHub.
 ## 1. Preparação e destino
 No Windows crie UMA pasta privada fora dos clones, por exemplo %USERPROFILE%\Auditoria-Enterprise-V5 (não sincronizar/publicar sem autorização). Use arquivos Markdown UTF-8. BASELINE.md contém somente refs/SHAs, data de corte, políticas, escopo, orçamento, autorizações e índice de cobertura, sem conclusões. GPT e Claude usam a mesma baseline. Se não houver acesso, fornecer arquivos específicos ou exportação autorizada; nunca senhas. Não enviar relatórios ao PIA público. Após decisão Founder, propor PR sanitizada de decisões no AVP e referência no PIA, sem vulnerabilidades ou dados comerciais privados.
 ## 2. Sete janelas por auditor
@@ -14,7 +14,7 @@ Abra janela 00 coordenador primeiro, depois seis janelas independentes 01–06, 
 | 05 | GitHub, arquitetura, segurança transversal, pastas, duplicações, capacidades, IA e integrações | PREFIX-05-TRANSVERSAL.md |
 | 06 | negócio, mercado, Founder, custos, receita, cenários e priorização | PREFIX-06-EMPRESARIAL.md |
 | 00 retorno | consolidar seis relatórios | PREFIX-FINAL.md |
-Total 14 relatórios + BASELINE + COMPARACAO-FINAL.md; checkpoints incorporados nos próprios relatórios, sem novas pastas. Cada relatório deve ser baixado se ferramenta permitir, ou copiado integralmente para arquivo no editor local. Claude Code pode gravar diretamente apenas nessa pasta autorizada. Confirmar nome, existência e conteúdo; nunca alegar gravação sem prova.
+Com um fornecedor são 7 relatórios e BASELINE; com dois, 14 relatórios, BASELINE e COMPARACAO-FINAL.md. Achados vão para o [registro privado](REGISTER.md); checkpoints incorporados nos próprios relatórios, sem novas pastas. Cada relatório deve ser baixado se ferramenta permitir, ou copiado integralmente para arquivo no editor local. Claude Code pode gravar diretamente apenas nessa pasta autorizada. Confirmar nome, existência e conteúdo; nunca alegar gravação sem prova.
 ## 3. Prompt inicial GPT (janela 00)
 ```
 Atue exclusivamente como GPT na auditoria Enterprise 360 V5. Leia integralmente https://github.com/Mayerikson/Portfolio-Intelligence-Agent/blob/main/docs/audits/enterprise-360/MASTER-PROMPT-V5.md e os arquivos EXECUTION-GUIDE-V5.md e REPORT-TEMPLATE-V5.md no mesmo diretório; se ainda não estiverem em main, use a ref da PR aprovada pelo Founder. Leia também V4 integral e reconcilie V3.1 e base original conforme links. Use GitHub autorizado em modo somente leitura; não use Codex ou Claude. Execute sessão 00: preflight, políticas AVP, quatro SHAs fixos, acessos, orçamento, WIP, matriz das dimensões V4 e distribuição de requisitos históricos. Produza BASELINE.md neutro e checkpoint GPT; pare antes de 01. Não modifique repositórios. Informe lacunas e exatamente a próxima ação.
@@ -38,7 +38,7 @@ Meta por sessão: resumo 300–500 palavras, corpo 1500–2500 palavras quando s
 ```
 Leia BASELINE.md e meus seis relatórios [GPT ou CLAUDE] anexados. Não leia resultados do outro auditor. Consolide sem repetir toda a investigação: matriz de cobertura V4, achados deduplicados, scorecard com cobertura, mapa de capacidades, organização documental, riscos, unit economics, primeira receita, roadmap 30/60/90, uma prioridade WIP e decisões Founder. Preserve IDs e links. Gere PREFIX-FINAL.md e indique lacunas que impedem conclusão. Não implemente.
 ```
-## 8. Comparação final (uma nova janela, após ambos fechados)
+## 8. Comparação final (só com dois fornecedores; nova janela, após ambos fechados)
 ```
 Compare GPT-FINAL.md e CLAUDE-FINAL.md com BASELINE.md. Confirme SHAs e critérios; examine divergências materiais consultando evidências originais ou relatórios específicos. Concordância não é prova. Classifique convergências, divergências, contraprovas e lacunas. Não faça média cega de notas. Produza COMPARACAO-FINAL.md com decisões recomendadas, gates, custos, primeira receita, roadmap e registro de decisões pendentes do Founder. Não execute mudanças.
 ```

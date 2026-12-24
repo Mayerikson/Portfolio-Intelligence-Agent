@@ -1,4 +1,7 @@
 # Perfil GPT
+
+> **Histórico desde 24/12/2026.** Prompts da V4. Use o [guia V5](../EXECUTION-GUIDE-V5.md) com qualquer fornecedor.
+
 Sessão GPT de investigação. Use o conector GitHub de leitura e fontes autorizadas; se não houver terminal ou acesso local, não simule testes nem acesso. Priorize síntese, hipóteses, alternativas, evidência de negócio e contraprovas.
 
 Leia o [Prompt Mestre](../MASTER-PROMPT.md) integralmente antes da sessão.

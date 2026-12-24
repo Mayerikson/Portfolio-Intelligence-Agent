@@ -1,4 +1,7 @@
 # Parecer PIA (template, não resultado)
+
+> **Histórico desde 24/12/2026.** Use o [modelo V5](../REPORT-TEMPLATE-V5.md) e o [registro privado](../REGISTER.md).
+
 - Sessão/relatório/versão/data; baseline e delta; autor/contexto e limites de independência.
 - Escopo, cobertura, fontes, restrições e critérios de avaliação.
 - Síntese executiva; fatos, inferências, não verificados, recomendações separadas.
