@@ -1,4 +1,7 @@
 # Ledger privado — preenchimento por auditoria
+
+> **Histórico desde 24/12/2026.** Use o [registro privado](../REGISTER.md).
+
 | ID | Repo/ref/SHA | Arquivo/linha/PR/URL | UTC/ambiente | Método/comando | Resultado/exit code | FATO/INFERÊNCIA/NÃO VERIFICADO | Limitação/classificação |
 |---|---|---|---|---|---|---|---|
 | E-___ | | | | | | | |

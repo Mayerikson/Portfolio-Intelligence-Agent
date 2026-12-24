@@ -1,4 +1,7 @@
 # Perfil CODEX
+
+> **Histórico desde 24/12/2026.** Prompts da V4. Use o [guia V5](../EXECUTION-GUIDE-V5.md) com qualquer fornecedor.
+
 Sessão Codex de investigação. Leia os AGENTS.md aplicáveis; use Git/CLI/arquivos em snapshot isolado somente leitura. Não altere o worktree dos alvos, não instale pacotes, não execute código desconhecido nem rode testes sem autorização e isolamento comprovado. Priorize evidência técnica por arquivo/linha/SHA, árvore, contratos, dependências e CI; não confunda output previsto com execução real.
 
 Leia o [Prompt Mestre](../MASTER-PROMPT.md) integralmente antes da sessão.
