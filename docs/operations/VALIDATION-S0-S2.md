@@ -4,6 +4,23 @@
 
 **Regras:** ambiente local apenas, sem dados reais. Não cole senha, hash, cookie ou token em issues ou comentários. Rode um comando por vez no CMD, na raiz do repositório.
 
+## Resultado registrado
+
+**Situação: FAIL. S0–S2 não estão homologados em PostgreSQL real.** Atualizado em 24/12/2026.
+
+| Data | Commit | Ambiente | Resultado |
+|---|---|---|---|
+| 13/12/2026 | `c988f9f`, candidato da [PR #41](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/pull/41), não integrado | GitHub Actions, PostgreSQL 17.12 | 6 etapas PASS e 1 FAIL ([execução 49107091770](https://github.com/Mayerikson/Portfolio-Intelligence-Agent/actions/runs/49107091770)) |
+| — | `main` | PostgreSQL real | NOT RUN com registro. O texto da PR #41 relata queda da API quando o banco para |
+
+Etapas aprovadas no candidato: migrations e repetição; backup, restauração e atualização; papel restrito da aplicação; retenção com registro; transação interrompida; e a mesma API viva após a queda do banco.
+
+**Causa da falha em "sessions and persistence".** O roteiro esperava 422 ao arquivar um portfólio com projeto ativo e recebeu 400. Ele envia `content-type: application/json` sem corpo, e o Fastify recusa antes da regra de negócio (`FST_ERR_CTP_EMPTY_JSON_BODY`). Em teste isolado, em memória, na `main`, a mesma chamada sem esse cabeçalho devolve 422, `has_active_projects`. A interface web não envia o cabeçalho sem corpo. É, portanto, defeito do roteiro da PR #41.
+
+**O que isso não prova.** As etapas seguintes à falha nunca rodaram: segredos na trilha, reinício com sessão ativa e logout. A correção do roteiro não foi executada em PostgreSQL. As correções da PR #41 também não estão na `main`.
+
+**Para homologar, se o software for reaberto:** corrigir o cabeçalho no roteiro da PR #41 (`call`, usado nas duas chamadas de arquivamento), rodar o workflow e exigir todas as etapas PASS no mesmo commit.
+
 ## 1. Preparar o ambiente
 ```cmd
 copy .env.example .env

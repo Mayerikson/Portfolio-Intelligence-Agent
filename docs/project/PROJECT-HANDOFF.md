@@ -1,5 +1,14 @@
 # PIA — Project Handoff
 
+## Estado em 24/12/2026
+- **Papel:** fiscal independente do portfólio. [Mandato](../audits/enterprise-360/MANDATE.md) e ADR-013, aceito.
+- **Auditoria de referência:** concluída em 23–24/12/2026. Os relatórios são privados e não ficam aqui.
+- **Software S0–S2:** preservado e congelado. 71 testes em memória PASS; homologação em PostgreSQL 17 **FAIL** ([resultado e causa](../operations/VALIDATION-S0-S2.md#resultado-registrado)).
+- **Não integrar sem decisão:** PR #41 (correções de banco), PR #34 (ADR-011, superado) e PRs #40 e #42 (checkpoints superados).
+- **Próxima ação única:** executar o primeiro ciclo de fiscalização com o [kit](../audits/enterprise-360/README.md) e o registro privado.
+
+> Tudo abaixo é histórico. Onde houver "validação pendente", PIA "supervisor" ou próxima ação diferente, vale o estado acima.
+
 ## Checkpoint documental — 18/12/2026
 - Preflight: main PIA `6100d0197c173f88d5abf1a23daedfaeef5ff42c`, AVP active-delivery ICS-AFFILIATE-001 ACTIVE, WIP=1; classificação IN-SCOPE (apoio de governança autorizado, sem nova entrega principal). O registro local antigo ICS-OR-001 está desatualizado frente ao YAML; preservar divergências históricas.
 - O que fizemos: preparar kit [Enterprise 360](../audits/enterprise-360/README.md), mandato, prompts GPT/Codex, critérios, templates, readequação e automação planejadas; alterações exclusivamente Markdown. Escopo atual do PIA passa a ter direção futura de fiscal independente da operação, sem alteração do runtime.

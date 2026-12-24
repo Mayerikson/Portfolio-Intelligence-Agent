@@ -1,5 +1,7 @@
 # Portfolio Opportunity Register — 2027
 
+> **Histórico desde 24/12/2026.** O registro de ideias é do AVP: [registro único](https://github.com/Mayerikson/ai-venture-powerhouse/blob/main/portfolio/FUTURE-IDEA-REGISTER.md). O PIA segue o [mandato](../audits/enterprise-360/MANDATE.md).
+
 **Registro inicial:** 2026-12-09  
 **Estado:** inteligência e hipóteses para triagem; não constitui aprovação de investimento, criação de venture ou autorização de implementação.  
 **Princípio:** Commerce First, Media Second, Intelligence Always.
