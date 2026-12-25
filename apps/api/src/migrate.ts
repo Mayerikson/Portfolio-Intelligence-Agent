@@ -2,11 +2,12 @@ import { readdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { parseEnvironment } from "./config.js";
-import { createDatabase } from "./database.js";
+import { createDatabase, inTransaction } from "./database.js";
 
 async function main(): Promise<void> {
   const environment = parseEnvironment(process.env);
-  const database = createDatabase(environment.DATABASE_URL);
+  if (!environment.PIA_MIGRATION_DATABASE_URL) throw new Error("PIA_MIGRATION_DATABASE_URL is required");
+  const database = createDatabase(environment.PIA_MIGRATION_DATABASE_URL);
   const directory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../migrations");
   try {
     await database.pool.query(
@@ -17,19 +18,11 @@ async function main(): Promise<void> {
       const applied = await database.pool.query("SELECT 1 FROM schema_migrations WHERE name = $1", [file]);
       if (applied.rowCount) continue;
       const sql = await readFile(path.join(directory, file), "utf8");
-      const client = await database.pool.connect();
-      try {
-        await client.query("BEGIN");
+      await inTransaction(database.pool, async (client) => {
         await client.query(sql);
         await client.query("INSERT INTO schema_migrations (name) VALUES ($1)", [file]);
-        await client.query("COMMIT");
-        process.stdout.write("Applied " + file + "\n");
-      } catch (error) {
-        await client.query("ROLLBACK");
-        throw error;
-      } finally {
-        client.release();
-      }
+      });
+      process.stdout.write("Applied " + file + "\n");
     }
     process.stdout.write("Migrations up to date\n");
   } finally {

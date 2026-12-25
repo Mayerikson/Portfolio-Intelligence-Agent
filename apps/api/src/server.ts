@@ -9,9 +9,9 @@ import { PgGrantStore } from "./policy/pg-store.js";
 
 async function main(): Promise<void> {
   const environment = parseEnvironment(process.env);
-  const database = createDatabase(environment.DATABASE_URL);
+  const database = createDatabase(environment.DATABASE_URL, "pia_app");
   const app = buildApp({
-    healthProbe: async () => { await database.pool.query("SELECT 1"); },
+    healthProbe: async () => { await database.pool.query({ text: "SELECT 1", query_timeout: 2_000 } as import("pg").QueryConfig); },
     auth: {
       adapter: createLocalAuthAdapter({
         id: environment.PIA_LOCAL_OWNER_ID,
