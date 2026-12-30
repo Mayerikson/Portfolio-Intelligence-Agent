@@ -3,14 +3,16 @@
 This repository is governed by the portfolio-wide execution policy maintained in AI Venture Powerhouse.
 
 Before starting any work, read:
-- https://github.com/Mayerikson/ai-venture-powerhouse/blob/main/portfolio/active-delivery.yml
-- https://github.com/Mayerikson/ai-venture-powerhouse/blob/main/portfolio/EXECUTION_BOARD.md
-- https://github.com/Mayerikson/ai-venture-powerhouse/blob/main/portfolio/FOCUS-LOCK-AND-DELIVERY-CONTROL.md
-- This repository's README.md and docs/project/PROJECT-HANDOFF.md.
+- [AVP AGORA.md](https://github.com/Mayerikson/ai-venture-powerhouse/blob/main/portfolio/AGORA.md): active deliveries, limits and decisions in force, on one short page.
+- This repository's README.md and the current state at the top of docs/project/PROJECT-HANDOFF.md.
+
+Before changing state or priority, also read the AVP [Focus Lock](https://github.com/Mayerikson/ai-venture-powerhouse/blob/main/portfolio/FOCUS-LOCK-AND-DELIVERY-CONTROL.md) and the delivery entry in [active-delivery.yml](https://github.com/Mayerikson/ai-venture-powerhouse/blob/main/portfolio/active-delivery.yml).
+
+Keep at most three open pull requests in this repository. Merge or close each one with a written reason; before opening another, ask the Founder to decide on one.
 
 ## Current portfolio constraint
 
-Portfolio WIP limit is one principal delivery. Read the canonical YAML for the current principal delivery; do not copy it here or infer priority from historical local records. PIA is frozen for principal feature development.
+Portfolio WIP limit is one principal delivery. Read AGORA.md for the active deliveries and the recorded exceptions; do not copy it here or infer priority from historical local records. PIA is frozen for principal feature development.
 
 Preserve PIA's current roadmap, S0-S2 evidence, PostgreSQL validation status and pending owner decisions. Do not start new principal features, create unrelated issues/branches/PRs or change project priorities unless the Founder explicitly reprioritizes.
 
