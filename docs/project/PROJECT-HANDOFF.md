@@ -1,11 +1,12 @@
 # PIA — Project Handoff
 
-## Estado em 24/12/2026
+## Estado em 30/12/2026
 - **Papel:** fiscal independente do portfólio. [Mandato](../audits/enterprise-360/MANDATE.md) e ADR-013, aceito.
 - **Auditoria de referência:** concluída em 23–24/12/2026. Os relatórios são privados e não ficam aqui.
 - **Software S0–S2:** preservado e congelado. 71 testes em memória PASS; homologação em PostgreSQL 17 **FAIL** ([resultado e causa](../operations/VALIDATION-S0-S2.md#resultado-registrado)).
-- **Não integrar sem decisão:** PR #41 (correções de banco), PR #34 (ADR-011, superado) e PRs #40 e #42 (checkpoints superados).
-- **Próxima ação única:** executar o primeiro ciclo de fiscalização com o [kit](../audits/enterprise-360/README.md) e o registro privado.
+- **Primeiro ciclo de fiscalização:** feito pelo Claude em 29/12/2026, autorizado pela FD-024 do AVP. O registro é privado. O CI do Biblr e do ICS no instante do merge ficou NÃO VERIFICADO, e os achados da auditoria de referência não foram revalidados.
+- **PRs abertas que esperam o Founder:** #41, correções de banco que não estão na `main`, para usar só se o software for reaberto; #47, atualização de segurança do Fastify.
+- **Próxima ação única:** segundo ciclo a partir de 12/01/2027, começando pela revalidação dos achados.
 
 > Tudo abaixo é histórico. Onde houver "validação pendente", PIA "supervisor" ou próxima ação diferente, vale o estado acima.
 

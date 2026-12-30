@@ -4,6 +4,12 @@ O PIA é o **fiscal independente do portfólio**. Ele audita, recomenda e confer
 
 ## Comece aqui
 
+```text
+Acesse https://github.com/Mayerikson/Portfolio-Intelligence-Agent.
+Leia AGENTS.md e siga as regras de lá. Responda em português simples.
+Meu pedido: faça o ciclo de fiscalização.
+```
+
 | Para | Leia |
 |---|---|
 | Entender o papel e os limites | [Mandato](docs/audits/enterprise-360/MANDATE.md) e [ADR-013](docs/decisions/ADR-013-PIA-INDEPENDENT-ASSURANCE.md) |
