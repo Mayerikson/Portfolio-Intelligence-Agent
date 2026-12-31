@@ -11,6 +11,8 @@ const EnvironmentSchema = z.object({
   HOST: z.string().default("127.0.0.1"),
   PORT: z.coerce.number().int().min(1).max(65535).default(3001),
   DATABASE_URL: z.string().url(),
+  PIA_MIGRATION_DATABASE_URL: z.string().url().optional(),
+  PIA_RETENTION_DATABASE_URL: z.string().url().optional(),
   LOG_LEVEL: z.enum(["fatal", "error", "warn", "info", "debug", "trace", "silent"]).default("info"),
   PIA_AUTH_MODE: z.enum(["local"]).default("local"),
   PIA_LOCAL_OWNER_ID: z.uuid().default("00000000-0000-4000-8000-000000000001"),

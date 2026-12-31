@@ -36,3 +36,25 @@ jobs:
         run: docker compose config > /dev/null
       - name: Verify workspace
         run: npm run check
+
+  postgres-s0-s2:
+    name: PostgreSQL 17 S0–S2 (candidate SHA)
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22.24.0
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify candidate and PostgreSQL
+        run: |
+          git rev-parse HEAD
+          npm run check
+          node scripts/verify-postgres-s0-s2.mjs

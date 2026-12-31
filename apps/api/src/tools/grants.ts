@@ -5,7 +5,7 @@ import { createAuditService } from "../audit/audit-service.js";
 import { grantCreatedInput, grantRevokedInput } from "../audit/grant-events.js";
 import { PgAuditStore } from "../audit/pg-store.js";
 import { parseEnvironment } from "../config.js";
-import { createDatabase } from "../database.js";
+import { createDatabase, inTransaction } from "../database.js";
 import { invalidActionsForScope } from "../policy/grant-rules.js";
 import { PgGrantStore } from "../policy/pg-store.js";
 import type { AccessGrant } from "../policy/types.js";
@@ -29,24 +29,9 @@ function out(value: unknown): void {
   process.stdout.write(JSON.stringify(value, null, 2) + "\n");
 }
 
-// The client exposes the same query() used by the stores; the cast keeps one SQL path for grants and audit.
-async function inTransaction<T>(pool: Pool, work: (db: Pool) => Promise<T>): Promise<T> {
-  const client = await pool.connect();
-  try {
-    await client.query("BEGIN");
-    const result = await work(client as unknown as Pool);
-    await client.query("COMMIT");
-    return result;
-  } catch (error) {
-    await client.query("ROLLBACK");
-    throw error;
-  } finally {
-    client.release();
-  }
-}
-
 async function createAudited(pool: Pool, grant: AccessGrant, actorId: string): Promise<void> {
-  await inTransaction(pool, async (db) => {
+  await inTransaction(pool, async (client) => {
+    const db = client as unknown as Pool;
     const audit = createAuditService({ store: new PgAuditStore(db), now: () => new Date() });
     await new PgGrantStore(db).create(grant);
     await audit.record(grantCreatedInput(grant, actorId, randomUUID()));
@@ -56,7 +41,7 @@ async function createAudited(pool: Pool, grant: AccessGrant, actorId: string): P
 async function main(): Promise<void> {
   const [command, ...args] = process.argv.slice(2);
   const environment = parseEnvironment(process.env);
-  const database = createDatabase(environment.DATABASE_URL);
+  const database = createDatabase(environment.DATABASE_URL, "pia_app");
   const store = new PgGrantStore(database.pool);
   const ownerId = environment.PIA_LOCAL_OWNER_ID;
 
@@ -100,7 +85,8 @@ async function main(): Promise<void> {
       out({ status: "granted", grantId: grant.id });
     } else if (command === "revoke" && args[0]) {
       const grantId = args[0];
-      const status = await inTransaction(database.pool, async (db) => {
+      const status = await inTransaction(database.pool, async (client) => {
+        const db = client as unknown as Pool;
         const grants = new PgGrantStore(db);
         const existing = await grants.findById(grantId);
         if (!existing || !(await grants.revoke(grantId, new Date()))) return "not_found_or_already_revoked";

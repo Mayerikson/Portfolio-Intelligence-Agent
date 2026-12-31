@@ -1,3 +1,4 @@
+import { inTransaction } from "../database.js";
 import type { Pool } from "pg";
 import type { AccessClassification, PortfolioStatus, ProjectStatus } from "@pia/contracts";
 import { createAuditService, type AuditService } from "../audit/audit-service.js";
@@ -161,18 +162,6 @@ export class PgCatalogRepository implements CatalogRepository {
   }
 
   async transaction<T>(work: (tx: CatalogWriter) => Promise<T>): Promise<T> {
-    const client = await this.pool.connect();
-    try {
-      await client.query("BEGIN");
-      // The client exposes the same query() used by the stores; the cast keeps a single SQL path.
-      const result = await work(new PgCatalogWriter(client as unknown as Pool));
-      await client.query("COMMIT");
-      return result;
-    } catch (error) {
-      await client.query("ROLLBACK");
-      throw error;
-    } finally {
-      client.release();
-    }
+    return inTransaction(this.pool, (client) => work(new PgCatalogWriter(client as unknown as Pool)));
   }
 }

@@ -1,3 +1,4 @@
+import { CommitOutcomeUnknownError } from "./database.js";
 import { randomUUID } from "node:crypto";
 import Fastify, { LogController, type FastifyInstance, type FastifyServerOptions } from "fastify";
 import { HealthResponseSchema } from "@pia/contracts";
@@ -34,6 +35,14 @@ export function buildApp(options: BuildAppOptions): FastifyInstance {
     bodyLimit: 1_048_576,
     genReqId: () => randomUUID(),
     requestIdHeader: false
+  });
+
+  app.setErrorHandler((error, request, reply) => {
+    if (error instanceof CommitOutcomeUnknownError) {
+      request.log.warn({ event: "postgres.commit_outcome_unknown" }, "Database commit could not be confirmed");
+      return reply.code(503).send({ error: "COMMIT_OUTCOME_UNKNOWN" });
+    }
+    return reply.send(error);
   });
 
   app.addHook("onSend", async (request, reply, payload) => {
